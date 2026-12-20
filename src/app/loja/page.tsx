@@ -1,0 +1,3 @@
+
+import ShopClient from "@/components/shop-client";
+export default function Loja(){return <section className="bg-white pt-36"><div className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8"><p className="font-extrabold uppercase tracking-[.25em] text-blue-600">Loja</p><h1 className="mt-3 font-[family-name:var(--font-sora)] text-5xl font-extrabold tracking-tight">Acessórios para celular</h1><p className="mt-4 max-w-2xl text-lg text-slate-600">Capas, películas, energia, áudio, cabos e suportes. Produtos e preços demonstrativos; não vendemos celulares.</p><div className="mt-10"><ShopClient/></div></div></section>}

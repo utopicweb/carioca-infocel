@@ -1,0 +1,2 @@
+
+import Link from "next/link";export default function NotFound(){return <section className="grid min-h-screen place-items-center bg-slate-950 px-4 pt-28 text-center text-white"><div><p className="font-[family-name:var(--font-sora)] text-7xl font-extrabold text-blue-500">404</p><h1 className="mt-4 text-3xl font-bold">Página não encontrada</h1><Link href="/" className="mt-7 inline-block rounded-full bg-blue-600 px-6 py-3 font-bold">Voltar ao início</Link></div></section>}
