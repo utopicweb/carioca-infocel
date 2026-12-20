@@ -41,7 +41,7 @@ Header/navegação, menu mobile, botões, links, cards de produto/categoria/assi
 Desktop: logo esquerda, navegação central, busca/conta/carrinho direita; **transparente no hero, claro na loja**, transição suave ao rolar. Mobile: logo, menu, carrinho acessível, menu lateral/tela cheia, toque confortável.
 
 ## 10. Hero e animações
-Portal esférico azul, smartphone emergindo, flutuação 3D, **desmontagem para cima em coluna vertical** (tela no topo, bateria, placa, câmeras, componentes — nada para os lados), reconstrução e transição para acessórios. Three.js + GSAP ScrollTrigger + CSS. Movimento: rápido 150–250ms, comum 300–500, destaque 600–1000, easing suave. Controlável, responsiva, não bloqueia a loja, pular introdução, `prefers-reduced-motion`.
+Sequência desenhada por Erick (20/12/2026), com **texto explicando cada fase** (Sora/Manrope, CTA loja/assistência trocando o destaque): 1) portal azul abre atrás do telefone; 2) acessórios (capas, fone, carregador, cabo) saem do portal e flutuam ao redor — **vende acessório**; 3) acessórios voltam e se escondem atrás do telefone; 4) telefone deita; 5) **desmontagem para cima em coluna vertical** (tela no topo, bateria, placa, câmeras, componentes — nada para os lados) — **assistência técnica**. Three.js + GSAP ScrollTrigger + CSS. Movimento: rápido 150–250ms, comum 300–500, destaque 600–1000, easing suave. Controlável, responsiva, não bloqueia a loja, menu desde o início, pular introdução, `prefers-reduced-motion` (fase estática com acessórios ao redor).
 
 ## 11. Ícones
 Lucide React, traços consistentes, 20/24px, sem misturar bibliotecas, sem emoji como ícone.
