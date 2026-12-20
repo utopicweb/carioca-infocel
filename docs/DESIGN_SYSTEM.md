@@ -1,33 +1,62 @@
-# Design System — Sua Loja Cell
+# CARIOCAS INFOCEL — DESIGN SYSTEM
+## TECH PREMIUM — Tecnologia em movimento
+Experiência digital premium, tecnologia, confiança e praticidade. Dois ambientes: **Dark Experience** (marca/hero cinematográfica) e **Light Commerce** (catálogo/compra), com transição gradual e intencional.
 
-## Cores
-- Fundo: preto premium `#050505` / `#0a0a0a`
-- Superfície/card: `#111111` com borda `#1f1f1f`
-- Destaque: vermelho `#E31B23` (herdado da base Way; trocar se o lojista tiver outra cor)
-- Texto: branco `#ffffff`, secundário `#a3a3a3`
+## 1. Conceito
+Tecnologia e inovação, confiança e profissionalismo, sofisticação sem exageros, clareza comercial, movimento e profundidade.
 
-## Tipografia
-- Títulos: condensada pesada, caixa alta, tracking apertado (Anton ou similar)
-- Corpo: sans limpa (Inter ou similar)
-- Hero: título em 2 linhas, maior que o resto, 1 palavra no destaque
+## 2. Cores (provisórias até o logo oficial)
+| Token | Valor | Uso |
+|---|---|---|
+| `--color-brand` | `#1769FF` | Botões, links, destaque |
+| `--color-luminous` | `#398BFF` | Portal, iluminação, efeitos |
+| `--color-ink` | `#101114` | Hero e seções institucionais |
+| `--color-graphite` | `#252932` | Cards/superfícies escuras |
+| `--color-white` | `#FFFFFF` | Loja e superfícies comerciais |
+| `--color-surface` | `#F4F6F8` | Fundos secundários |
+| `--color-muted` | `#8A929F` | Textos auxiliares |
+| `--color-text` | `#171A20` | Títulos/textos da loja |
+Regras: azul é destaque, não fundo dominante; branco facilita leitura e destaca produtos; preto cria profundidade/autoridade; nunca sacrificar contraste.
 
-## Espaçamento
-- Respiro generoso entre seções (96px desktop / 64px mobile)
-- Container máximo 1200px, padding lateral 24px
-- Nada colado: card com padding interno mínimo 20px
+## 3. Tipografia
+- **Sora**: títulos, hero, grandes mensagens. Hero H1 64–88px, H1 interno 48–56, H2 36–44, H3 24–30, H4 18–22.
+- **Manrope**: parágrafos, menus, produtos, preços, botões, formulários. Texto 16–18px, auxiliar 14, labels 12–13. Mobile reduz proporcionalmente; evitar caixa alta longa.
 
-## Componentes
-- Botão primário: pill, fundo destaque, texto branco, hover escurece
-- Botão WhatsApp: pill verde só no CTA de contato ou destaque da marca — manter 1 cor de ação por tela
-- Card de produto: fundo escuro, imagem centralizada, nome, preço grande, botão "Ver detalhes"/"Chamar no WhatsApp"
-- Card de categoria: ícone/emoji não; usar título forte + descrição curta + seta
-- Menu: fixo, fundo preto translúcido com blur, nome da loja + links + botão WhatsApp
+## 4. Grid e espaçamento
+Escala 4/8: `--space-1..32` = 4,8,12,16,24,32,48,64,96,128px. Container 90% até **1440px** (`.ds-container`). Grid 12 colunas desktop, 8 tablet, 4 mobile, gutter 24px desktop, seções com respiro generoso.
 
-## Regras
-- Sem seção branca, sem azul chapado de IA, sem 3D exagerado
-- Mobile primeiro no teste: hero cabe sem rolar demais, botões empilhados
-- Texto curto e legível, português do Brasil
+## 5. Bordas, cantos e sombras
+Botões/inputs 8px, cards/imagens 12px, modais 16px, especiais 24px. Sombras leves/naturais; brilho azul só em elementos especiais (portal/interações).
 
+## 6. Botões
+Primário azul sólido/branco, secundário transparente contornado, terciário texto+ícone. Altura 48–52px, padding horizontal 20–24px. Hover: leve elevação+luminosidade; focus visível; active: leve redução. Classes: `.btn .btn-primary .btn-secondary .btn-tertiary`.
 
-## Atualização — Tech Premium
-Preto/grafite institucional, branco comercial, azul de destaque. Sora em títulos, Manrope em textos. Hero Three.js com portal azul e smartphone procedural desmontando/reconstruindo no scroll (GSAP ScrollTrigger), menu desde o início, pular introdução e `prefers-reduced-motion`.
+## 7. Cards de produto
+Fundo branco (`.card`), foto em destaque em proporção padronizada, nome/preço com hierarquia, botão de compra visível, hover com zoom discreto, sem excesso de informação. Badge "DEMONSTRAÇÃO" nos preços fictícios.
+
+## 8. Componentes globais
+Header/navegação, menu mobile, botões, links, cards de produto/categoria/assistência/unidade, inputs, busca, filtros, carrinho, modal, breadcrumbs, footer, estados vazios/erro — reutilizáveis, com variantes e estados.
+
+## 9. Header e navegação
+Desktop: logo esquerda, navegação central, busca/conta/carrinho direita; **transparente no hero, claro na loja**, transição suave ao rolar. Mobile: logo, menu, carrinho acessível, menu lateral/tela cheia, toque confortável.
+
+## 10. Hero e animações
+Portal esférico azul, smartphone emergindo, flutuação 3D, **desmontagem para cima em coluna vertical** (tela no topo, bateria, placa, câmeras, componentes — nada para os lados), reconstrução e transição para acessórios. Three.js + GSAP ScrollTrigger + CSS. Movimento: rápido 150–250ms, comum 300–500, destaque 600–1000, easing suave. Controlável, responsiva, não bloqueia a loja, pular introdução, `prefers-reduced-motion`.
+
+## 11. Ícones
+Lucide React, traços consistentes, 20/24px, sem misturar bibliotecas, sem emoji como ícone.
+
+## 12. Responsividade
+Desktop experiência completa; tablet adaptado/animações simplificadas; mobile prioridade navegação/compra; mobile básico animações reduzidas/assets leves. Hero com composição própria no celular.
+
+## 13. Acessibilidade
+Contraste, teclado, foco visível, alt em imagens, labels, botões com nome acessível, `prefers-reduced-motion`, não depender só de cor. Texto principal ≥16px sempre que possível.
+
+## 14. Consistência
+Sem novas cores sem justificativa; sem misturar estilos de card/botão; sombras/gradientes/animações com propósito; espaçamento e hierarquia padronizados; identidade consistente; priorizar compra; não inventar informações oficiais.
+
+## 15. Implementação
+Tokens CSS centralizados em `src/app/globals.css` (`:root` + `@theme`), sem valores visuais arbitrários nos componentes. Alterar a identidade = alterar os tokens. Validar header, botões/cards e hero antes de avançar.
+
+## Pendências da empresa
+Logo em alta resolução/vetor, tom exato do azul, fotos reais das lojas e produtos, lista oficial de unidades, informações institucionais. Escolhas provisórias não são identidade oficial.
