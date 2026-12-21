@@ -183,7 +183,7 @@ export default function ForgeHardwareHero() {
 
 
 
-      <div className="ds-container relative z-10 pb-20 pt-8 sm:pt-10 lg:pb-24">
+      <div className="relative z-10 mx-auto w-[94%] max-w-[1600px] pb-20 pt-8 sm:pt-10 lg:pb-24">
           {/* board / bancada de acessórios em foto flat lay */}
           <div>
             <div aria-live="polite" className="mb-5 flex flex-wrap items-end justify-between gap-3">
@@ -223,7 +223,7 @@ export default function ForgeHardwareHero() {
                   src="/images/kit-board.webp"
                   alt="Bancada escura vista de cima com capa, película, carregador, cabo, fone, suporte, power bank e adaptador"
                   fill
-                  sizes="(max-width: 1024px) 100vw, 900px"
+                  sizes="(max-width: 1024px) 100vw, 1600px"
                   className="object-cover"
                 />
                 <div
