@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import gsap from "gsap";
+import { ShieldCheck, Sparkles } from "lucide-react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -13,7 +14,7 @@ type NavLink = { label: string; href: string };
 /** Headline phase synced to the video timeline. `at` is a fraction of the
  *  video duration (0–1); `spread` pushes the words apart like the phone
  *  opening up (0 = assembled, 1 = fully exploded). */
-export type HeroPhase = { at: number; text: string; spread?: number };
+export type HeroPhase = { at: number; text: string; spread?: number; eyebrow?: string };
 
 type HeroProps = {
   videoSrc: string;
@@ -54,6 +55,8 @@ export default function Hero({
   const hudRef = useRef<HTMLDivElement>(null);
   const headlineRef = useRef<HTMLHeadingElement>(null);
   const subRef = useRef<HTMLParagraphElement>(null);
+  const eyebrowRef = useRef<HTMLParagraphElement>(null);
+  const actionsRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const scrollLineRef = useRef<HTMLSpanElement>(null);
   const enteredRef = useRef(false);
@@ -61,6 +64,7 @@ export default function Hero({
 
   const activeHeadline = phases ? phases[phaseIndex].text : headline;
   const activeSpread = phases ? (phases[phaseIndex].spread ?? 0) : 0;
+  const activeEyebrow = phases ? phases[phaseIndex].eyebrow : undefined;
 
   // Entrance timeline (runs once).
   useEffect(() => {
@@ -69,7 +73,7 @@ export default function Hero({
 
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         gsap.set(
-          [overlayRef.current, hudRef.current, subRef.current, scrollRef.current],
+          [overlayRef.current, hudRef.current, eyebrowRef.current, subRef.current, actionsRef.current, scrollRef.current],
           { opacity: 1, y: 0 },
         );
         if (words) gsap.set(words, { clipPath: "inset(0% 0 0 0)" });
@@ -80,7 +84,9 @@ export default function Hero({
       gsap.set(overlayRef.current, { opacity: 0 });
       if (hudRef.current) gsap.set(hudRef.current, { opacity: 0, y: -30 });
       if (words) gsap.set(words, { clipPath: "inset(100% 0 0 0)" });
+      gsap.set(eyebrowRef.current, { opacity: 0, y: 16 });
       gsap.set(subRef.current, { opacity: 0, y: 24 });
+      gsap.set(actionsRef.current, { opacity: 0, y: 24 });
       gsap.set(scrollRef.current, { opacity: 0 });
 
       // 0.4s of silence before anything moves.
@@ -94,10 +100,12 @@ export default function Hero({
 
       tl.to(overlayRef.current, { opacity: 1, duration: 0.8, ease: "power2.out" }, 0);
       if (hudRef.current) tl.to(hudRef.current, { opacity: 1, y: 0, duration: 0.7 }, 0.3);
+      tl.to(eyebrowRef.current, { opacity: 1, y: 0, duration: 0.6 }, 0.45);
       if (words) {
         tl.to(words, { clipPath: "inset(0% 0 0 0)", duration: 0.9, stagger: 0.08 }, 0.55);
       }
       tl.to(subRef.current, { opacity: 1, y: 0, duration: 0.8 }, ">+0.2");
+      tl.to(actionsRef.current, { opacity: 1, y: 0, duration: 0.8 }, ">-0.45");
       tl.to(scrollRef.current, { opacity: 1, duration: 0.6 }, ">-0.2");
       tl.add(() => {
         gsap.to(scrollLineRef.current, {
@@ -166,13 +174,13 @@ export default function Hero({
         overwrite: "auto",
       },
     );
-    // Sub-headline only makes sense on the final, assembled phrase.
-    gsap.to(subRef.current, {
-      opacity: phaseIndex === phases.length - 1 ? 1 : 0.25,
-      duration: 0.6,
-      ease: "power2.out",
-      overwrite: "auto",
-    });
+    // Eyebrow number follows the phase; sub, buttons and trust line
+    // stay fully visible through every phrase.
+    gsap.fromTo(
+      eyebrowRef.current,
+      { opacity: 0, y: 8 },
+      { opacity: 1, y: 0, duration: 0.5, ease: "power2.out", overwrite: "auto" },
+    );
   }, [phaseIndex, phases, activeSpread]);
 
   const words = activeHeadline.split(" ");
@@ -182,11 +190,12 @@ export default function Hero({
       id="hero"
       ref={sectionRef}
       className="relative h-[100svh] w-full overflow-hidden bg-[#030303] text-white"
+      style={{ background: "radial-gradient(ellipse 90% 70% at 72% 38%, #123a7d 0%, #07142e 45%, #030303 100%)" }}
       aria-label="Hero"
     >
       <video
         ref={videoRef}
-        className="absolute inset-0 h-full w-full object-cover"
+        className="absolute inset-0 h-full w-full object-contain object-[50%_8%] md:object-cover md:object-center"
         src={videoSrc}
         poster={posterSrc}
         autoPlay
@@ -199,7 +208,10 @@ export default function Hero({
       <div
         ref={overlayRef}
         className="absolute inset-0 z-10"
-        style={{ backgroundColor: "rgba(0,0,0,0.55)" }}
+        style={{
+          background:
+            "linear-gradient(90deg, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.55) 45%, rgba(0,0,0,0.25) 100%)",
+        }}
         aria-hidden="true"
       />
 
@@ -236,10 +248,21 @@ export default function Hero({
       </div>
       )}
 
-      <div className="relative z-20 flex h-full flex-col items-center justify-center px-6 text-center">
+      <div className="relative z-20 flex h-full flex-col items-start justify-center px-6 pb-24 pt-28 text-left sm:px-10 lg:px-16">
+        {activeEyebrow && (
+          <p
+            key={activeEyebrow}
+            ref={eyebrowRef}
+            className="mb-6 inline-flex items-center gap-2 rounded-full border border-luminous/50 bg-black/40 px-4 py-2 text-[11px] font-extrabold uppercase tracking-[0.18em] text-luminous backdrop-blur sm:text-xs"
+          >
+            <Sparkles className="h-4 w-4" aria-hidden />
+            {activeEyebrow}
+          </p>
+        )}
+
         <h1
           ref={headlineRef}
-          className="max-w-5xl font-display font-extrabold leading-[1.02] tracking-tight"
+          className="max-w-3xl font-display font-extrabold leading-[1.02] tracking-tight"
           style={{ fontSize: "clamp(2.8rem, 7vw, 5.5rem)", textWrap: "balance" }}
           aria-live="polite"
         >
@@ -256,20 +279,41 @@ export default function Hero({
 
         <p
           ref={subRef}
-          className="mt-6 max-w-2xl leading-relaxed"
+          className="mt-6 max-w-xl leading-relaxed"
           style={{
-            fontSize: "clamp(0.9rem, 2vw, 1.15rem)",
-            color: "rgba(255,255,255,0.55)",
+            fontSize: "clamp(0.95rem, 2vw, 1.15rem)",
+            color: "rgba(255,255,255,0.75)",
             textWrap: "balance",
           }}
         >
           {subHeadline}
         </p>
+
+        <div ref={actionsRef} className="mt-9">
+          <div className="flex flex-wrap items-center gap-3">
+            <Link
+              href="/loja"
+              className="inline-flex min-h-[52px] items-center justify-center rounded-full border border-white/50 px-7 font-bold text-white transition hover:border-luminous hover:text-luminous"
+            >
+              Ver acessórios
+            </Link>
+            <Link
+              href="/assistencia"
+              className="btn btn-primary px-7"
+            >
+              Assistência técnica
+            </Link>
+          </div>
+          <p className="mt-7 flex items-center gap-2 text-sm text-white/70">
+            <ShieldCheck className="h-5 w-5 shrink-0 text-luminous" aria-hidden />
+            Loja de acessórios · sem vender celular · entrega no Rio
+          </p>
+        </div>
       </div>
 
       <div
         ref={scrollRef}
-        className="absolute inset-x-0 bottom-8 z-20 flex flex-col items-center gap-3"
+        className="absolute bottom-8 right-6 z-20 flex flex-col items-center gap-3 sm:right-10"
         aria-hidden="true"
       >
         <span className="text-[11px] font-bold uppercase tracking-[0.35em] text-white/70">
