@@ -240,15 +240,14 @@ export default function ScrollGradientReveal({
       let p: number;
       let bgAlpha = 1;
       if (overlayPrevious) {
-        // A seção sobrepõe a hero: a primeira tela de rolagem é só a
-        // hero saindo, com a transição invisível (progresso 0, sem
-        // azul). A colina só sobe depois que a hero saiu por completo.
+        // A seção sobrepõe a hero: em repouso o progresso é 0 e nenhum
+        // azul aparece na hero. Ao deslizar, a colina sobe enquanto a
+        // hero sai, interligando as duas, e assenta exatamente quando
+        // a seção seguinte chega na base da tela — sem tela preta vazia
+        // entre a transição e o título do monte seu kit.
         const scrolled = -rect.top;
-        p = Math.min(
-          1,
-          Math.max(0, (scrolled - vh) / Math.max(scrollLength * vh, 1)),
-        );
-        bgAlpha = scrolled >= vh ? 1 : 0;
+        p = Math.min(1, Math.max(0, scrolled / Math.max(scrollLength * vh, 1)));
+        bgAlpha = 0;
       } else {
         const total = section.offsetHeight - vh;
         p = total > 0 ? Math.min(1, Math.max(0, -rect.top / total)) : 0;
@@ -314,13 +313,10 @@ export default function ScrollGradientReveal({
       raf = requestAnimationFrame(() => {
         const rect = section.getBoundingClientRect();
         const vh = window.innerHeight;
-        // Mesmo mapeamento do WebGL: com overlay, a colina só anda
-        // depois que a hero saiu da tela.
+        // Mesmo mapeamento do WebGL: com overlay, a colina sobe
+        // enquanto a hero sai, a partir do primeiro deslize.
         const p = overlayPrevious
-          ? Math.min(
-              1,
-              Math.max(0, (-rect.top - vh) / Math.max(scrollLength * vh, 1)),
-            )
+          ? Math.min(1, Math.max(0, -rect.top / Math.max(scrollLength * vh, 1)))
           : section.offsetHeight - vh > 0
             ? Math.min(1, Math.max(0, -rect.top / (section.offsetHeight - vh)))
             : 0;
@@ -389,9 +385,10 @@ export default function ScrollGradientReveal({
       aria-label="Transição para monte seu kit"
       className={`relative ${overlayPrevious ? "gradient-overlay" : ""} ${className}`}
       style={{
-        // Com overlay: 100svh sobre a hero + 100svh da hero saindo
-        // (transição invisível) + a subida da colina.
-        height: `calc(${overlayPrevious ? 200 : 100}svh + ${scrollLength * 100}svh)`,
+        // Com overlay: 100svh sobre a hero (margin-top negativo) + a
+        // subida da colina. Quando ela assenta, a seção seguinte já
+        // está na base da tela: título logo após, sem vazio preto.
+        height: `calc(100svh + ${scrollLength * 100}svh)`,
       }}
     >
       <div className="sticky top-0 h-[100svh] overflow-hidden">
@@ -407,9 +404,11 @@ export default function ScrollGradientReveal({
             aria-hidden="true"
             className="absolute inset-0"
             style={{
-              backgroundColor:
-                overlayPrevious && progress <= 0 ? "transparent" : beforeColor,
-              backgroundImage: `linear-gradient(180deg, transparent 0%, transparent ${(1 - progress) * 100}%, ${gradientColors[0]} ${Math.min(100, (1 - progress) * 100 + 12)}%, ${gradientColors[1]} ${Math.min(100, (1 - progress) * 100 + 45)}%, ${afterColor} 100%)`,
+              backgroundColor: overlayPrevious ? "transparent" : beforeColor,
+              backgroundImage:
+                progress <= 0
+                  ? "none"
+                  : `linear-gradient(180deg, transparent 0%, transparent ${(1 - progress) * 100}%, ${gradientColors[0]} ${Math.min(100, (1 - progress) * 100 + 12)}%, ${gradientColors[1]} ${Math.min(100, (1 - progress) * 100 + 45)}%, ${afterColor} 100%)`,
             }}
           />
         )}

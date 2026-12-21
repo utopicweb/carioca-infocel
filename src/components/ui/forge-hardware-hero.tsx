@@ -146,7 +146,8 @@ export default function ForgeHardwareHero() {
     <section
       id="hero-forge"
       aria-label="Monte seu kit de acessórios Cariocas Infocel"
-      className="relative overflow-hidden bg-[#101114] text-white"
+      className="relative overflow-hidden text-white"
+      style={{ background: "linear-gradient(180deg, transparent 0px, #101114 340px)" }}
     >
       <AnimatePresence>
         {splash && (
