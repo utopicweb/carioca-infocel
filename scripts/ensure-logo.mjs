@@ -11,6 +11,9 @@ const assets = [
   "../public/images/servicos/assistencia.webp",
   "../public/images/servicos/troca-tela.webp",
   "../public/images/kit-board.webp",
+  "../src/app/icon.png",
+  "../src/app/apple-icon.png",
+  "../src/app/favicon.ico",
 ];
 
 for (const rel of assets) {
