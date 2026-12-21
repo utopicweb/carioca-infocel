@@ -9,12 +9,14 @@ export default function CinematicKitTransition() {
   return (
     <section aria-label="Monte seu kit" className="bg-[#141414] text-white">
       <div className="h-px w-full bg-white/15" aria-hidden />
-      <h2
-        className="whitespace-nowrap px-4 py-10 text-center font-display font-bold leading-none tracking-tight text-white sm:py-12"
-        style={{ fontSize: "clamp(2.5rem, 5vw, 4.5rem)" }}
-      >
-        Monte seu kit
-      </h2>
+      <div className="flex items-center justify-center px-4 py-16 sm:py-20 lg:py-24">
+        <h2
+          className="whitespace-nowrap text-center font-display font-bold leading-none tracking-tight text-white"
+          style={{ fontSize: "clamp(2.5rem, 5vw, 4.5rem)" }}
+        >
+          Monte seu kit
+        </h2>
+      </div>
       <div className="h-px w-full bg-white/15" aria-hidden />
     </section>
   );
