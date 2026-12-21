@@ -1,5 +1,5 @@
 import Link from "next/link";
-import {ArrowRight,BatteryCharging,Cable,Car,Headphones,Layers,MapPin,ShieldCheck,Smartphone,Wrench,Zap} from "lucide-react";
+import {ArrowRight,Cable,Car,Headphones,Layers,MapPin,Percent,Smartphone,Wrench,Zap} from "lucide-react";
 import Hero from "@/components/Hero";
 import {disassemblyPhases} from "@/components/hero-phases";
 import ForgeHardwareHero from "@/components/ui/forge-hardware-hero";
@@ -11,7 +11,6 @@ import Newsletter from "@/components/newsletter";
 import {products} from "@/data/products";
 const cats:[string,React.ElementType][]=[["Capas",Smartphone],["Películas",Layers],["Energia",Zap],["Áudio",Headphones],["Cabos e adaptadores",Cable],["Suportes",Car]];
 const featuredSlugs=["capa-magsafe-transparente","capa-couro-premium","pelicula-vidro-3d","carregador-turbo-25w"];
-const services:[React.ElementType,string][]=[[Smartphone,"Tela e display"],[BatteryCharging,"Bateria e carga"],[Zap,"Diagnóstico elétrico"],[ShieldCheck,"Proteção pós-reparo"]];
 export default function Home(){
  const featured=featuredSlugs.map(slug=>products.find(p=>p.slug===slug)).filter(Boolean) as typeof products;
  return <>
@@ -60,17 +59,49 @@ export default function Home(){
     </span>
    </Link>
   </div>
+  <Link href="/loja" className="group relative mt-6 block overflow-hidden rounded-[20px] bg-ink text-white" aria-label="Proteção completa para o seu celular — ver kits">
+   {/* eslint-disable-next-line @next/next/no-img-element */}
+   <img src="/images/banners/banner-campanha-oferta.webp" alt="" className="aspect-[16/6] w-full object-cover object-[72%_center] transition duration-700 group-hover:scale-[1.02] sm:aspect-[16/5]"/>
+   <span aria-hidden className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/45 to-transparent"/>
+   <span className="absolute inset-0 flex max-w-[68%] flex-col items-start justify-center p-6 sm:p-10 lg:p-12">
+    <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-white/60">Monte seu kit</span>
+    <span className="mt-3 font-display text-3xl font-extrabold leading-[1.02] tracking-tight sm:text-5xl">Proteção completa<br/>para o seu celular.</span>
+    <span className="mt-3 hidden text-sm leading-relaxed text-white/75 sm:block sm:text-base">Capas, películas, carregadores e muito mais,<br/>com o melhor custo-benefício.</span>
+    <span className="mt-5 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-[#141414] transition group-hover:gap-3">Ver kits <ArrowRight className="h-4 w-4"/></span>
+   </span>
+  </Link>
  </div></section>
- <section className="bg-ink text-white"><div className="ds-container grid gap-12 py-16 sm:py-20 lg:grid-cols-2">
-  <div><p className="ds-eyebrow ds-eyebrow-light">Assistência técnica</p><h2 className="mt-3 font-display text-4xl font-extrabold leading-tight sm:text-5xl">Seu aparelho parou?<br/>A gente ajuda a voltar.</h2><p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">Escolha uma unidade demonstrativa, conte o problema e leve o aparelho presencialmente para avaliação. Sem agendamento complexo.</p><Link href="/assistencia" className="btn btn-primary mt-8"><Wrench className="h-5 w-5"/>Solicitar orçamento</Link></div>
-  <div className="grid gap-4 sm:grid-cols-2">{services.map(([Icon,label])=><div key={label} className="rounded-card border border-white/10 bg-white/5 p-6"><Icon className="h-8 w-8 text-luminous"/><h3 className="mt-10 font-display font-bold">{label}</h3><p className="mt-2 text-sm text-muted">Serviço demonstrativo, sujeito à avaliação presencial.</p></div>)}</div>
- </div></section>
+ <section className="relative overflow-hidden bg-ink text-white">
+  {/* eslint-disable-next-line @next/next/no-img-element */}
+  <img src="/images/banners/banner-assistencia-tecnica.webp" alt="Técnico consertando celular na bancada" className="absolute inset-0 h-full w-full object-cover object-[72%_center]"/>
+  <span aria-hidden className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/60 to-black/10"/>
+  <div className="ds-container relative py-24 sm:py-32">
+   <div className="max-w-xl">
+    <p className="ds-eyebrow ds-eyebrow-light">Assistência técnica</p>
+    <h2 className="mt-3 font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">Seu aparelho parou?<br/>A gente ajuda a voltar.</h2>
+    <p className="mt-5 max-w-lg text-lg leading-relaxed text-white/80">Escolha uma unidade demonstrativa, conte o problema e leve o aparelho presencialmente para avaliação. Sem agendamento complexo.</p>
+    <Link href="/assistencia" className="btn btn-primary mt-8"><Wrench className="h-5 w-5"/>Solicitar orçamento</Link>
+   </div>
+  </div>
+ </section>
  <section className="bg-white py-16 sm:py-20"><div className="ds-container">
   <div className="offer-banner relative overflow-hidden rounded-special px-8 py-12 text-white sm:px-12">
    <h2 className="max-w-lg font-display text-4xl font-extrabold leading-tight">Fique por dentro das novidades</h2>
    <p className="mt-3 max-w-md text-white/80">Lançamentos de acessórios e dicas de cuidado com o aparelho. Demonstração: nenhum e-mail é enviado.</p>
    <Newsletter/>
    <MapPin className="pointer-events-none absolute bottom-6 right-6 hidden h-32 w-32 text-white/10 md:block" aria-hidden/>
+  </div>
+ </div></section>
+ <section className="bg-ink pb-16 pt-2 text-white sm:pb-20"><div className="ds-container">
+  <div className="relative overflow-hidden rounded-[20px] bg-gradient-to-r from-brand to-[#0a2a7a] px-8 py-10 sm:px-12">
+   <div className="flex flex-wrap items-center gap-6 sm:gap-10">
+    <span className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full border-2 border-dashed border-white/50"><Percent className="h-9 w-9" aria-hidden/></span>
+    <div className="min-w-[220px] flex-1">
+     <h2 className="font-display text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">Ofertas imperdíveis</h2>
+     <p className="mt-2 max-w-md text-white/80">Aproveite os melhores preços em acessórios e assistência técnica.</p>
+    </div>
+    <Link href="/loja" className="inline-flex items-center gap-2 rounded-full border border-white/70 px-6 py-3 font-bold transition hover:bg-white hover:text-[#0a2a7a]">Ver ofertas <ArrowRight className="h-4 w-4"/></Link>
+   </div>
   </div>
  </div></section>
  </>;
