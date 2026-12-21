@@ -61,8 +61,8 @@ export default function ScrollCamera({
         },
       });
 
-      // Background breathes from #030303 to #0a0a0a across the whole scroll.
-      tl.to(stickyRef.current, { backgroundColor: "#0a0a0a", duration: 1, ease: "none" }, 0);
+      // Background lightens from a soft brand-blue tint to white across the scroll.
+      tl.to(stickyRef.current, { backgroundColor: "#FFFFFF", duration: 1, ease: "none" }, 0);
 
       // Inverse parallax: title rises 40px while the user scrolls down,
       // so the text feels closer to the camera than the images.
@@ -87,10 +87,10 @@ export default function ScrollCamera({
   ];
 
   return (
-    <section ref={sectionRef} className="relative h-[300vh] bg-[#030303]" aria-label={title}>
+    <section ref={sectionRef} className="relative h-[300vh] bg-[#EAF2FF]" aria-label={title}>
       <div
         ref={stickyRef}
-        className="sticky top-0 flex h-screen flex-col items-center justify-center overflow-hidden bg-[#030303] px-4 pb-10 pt-28 text-white sm:px-6"
+        className="sticky top-0 flex h-screen flex-col items-center justify-center overflow-hidden bg-[#EAF2FF] px-4 pb-10 pt-28 text-[#101114] sm:px-6"
       >
         <h2
           ref={titleRef}
@@ -105,7 +105,7 @@ export default function ScrollCamera({
             <div
               key={i}
               ref={card.ref}
-              className="relative aspect-[3/5] w-full max-w-[360px] shrink overflow-hidden rounded-2xl will-change-transform sm:aspect-[3/4] sm:rounded-3xl"
+              className="relative aspect-[3/5] w-full max-w-[360px] shrink overflow-hidden rounded-2xl shadow-[0_24px_60px_rgba(23,105,255,0.18)] ring-1 ring-black/5 will-change-transform sm:aspect-[3/4] sm:rounded-3xl"
               style={{ maxHeight: "480px" }}
             >
               <Image

@@ -14,11 +14,13 @@ export default function Home(){
  const featured=products.slice(0,4); const deals=products.filter(p=>p.oldPrice).slice(0,4);
  return <>
  <Hero videoSrc="/videos/hero-exemplo.mp4" phases={disassemblyPhases} showHud={false}/>
+ <section className="bg-[#F4F6F8] py-10 sm:py-12" aria-label="Benefícios da Cariocas Infocel"><div className="ds-container">
+  <div className="grid grid-cols-2 overflow-hidden rounded-[28px] border border-[#DCE8FF] bg-white shadow-[0_24px_60px_rgba(23,105,255,0.12)] lg:grid-cols-4">
+   {benefits.map(([Icon,t,d],i)=><div key={t} className={`flex flex-col gap-3 p-5 sm:flex-row sm:items-start sm:gap-4 sm:p-7 ${i%2===1?"border-l border-[#E6EEF9]":""} ${i>=2?"border-t border-[#E6EEF9] lg:border-t-0":""} ${i>0?"lg:border-l lg:border-[#E6EEF9]":""}`}><span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#EAF2FF] text-brand"><Icon className="h-6 w-6"/></span><span><strong className="block font-display text-[15px] leading-snug text-textdark sm:text-base">{t}</strong><small className="mt-1 block text-[13px] leading-relaxed text-muted">{d}</small></span></div>)}
+  </div>
+ </div></section>
  <ForgeHardwareHero/>
  <ScrollCamera title="Perto de você." card1Src="/images/banners/acessorios.svg" card1Alt="Acessórios para celular" card2Src="/images/banners/assistencia.svg" card2Alt="Assistência técnica para celular" card3Src="/images/banners/troca-tela.svg" card3Alt="Troca de tela de celular"/>
- <section className="border-b border-surface bg-white"><div className="ds-container grid gap-6 py-8 sm:grid-cols-2 lg:grid-cols-4">
-  {benefits.map(([Icon,t,d])=><div key={t} className="flex items-start gap-4"><span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-surface text-brand"><Icon className="h-6 w-6"/></span><span><strong className="block font-display text-textdark">{t}</strong><small className="text-muted">{d}</small></span></div>)}
- </div></section>
  <section id="vitrine" className="scroll-mt-28 bg-white"><div className="ds-container py-16 sm:py-20">
   <div className="flex flex-wrap items-end justify-between gap-4"><div><h2 className="section-title">Acessórios em destaque</h2><p className="mt-2 text-muted">Os queridinhos para proteger, carregar e ouvir. Preços demonstrativos.</p></div><Link href="/loja" className="btn btn-tertiary">Ver todos <ArrowRight className="h-4 w-4"/></Link></div>
   <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">{featured.map(p=><ProductCard key={p.slug} product={p}/>)}</div>
