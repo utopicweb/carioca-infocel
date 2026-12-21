@@ -210,11 +210,9 @@ export default function ForgeHardwareHero() {
     <section
       id="monte-seu-kit"
       aria-label="Monte seu kit de acessórios Cariocas Infocel"
+      // Fundo grafite uniforme #141414, sem brilho azul: é a cor da seção
+      // que manda, e a transição termina exatamente neste tom, sem emenda.
       className="relative scroll-mt-28 overflow-hidden bg-[#141414] text-white"
-      style={{
-        backgroundImage:
-          "radial-gradient(circle at 82% 18%, rgb(23 105 255 / .20), transparent 34%), radial-gradient(circle at 8% 90%, rgb(57 139 255 / .12), transparent 30%)",
-      }}
     >
       <AnimatePresence>
         {splash && (

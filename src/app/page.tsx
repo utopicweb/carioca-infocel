@@ -19,7 +19,7 @@ export default function Home(){
      (#141414), detalhe azul só na crista, desembocando rente sem emenda. */}
  <div style={{background:"#030303"}}>
  <Hero videoSrc="/videos/hero-exemplo.mp4" phases={disassemblyPhases} showHud={false}/>
- <ScrollGradientReveal beforeColor="transparent" gradient={["#398BFF","#1769FF","#0A2456"]} afterColor="#141414" scrollLength={0.3} waveHeight={0.14} softness={0.13} grain={0.035}/>
+ <ScrollGradientReveal beforeColor="transparent" gradient={["#398BFF","#1769FF","#0A2456"]} afterColor="#141414" scrollLength={0.3} waveHeight={0.14} softness={0.13} grain={0}/>
  <ForgeHardwareHero/>
  </div>
  <MarqueeBand/>
