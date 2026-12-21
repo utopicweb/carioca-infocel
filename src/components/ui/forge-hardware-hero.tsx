@@ -213,21 +213,10 @@ export default function ForgeHardwareHero() {
       ref={sectionRef}
       id="monte-seu-kit"
       aria-label="Monte seu kit de acessórios Cariocas Infocel"
-      // Base grafite #141414 nas bordas para junções rentes; a luz azul
-      // ambiente vive só no miolo da seção, sem virar faixa de transição.
+      // Grafite uniforme #141414, mesma cor da faixa "Monte seu kit" acima,
+      // sem brilho ambiente e sem emenda entre faixa e seção.
       className="relative scroll-mt-28 overflow-hidden bg-[#141414] text-white lg:flex lg:h-[100svh] lg:max-h-[100svh] lg:items-center"
     >
-      <motion.div
-        aria-hidden
-        initial={false}
-        animate={{ opacity: reduce || entered ? 1 : 0 }}
-        transition={{ duration: reduce ? 0 : 1.4, ease: [0.22, 1, 0.36, 1] }}
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(720px 420px at 78% 18%, rgb(23 105 255 / .20), transparent 68%), radial-gradient(560px 380px at 8% 82%, rgb(57 139 255 / .12), transparent 70%), linear-gradient(to bottom, #141414 0%, transparent 18%, transparent 82%, #141414 100%)",
-        }}
-      />
       <AnimatePresence>
         {splash && (
           <motion.button
