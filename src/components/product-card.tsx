@@ -6,10 +6,9 @@ import {money,type Product} from "@/data/products";
 import {useCart} from "./cart-context";
 const icons:Record<string,React.ElementType>={shield:Shield,smartphone:Smartphone,layers:Layers,eye:Eye,zap:Zap,battery:BatteryCharging,headphones:Headphones,audio:AudioLines,cable:Cable,plug:Plug,car:Car,stand:MonitorSmartphone};
 export function ProductVisual({product,large=false}:{product:Product;large?:boolean}){
- const Icon=icons[product.icon]||Smartphone;
- return <div className={`relative grid place-items-center overflow-hidden bg-gradient-to-br ${product.hue} ${large?"min-h-[420px]":"aspect-[4/3]"}`} aria-hidden>
-  <div className="absolute h-56 w-56 rounded-full border border-luminous/25"/><div className="absolute h-40 w-40 rounded-full bg-luminous/15 blur-2xl"/>
-  <div className="relative grid h-36 w-24 place-items-center rounded-special border border-textdark/10 bg-white shadow-2xl shadow-brand/10 transition duration-500 group-hover:-translate-y-1 group-hover:scale-[1.03]"><Icon className="h-14 w-14 text-brand" strokeWidth={1.3}/><span className="absolute bottom-3 h-1 w-8 rounded-full bg-muted"/></div>
+ return <div className={`relative overflow-hidden bg-[#141414] ${large?"min-h-[420px]":"aspect-[4/3]"}`}>
+  {/* eslint-disable-next-line @next/next/no-img-element */}
+  <img src={`/images/produtos/${product.slug}.webp`} alt={product.name} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]"/>
  </div>
 }
 export default function ProductCard({product}:{product:Product}){

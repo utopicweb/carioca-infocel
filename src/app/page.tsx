@@ -3,6 +3,7 @@ import {ArrowRight,BatteryCharging,Cable,Headphones,Layers,MapPin,ShieldCheck,Sm
 import Hero from "@/components/Hero";
 import {disassemblyPhases} from "@/components/hero-phases";
 import ForgeHardwareHero from "@/components/ui/forge-hardware-hero";
+import CinematicKitTransition from "@/components/cinematic-kit-transition";
 import MarqueeBand from "@/components/marquee-band";
 import ScrollCamera from "@/components/ScrollCamera";
 import ProductCard from "@/components/product-card";
@@ -13,10 +14,11 @@ const services:[React.ElementType,string][]=[[Smartphone,"Tela e display"],[Batt
 export default function Home(){
  const featured=products.slice(0,4); const deals=products.filter(p=>p.oldPrice).slice(0,4);
  return <>
- {/* Hero direto no monte seu kit (preto grafite #141414), sem animação.
-     Ordem: kit -> marquee azul/branca -> Nossos serviços, junções rentes. */}
+ {/* Hero -> transição cinematográfica "Monte seu kit" -> kit 100vh grafite
+     -> marquee azul/branca -> Nossos serviços. */}
  <div style={{background:"#030303"}}>
  <Hero videoSrc="/videos/hero-exemplo.mp4" phases={disassemblyPhases} showHud={false}/>
+ <CinematicKitTransition/>
  <ForgeHardwareHero/>
  </div>
  <MarqueeBand/>
@@ -26,15 +28,10 @@ export default function Home(){
   <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">{featured.map(p=><ProductCard key={p.slug} product={p}/>)}</div>
  </div></section>
  <section className="bg-white pb-16 sm:pb-20"><div className="ds-container">
-  <div className="offer-banner relative overflow-hidden rounded-special px-8 py-12 text-white sm:px-12">
-   <p className="ds-eyebrow ds-eyebrow-light">Combo demonstrativo</p>
-   <h2 className="mt-3 max-w-xl font-display text-4xl font-extrabold leading-tight sm:text-5xl">Capa + película:<br/>proteção completa</h2>
-   <p className="mt-4 max-w-md text-white/80">Monte o kit do seu aparelho e veja como a loja funciona. Valores fictícios, sem venda real neste protótipo.</p>
-   <Link href="/loja?cat=Capas" className="btn mt-8 bg-white text-brand hover:bg-surface">Ver capas <ArrowRight className="h-4 w-4"/></Link>
-   <div className="pointer-events-none absolute right-10 top-1/2 hidden -translate-y-1/2 gap-4 md:flex" aria-hidden>
-    {[ShieldCheck,Layers,Headphones].map((Icon,i)=><span key={i} className={`grid h-36 w-24 place-items-center rounded-special border border-white/25 bg-white/10 backdrop-blur ${i===1?"translate-y-6":"-translate-y-2"}`}><Icon className="h-12 w-12 text-luminous" strokeWidth={1.3}/></span>)}
-   </div>
-  </div>
+  <Link href="/loja" className="group block overflow-hidden rounded-special bg-[#141414]" aria-label="Monte seu kit — ver acessórios na loja">
+   {/* eslint-disable-next-line @next/next/no-img-element */}
+   <img src="/images/banners/banner-monte-seu-kit.webp" alt="Monte seu kit — acessórios e assistência técnica Cariocas Infocel" className="w-full transition duration-700 group-hover:scale-[1.015]"/>
+  </Link>
  </div></section>
  <section id="categorias" className="scroll-mt-28 bg-surface"><div className="ds-container py-16 sm:py-20">
   <div className="flex flex-wrap items-end justify-between gap-4"><div><h2 className="section-title">Compre por categoria</h2><p className="mt-2 text-muted">Só acessórios e serviços. Não vendemos celulares.</p></div><Link href="/loja" className="btn btn-tertiary">Loja completa <ArrowRight className="h-4 w-4"/></Link></div>
@@ -45,6 +42,12 @@ export default function Home(){
  <section id="ofertas" className="scroll-mt-28 bg-white"><div className="ds-container py-16 sm:py-20">
   <div className="flex flex-wrap items-end justify-between gap-4"><div><h2 className="section-title">Ofertas demonstrativas</h2><p className="mt-2 text-muted">Preços de vitrine do protótipo, sujeitos à confirmação oficial.</p></div><Link href="/loja" className="btn btn-tertiary">Ver todas <ArrowRight className="h-4 w-4"/></Link></div>
   <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">{deals.map(p=><ProductCard key={p.slug} product={p}/>)}</div>
+ </div></section>
+ <section className="bg-white pb-16 sm:pb-20"><div className="ds-container">
+  <Link href="/assistencia" className="group block overflow-hidden rounded-special bg-[#141414]" aria-label="Assistência técnica — solicitar orçamento">
+   {/* eslint-disable-next-line @next/next/no-img-element */}
+   <img src="/images/banners/banner-assistencia-tecnica.webp" alt="Assistência técnica — troca de tela e reparo Cariocas Infocel" className="w-full transition duration-700 group-hover:scale-[1.015]"/>
+  </Link>
  </div></section>
  <section className="bg-ink text-white"><div className="ds-container grid gap-12 py-16 sm:py-20 lg:grid-cols-2">
   <div><p className="ds-eyebrow ds-eyebrow-light">Assistência técnica</p><h2 className="mt-3 font-display text-4xl font-extrabold leading-tight sm:text-5xl">Seu aparelho parou?<br/>A gente ajuda a voltar.</h2><p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">Escolha uma unidade demonstrativa, conte o problema e leve o aparelho presencialmente para avaliação. Sem agendamento complexo.</p><Link href="/assistencia" className="btn btn-primary mt-8"><Wrench className="h-5 w-5"/>Solicitar orçamento</Link></div>
