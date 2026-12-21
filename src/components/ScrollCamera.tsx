@@ -1,0 +1,124 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import Image from "next/image";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
+
+type ScrollCameraProps = {
+  card1Src: string;
+  card2Src: string;
+  card3Src: string;
+  title?: string;
+  card1Alt?: string;
+  card2Alt?: string;
+  card3Alt?: string;
+};
+
+export default function ScrollCamera({
+  card1Src,
+  card2Src,
+  card3Src,
+  title = "Perto de você.",
+  card1Alt = "",
+  card2Alt = "",
+  card3Alt = "",
+}: ScrollCameraProps) {
+  const sectionRef = useRef<HTMLElement>(null);
+  const stickyRef = useRef<HTMLDivElement>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const card1Ref = useRef<HTMLDivElement>(null);
+  const card2Ref = useRef<HTMLDivElement>(null);
+  const card3Ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        gsap.set([card1Ref.current, card2Ref.current, card3Ref.current], {
+          x: 0,
+          y: 0,
+          opacity: 1,
+        });
+        return;
+      }
+
+      gsap.set(card1Ref.current, { xPercent: -120, opacity: 0 });
+      gsap.set(card2Ref.current, { y: 80, opacity: 0 });
+      gsap.set(card3Ref.current, { xPercent: 120, opacity: 0 });
+      gsap.set(titleRef.current, { y: 0 });
+
+      const tl = gsap.timeline({
+        defaults: { ease: "power3.out" },
+        scrollTrigger: {
+          trigger: stickyRef.current,
+          start: "top top",
+          end: "+=200%",
+          pin: true,
+          pinSpacing: false,
+          scrub: 1.2,
+        },
+      });
+
+      // Background breathes from #030303 to #0a0a0a across the whole scroll.
+      tl.to(stickyRef.current, { backgroundColor: "#0a0a0a", duration: 1, ease: "none" }, 0);
+
+      // Inverse parallax: title rises 40px while the user scrolls down,
+      // so the text feels closer to the camera than the images.
+      tl.to(titleRef.current, { y: -40, duration: 1, ease: "none" }, 0);
+
+      // Cards enter in sequence, staggered by scrub percentage.
+      tl.to(card1Ref.current, { xPercent: 0, opacity: 1, duration: 0.2 }, 0.2);
+      tl.to(card2Ref.current, { y: 0, opacity: 1, duration: 0.2 }, 0.45);
+      tl.to(card3Ref.current, { xPercent: 0, opacity: 1, duration: 0.2 }, 0.7);
+
+      // Hold the final composition until the section releases.
+      tl.to({}, { duration: 0.1 }, 0.9);
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  const cards = [
+    { ref: card1Ref, src: card1Src, alt: card1Alt },
+    { ref: card2Ref, src: card2Src, alt: card2Alt },
+    { ref: card3Ref, src: card3Src, alt: card3Alt },
+  ];
+
+  return (
+    <section ref={sectionRef} className="relative h-[300vh] bg-[#030303]" aria-label={title}>
+      <div
+        ref={stickyRef}
+        className="sticky top-0 flex h-screen flex-col items-center justify-center overflow-hidden bg-[#030303] px-4 pb-10 pt-28 text-white sm:px-6"
+      >
+        <h2
+          ref={titleRef}
+          className="relative z-10 text-center font-display font-extrabold leading-[1.02] tracking-tight will-change-transform"
+          style={{ fontSize: "clamp(3rem, 8vw, 6rem)", textWrap: "balance" }}
+        >
+          {title}
+        </h2>
+
+        <div className="mt-8 flex w-full max-w-6xl items-end justify-center gap-2 sm:mt-12 sm:gap-6">
+          {cards.map((card, i) => (
+            <div
+              key={i}
+              ref={card.ref}
+              className="relative aspect-[3/5] w-full max-w-[360px] shrink overflow-hidden rounded-2xl will-change-transform sm:aspect-[3/4] sm:rounded-3xl"
+              style={{ maxHeight: "480px" }}
+            >
+              <Image
+                src={card.src}
+                alt={card.alt}
+                fill
+                sizes="(max-width: 768px) 33vw, 360px"
+                className="object-cover"
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
