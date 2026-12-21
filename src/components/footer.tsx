@@ -21,9 +21,9 @@ function WhatsAppIcon({ className }: { className?: string }) {
 export default function Footer() {
   return (
     <footer className="bg-[#070B14] text-white" style={{ backgroundImage: "radial-gradient(circle at 12% 110%, rgba(23,105,255,.28), transparent 42%)" }}>
-      <div className="ds-container grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
-        <div className="flex items-start gap-5">
-          <Image src="/images/logo-cariocas-infocel.png" alt="Logo Cariocas Infocel" width={150} height={150} className="h-24 w-24 shrink-0 rounded-full object-cover ring-2 ring-brand/60" />
+      <div className="ds-container grid grid-cols-2 gap-x-6 gap-y-10 py-12 sm:py-16 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr] lg:gap-12">
+        <div className="col-span-2 flex items-start gap-4 sm:gap-5 lg:col-span-1">
+          <Image src="/images/logo-cariocas-infocel.png" alt="Logo Cariocas Infocel" width={150} height={150} className="h-20 w-20 shrink-0 rounded-full object-cover ring-2 ring-brand/60 sm:h-24 sm:w-24" />
           <div>
             <p className="font-display text-xl font-bold tracking-tight">Cariocas Infocel</p>
             <p className="mt-2 max-w-xs text-sm leading-relaxed text-white/65">
@@ -47,7 +47,7 @@ export default function Footer() {
             <li><Link className="transition hover:text-white" href="/lojas">Contato</Link></li>
           </ul>
         </nav>
-        <div>
+        <div className="col-span-2 lg:col-span-1">
           <h3 className="font-display text-sm font-bold">Acompanhe-nos</h3>
           <div className="mt-4 flex items-center gap-3">
             <span aria-label="Instagram da Cariocas Infocel" className="grid h-10 w-10 place-items-center rounded-full border border-white/25 text-white/85 transition hover:border-brand hover:text-white">
@@ -59,7 +59,7 @@ export default function Footer() {
           </div>
         </div>
       </div>
-      <div className="border-t border-white/10 py-5 text-center text-xs text-white/45">
+      <div className="border-t border-white/10 px-5 pb-28 pt-5 text-center text-xs leading-relaxed text-white/45 sm:pb-5">
         Cariocas Infocel · protótipo demonstrativo · produtos e preços fictícios
       </div>
     </footer>

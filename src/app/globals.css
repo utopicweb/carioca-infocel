@@ -27,7 +27,7 @@
   --radius-card:var(--radius-card); --radius-image:var(--radius-image);
   --radius-modal:var(--radius-modal); --radius-special:var(--radius-special);
 }
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:clip}body{overflow-x:clip}img,video{max-width:100%}@media(max-width:639px){.ds-container{width:92%}.pill{padding:3px 8px;font-size:10px;letter-spacing:.01em}}
 body{margin:0;background:var(--color-white);color:var(--color-text);font-family:var(--font-manrope),system-ui,sans-serif;font-size:16px;line-height:1.6}
 button,input,select,textarea{font:inherit}
 ::selection{background:var(--color-brand);color:var(--color-white)}

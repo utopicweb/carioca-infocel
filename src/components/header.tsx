@@ -31,10 +31,10 @@ export default function Header(){
  const hero=path==="/"&&!pastHero&&!open;
  const iconBtn=`relative grid h-10 w-10 shrink-0 place-items-center rounded-full transition hover:text-brand ${hero?"text-white hover:bg-white/10":"text-textdark hover:bg-surface"}`;
  return <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
-  <div className={`relative mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-3 rounded-2xl px-4 transition-all duration-300 sm:px-6 ${hero?"border border-transparent bg-transparent text-white shadow-none":"border border-surface bg-white/95 text-textdark shadow-[0_10px_35px_rgb(16_17_20/0.10)] backdrop-blur-xl"}`}>
+  <div className={`relative mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-2 rounded-2xl px-3 sm:h-16 sm:gap-3 transition-all duration-300 sm:px-6 ${hero?"border border-transparent bg-transparent text-white shadow-none":"border border-surface bg-white/95 text-textdark shadow-[0_10px_35px_rgb(16_17_20/0.10)] backdrop-blur-xl"}`}>
    <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label="Cariocas Infocel - início">
-    <Image src="/images/logo-cariocas-infocel.png" alt="" width={150} height={150} className="h-10 w-10 shrink-0 rounded-full object-cover ring-1 ring-white/40"/>
-    <span className={`font-display text-lg font-extrabold tracking-tight ${hero?"text-white":"text-textdark"}`}>Cariocas<span className="text-brand"> Infocel</span></span>
+    <Image src="/images/logo-cariocas-infocel.png" alt="" width={150} height={150} className="h-9 w-9 shrink-0 rounded-full object-cover ring-1 ring-white/40 sm:h-10 sm:w-10"/>
+    <span className={`font-display whitespace-nowrap text-[15px] font-extrabold tracking-tight min-[400px]:text-lg ${hero?"text-white":"text-textdark"}`}>Cariocas<span className="text-brand"> Infocel</span></span>
    </Link>
    <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-7 lg:flex xl:gap-9" aria-label="Navegação principal">
     {links.map(([label,href,chevron])=>{
@@ -46,7 +46,7 @@ export default function Header(){
      </Link>})}
    </nav>
    <div className="flex shrink-0 items-center gap-0.5 sm:gap-1.5">
-    <Link href="/loja" aria-label="Buscar acessórios" className={iconBtn}><Search className="h-5 w-5"/></Link>
+    <Link href="/loja" aria-label="Buscar acessórios" className={`${iconBtn} max-[359px]:hidden`}><Search className="h-5 w-5"/></Link>
     <Link href="/loja" aria-label="Favoritos" className={`${iconBtn} hidden sm:grid`}><Heart className="h-5 w-5"/></Link>
     <Link href="/carrinho" aria-label={`Carrinho com ${count} itens`} className={iconBtn}>
      <ShoppingCart className="h-5 w-5"/>

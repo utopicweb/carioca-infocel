@@ -254,7 +254,7 @@ export default function ForgeHardwareHero() {
         initial={false}
         animate={reduce || entered ? { opacity: 1, y: 0 } : { opacity: 0, y: 36 }}
         transition={{ duration: reduce ? 0 : 0.9, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-10 mx-auto grid w-[92%] max-w-[1320px] items-center gap-12 pb-16 pt-12 sm:pt-14 lg:grid-cols-[minmax(320px,0.82fr)_1.18fr] lg:gap-12 lg:py-4 xl:gap-14"
+        className="relative z-10 mx-auto grid w-[92%] max-w-[1320px] items-center gap-10 pb-14 pt-10 sm:gap-12 sm:pb-16 sm:pt-14 lg:grid-cols-[minmax(320px,0.82fr)_1.18fr] lg:gap-12 lg:py-4 xl:gap-14"
       >
         {/* Coluna esquerda: copy no padrão original do Forge, em escala elegante */}
         <div className="relative max-w-[520px] lg:-top-6">
@@ -268,7 +268,7 @@ export default function ForgeHardwareHero() {
             Acessórios pra valer
           </motion.p>
 
-          <h2 className="mt-6 font-display text-[clamp(2.5rem,3.5vw,3.75rem)] lg:mt-4 font-extrabold leading-[1.02] tracking-tight">
+          <h2 className="mt-5 font-display text-[2.1rem] font-extrabold leading-[1.05] tracking-tight min-[430px]:text-[2.4rem] sm:text-[clamp(2.5rem,3.5vw,3.75rem)] lg:mt-4">
             <span className="sr-only">{title.join(" ")}</span>
             {title.map((line, i) => (
               <span key={i} aria-hidden className="block overflow-hidden pb-[0.08em] -mb-[0.08em]">
@@ -295,7 +295,7 @@ export default function ForgeHardwareHero() {
               animate={reduce || entered ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
               exit={reduce ? undefined : { opacity: 0, y: -10 }}
               transition={{ delay: 0.55, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-7 max-w-[27rem] text-base leading-relaxed text-white sm:text-[17px] lg:mt-4"
+              className="mt-5 max-w-[27rem] text-[15px] leading-relaxed text-white sm:mt-7 sm:text-[17px] lg:mt-4"
             >
               {sub}
             </motion.p>
@@ -305,18 +305,18 @@ export default function ForgeHardwareHero() {
             initial={false}
             animate={reduce || entered ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
             transition={{ delay: 0.68, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-9 flex flex-wrap items-center gap-3 lg:mt-5"
+            className="mt-7 flex w-full flex-col gap-3 sm:mt-9 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center lg:mt-5"
           >
             <Link
               href="/loja"
-              className="group inline-flex h-[52px] items-center gap-2.5 rounded-2xl bg-brand px-6 text-[15px] font-bold text-white shadow-[0_14px_34px_-12px_rgb(23_105_255/.8)] transition hover:-translate-y-0.5 hover:bg-luminous"
+              className="group inline-flex h-[52px] w-full items-center justify-center gap-2.5 rounded-2xl bg-brand px-6 sm:w-auto text-[15px] font-bold text-white shadow-[0_14px_34px_-12px_rgb(23_105_255/.8)] transition hover:-translate-y-0.5 hover:bg-luminous"
             >
               Ver acessórios
               <ArrowRight className="h-[18px] w-[18px] transition-transform group-hover:translate-x-1" aria-hidden />
             </Link>
             <Link
               href="/assistencia"
-              className="inline-flex h-[52px] items-center rounded-2xl border border-white/45 px-6 text-[15px] font-semibold text-white transition hover:border-white hover:bg-white hover:text-ink"
+              className="inline-flex h-[52px] w-full items-center justify-center rounded-2xl border border-white/45 px-6 sm:w-auto text-[15px] font-semibold text-white transition hover:border-white hover:bg-white hover:text-ink"
             >
               Assistência técnica
             </Link>
@@ -326,7 +326,7 @@ export default function ForgeHardwareHero() {
             initial={false}
             animate={reduce || entered ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
             transition={{ delay: 0.8, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-9 flex flex-wrap gap-x-6 gap-y-2.5 text-sm font-semibold text-white lg:mt-5"
+            className="mt-7 flex flex-col gap-2.5 text-sm font-semibold text-white sm:mt-9 sm:flex-row sm:flex-wrap sm:gap-x-6 lg:mt-5"
           >
             <li className="inline-flex items-center gap-2">
               <BadgeCheck className="h-4.5 w-4.5 text-brand" aria-hidden /> Só acessórios, sem vender celular
@@ -355,7 +355,7 @@ export default function ForgeHardwareHero() {
               role="radiogroup"
               aria-label="Escolha um kit"
               onMouseLeave={() => setPreviewId(null)}
-              className="flex flex-wrap gap-1 rounded-[14px] border border-white/10 bg-[#1D1C1B] p-1"
+              className="-mx-1 flex snap-x gap-1.5 overflow-x-auto rounded-[14px] border border-white/10 bg-[#1D1C1B] p-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:flex-wrap sm:overflow-visible sm:p-1"
             >
               {kits.map((k) => {
                 const active = kitId === k.id;
@@ -370,7 +370,7 @@ export default function ForgeHardwareHero() {
                     onClick={() => pickKit(k)}
                     onMouseEnter={() => setPreviewId(active ? null : k.id)}
                     style={{ fontSize: 12 }}
-                    className={`relative flex h-11 min-w-0 flex-1 basis-[calc(50%-2px)] cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-[10px] px-1.5 text-[12px] font-semibold transition-colors duration-300 sm:basis-[calc(33.333%-4px)] xl:basis-[calc(20%-4px)] xl:gap-1.5 xl:px-1 xl:text-[11.5px] ${
+                    className={`relative flex h-11 shrink-0 snap-start cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-[10px] px-4 text-[12.5px] font-semibold transition-colors duration-300 sm:min-w-0 sm:flex-1 sm:basis-[calc(33.333%-4px)] sm:px-1.5 sm:text-[12px] xl:basis-[calc(20%-4px)] xl:gap-1.5 xl:px-1 xl:text-[11.5px] ${
                       active ? "text-white" : "text-white hover:text-white"
                     }`}
                   >
@@ -405,14 +405,14 @@ export default function ForgeHardwareHero() {
                 : { opacity: 0.01, scale: 1.06, filter: "blur(14px)" }
             }
             transition={{ delay: 0.2, duration: reduce ? 0 : 1.4, ease: [0.22, 1, 0.36, 1] }}
-            className="relative rounded-[22px] border border-white/10 bg-[#1D1C1B] p-2 pl-7 pt-7 shadow-[0_35px_90px_rgb(0_0_0/.55)] sm:p-2.5 sm:pl-8 sm:pt-8"
+            className="relative rounded-[22px] border border-white/10 bg-[#1D1C1B] p-2 shadow-[0_35px_90px_rgb(0_0_0/.55)] sm:p-2.5 sm:pl-8 sm:pt-8"
           >
-            <div aria-hidden className="absolute left-8 right-2.5 top-2 flex justify-between text-[9px] font-bold text-white sm:left-[42px]">
+            <div aria-hidden className="absolute left-8 right-2.5 top-2 hidden justify-between text-[9px] font-bold text-white sm:left-[42px] sm:flex">
               {Array.from({ length: 11 }, (_, i) => (
                 <span key={i}>{i}</span>
               ))}
             </div>
-            <div aria-hidden className="absolute bottom-2.5 left-2.5 top-8 flex w-4 flex-col justify-between text-[9px] font-bold text-white sm:top-[42px]">
+            <div aria-hidden className="absolute bottom-2.5 left-2.5 top-8 hidden w-4 flex-col justify-between text-[9px] font-bold text-white sm:top-[42px] sm:flex">
               {Array.from({ length: 10 }, (_, i) => (
                 <span key={i}>{i}</span>
               ))}
@@ -423,7 +423,7 @@ export default function ForgeHardwareHero() {
               onPointerMove={handleBoardPointer}
               onPointerLeave={() => moveLamp(22, 12)}
               style={{ "--lx": 22, "--ly": 12 } as React.CSSProperties}
-              className="relative aspect-[2288/1088] w-full overflow-hidden rounded-[14px] bg-black"
+              className="relative aspect-[4/3] w-full overflow-hidden rounded-[14px] bg-black min-[430px]:aspect-[16/10] sm:aspect-[2288/1088]"
               role="group"
               aria-label="Acessórios do kit: toque para incluir ou tirar do kit"
             >
@@ -568,12 +568,12 @@ export default function ForgeHardwareHero() {
             initial={false}
             animate={reduce || entered ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
             transition={{ delay: 0.85, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-4 flex flex-col gap-4 rounded-[20px] lg:mt-3 border border-white/10 bg-[#1D1C1B] p-3 sm:flex-row sm:items-center sm:gap-5 sm:pl-5"
+            className="mt-4 flex flex-col gap-3.5 rounded-[20px] border border-white/10 bg-[#1D1C1B] p-4 sm:flex-row sm:items-center sm:gap-5 sm:p-3 sm:pl-5 lg:mt-3"
           >
             <div className="min-w-0 shrink-0" aria-live="polite">
               <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-white">Seu kit</p>
-              <p className="mt-1 flex items-center text-[15px] font-bold text-white">
-                <span className="relative inline-flex h-[1.25em] overflow-hidden tabular-nums">
+              <p className="mt-1 flex flex-wrap items-center text-[15px] font-bold text-white">
+                <span className="relative inline-flex h-[1.25em] min-w-[1ch] justify-center overflow-hidden tabular-nums">
                   <AnimatePresence mode="popLayout" initial={false}>
                     <motion.span
                       key={selected.length}

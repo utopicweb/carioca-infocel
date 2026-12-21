@@ -13,10 +13,10 @@ export default function CinematicKitTransition() {
       className="bg-[#141414] text-white lg:flex lg:h-[27svh] lg:flex-col"
     >
       <div className="h-[2px] w-full bg-white/20" aria-hidden />
-      <div className="flex items-center justify-center px-4 py-16 sm:py-20 lg:flex-1 lg:py-0">
+      <div className="flex items-center justify-center px-4 py-10 sm:py-16 lg:flex-1 lg:py-0">
         <h2
           className="whitespace-nowrap text-center font-display font-bold leading-none tracking-tight text-white"
-          style={{ fontSize: "clamp(2.5rem, 5vw, 4.5rem)" }}
+          style={{ fontSize: "clamp(2.1rem, 10vw, 4.5rem)" }}
         >
           Monte seu kit
         </h2>

@@ -15,21 +15,21 @@ export default function ProductCard({product}:{product:Product}){
  const {add}=useCart(); const [fav,setFav]=useState(false); const [added,setAdded]=useState(false);
  const off=product.oldPrice?Math.round((1-product.price/product.oldPrice)*100):0;
  return <article className="card group relative flex flex-col overflow-hidden">
-  <div className="absolute left-3 top-3 z-10 flex flex-col gap-1.5">
+  <div className="absolute left-2 top-2 z-10 flex flex-col items-start gap-1 sm:left-3 sm:top-3 sm:gap-1.5">
    {product.badge&&<span className="pill bg-brand text-white">{product.badge}</span>}
    {off>0&&<span className="pill bg-ink text-white">-{off}% demo</span>}
   </div>
-  <button onClick={()=>setFav(!fav)} aria-label={fav?"Remover dos favoritos":"Favoritar"} aria-pressed={fav} className="absolute right-3 top-3 z-10 grid h-9 w-9 place-items-center rounded-full bg-white shadow-sm transition hover:scale-105">
+  <button onClick={()=>setFav(!fav)} aria-label={fav?"Remover dos favoritos":"Favoritar"} aria-pressed={fav} className="absolute right-2 top-2 z-10 grid h-8 w-8 sm:right-3 sm:top-3 sm:h-9 sm:w-9 place-items-center rounded-full bg-white shadow-sm transition hover:scale-105">
    <Heart className={`h-4.5 w-4.5 ${fav?"fill-brand text-brand":"text-muted"}`}/>
   </button>
   <Link href={`/produto/${product.slug}`} className="block"><ProductVisual product={product}/></Link>
-  <div className="flex flex-1 flex-col p-5">
-   <span className="text-xs font-bold uppercase tracking-widest text-brand">{product.category}</span>
-   <Link href={`/produto/${product.slug}`}><h3 className="mt-2 font-display text-base font-bold leading-snug text-textdark">{product.name}</h3></Link>
-   <p className="mt-1.5 flex items-center gap-1 text-sm text-muted"><Star className="h-4 w-4 fill-luminous text-luminous"/>{product.rating.toFixed(1).replace(".",",")} <span aria-hidden>·</span> demonstrativo</p>
-   <div className="mt-3 flex items-end gap-2">{product.oldPrice&&<span className="pb-0.5 text-sm text-muted line-through">{money(product.oldPrice)}</span>}<strong className="font-display text-xl text-textdark">{money(product.price)}</strong></div>
-   <button onClick={()=>{add(product.slug);setAdded(true);setTimeout(()=>setAdded(false),1600)}} className="btn btn-primary mt-4 w-full !min-h-11 text-sm">
-    {added?<><Check className="h-4 w-4"/>Adicionado</>:<><ShoppingBag className="h-4 w-4"/>Adicionar ao carrinho</>}
+  <div className="flex flex-1 flex-col p-3.5 sm:p-5">
+   <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-brand sm:text-xs sm:tracking-widest">{product.category}</span>
+   <Link href={`/produto/${product.slug}`}><h3 className="mt-1.5 font-display text-[13px] font-bold leading-snug text-textdark sm:mt-2 sm:text-base">{product.name}</h3></Link>
+   <p className="mt-1 flex items-center gap-1 text-xs text-muted sm:mt-1.5 sm:text-sm"><Star className="h-4 w-4 fill-luminous text-luminous"/>{product.rating.toFixed(1).replace(".",",")} <span aria-hidden>·</span> demonstrativo</p>
+   <div className="mt-2.5 flex flex-wrap items-end gap-x-1.5 gap-y-0 sm:mt-3 sm:gap-2">{product.oldPrice&&<span className="pb-0.5 text-xs text-muted line-through sm:text-sm">{money(product.oldPrice)}</span>}<strong className="font-display text-base text-textdark sm:text-xl">{money(product.price)}</strong></div>
+   <button onClick={()=>{add(product.slug);setAdded(true);setTimeout(()=>setAdded(false),1600)}} className="btn btn-primary mt-3 w-full px-2 !min-h-11 text-xs sm:mt-4 sm:text-sm">
+    {added?<><Check className="h-4 w-4"/>Adicionado</>:<><ShoppingBag className="h-4 w-4 shrink-0"/><span className="sm:hidden">Adicionar</span><span className="hidden sm:inline">Adicionar ao carrinho</span></>}
    </button>
   </div>
  </article>

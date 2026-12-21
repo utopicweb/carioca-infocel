@@ -74,34 +74,34 @@ export default function ScrollCamera({
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden bg-gradient-to-b from-[#EAF2FF] to-white px-4 py-16 text-[#101114] sm:px-6 sm:py-20"
+      className="relative overflow-hidden bg-gradient-to-b from-[#EAF2FF] to-white px-5 py-12 text-[#101114] sm:px-6 sm:py-20"
       aria-label={title}
     >
       <h2
         ref={titleRef}
-        className="relative z-10 text-center font-display font-extrabold leading-[1.02] tracking-tight will-change-transform"
-        style={{ fontSize: "clamp(2.5rem, 6vw, 4.5rem)", textWrap: "balance" }}
+        className="relative z-10 text-center font-display text-[2.15rem] font-extrabold leading-[1.05] tracking-tight will-change-transform sm:text-[clamp(2.5rem,6vw,4.5rem)]"
+        style={{ textWrap: "balance" }}
       >
         {title}
       </h2>
 
-      <div className="mx-auto mt-10 flex w-full max-w-6xl items-end justify-center gap-2 sm:mt-12 sm:gap-6">
+      <div className="-mx-5 mt-8 flex w-[calc(100%+2.5rem)] snap-x snap-mandatory items-stretch gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-auto sm:mt-12 sm:w-full sm:max-w-6xl sm:items-end sm:justify-center sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0">
         {cards.map((card, i) => (
           <div
             key={i}
             ref={card.ref}
-            className="relative aspect-[3/5] w-full max-w-[360px] shrink overflow-hidden rounded-2xl shadow-[0_24px_60px_rgba(23,105,255,0.18)] ring-1 ring-black/5 will-change-transform sm:aspect-[3/4] sm:rounded-3xl"
+            className="relative aspect-[3/4] w-[74%] max-w-[300px] shrink-0 snap-center overflow-hidden rounded-3xl sm:w-full sm:max-w-[360px] sm:shrink shadow-[0_24px_60px_rgba(23,105,255,0.18)] ring-1 ring-black/5 will-change-transform"
             style={{ maxHeight: "460px" }}
           >
             <Image
               src={card.src}
               alt={card.alt}
               fill
-              sizes="(max-width: 768px) 33vw, 360px"
+              sizes="(max-width: 640px) 74vw, 360px"
               className="object-cover"
             />
             {card.label && (
-              <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/35 to-transparent px-4 pb-4 pt-14 text-left font-display text-base font-extrabold text-white sm:px-6 sm:pb-6 sm:text-2xl">
+              <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/35 to-transparent px-5 pb-5 pt-14 text-left font-display text-xl font-extrabold text-white sm:px-6 sm:pb-6 sm:text-2xl">
                 {card.label}
               </span>
             )}

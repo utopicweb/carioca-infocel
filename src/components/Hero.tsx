@@ -195,7 +195,7 @@ export default function Hero({
     >
       <video
         ref={videoRef}
-        className="absolute inset-0 h-full w-full object-contain object-[50%_8%] md:object-cover md:object-center"
+        className="absolute inset-0 h-full w-full object-cover object-center"
         src={videoSrc}
         poster={posterSrc}
         autoPlay
@@ -250,12 +250,13 @@ export default function Hero({
 
 
 
-      <div className="relative z-20 flex h-full flex-col items-start justify-center px-6 pb-24 pt-28 text-left sm:px-10 lg:px-16">
+      <div aria-hidden className="absolute inset-0 z-10 bg-gradient-to-t from-black/85 via-black/25 to-black/35 md:hidden" />
+      <div className="relative z-20 flex h-full flex-col items-start justify-end px-5 pb-32 pt-24 text-left sm:px-10 md:justify-center md:pb-24 md:pt-28 lg:px-16">
         {activeEyebrow && (
           <p
             key={activeEyebrow}
             ref={eyebrowRef}
-            className="mb-6 inline-flex items-center gap-2 rounded-full border border-luminous/50 bg-black/40 px-4 py-2 text-[11px] font-extrabold uppercase tracking-[0.18em] text-luminous backdrop-blur sm:text-xs"
+            className="mb-5 inline-flex max-w-full items-center gap-2 rounded-full border border-luminous/50 bg-black/40 px-3.5 py-2 text-[10px] font-extrabold uppercase tracking-[0.14em] text-luminous backdrop-blur sm:mb-6 sm:px-4 sm:text-xs sm:tracking-[0.18em]"
           >
             <Sparkles className="h-4 w-4" aria-hidden />
             {activeEyebrow}
@@ -264,8 +265,8 @@ export default function Hero({
 
         <h1
           ref={headlineRef}
-          className="max-w-3xl font-display font-extrabold leading-[1.02] tracking-tight"
-          style={{ fontSize: "clamp(2.8rem, 7vw, 5.5rem)", textWrap: "balance" }}
+          className="max-w-3xl font-display text-[2.5rem] font-extrabold leading-[1.04] tracking-tight min-[430px]:text-[2.8rem] md:text-[clamp(2.8rem,7vw,5.5rem)]"
+          style={{ textWrap: "balance" }}
           aria-live="polite"
         >
           {words.map((word, i) => (
@@ -281,9 +282,8 @@ export default function Hero({
 
         <p
           ref={subRef}
-          className="mt-6 max-w-xl leading-relaxed"
+          className="mt-4 max-w-xl text-[15px] leading-relaxed sm:mt-6 sm:text-base"
           style={{
-            fontSize: "clamp(0.95rem, 2vw, 1.15rem)",
             color: "rgba(255,255,255,0.75)",
             textWrap: "balance",
           }}
@@ -291,22 +291,22 @@ export default function Hero({
           {subHeadline}
         </p>
 
-        <div ref={actionsRef} className="mt-9">
-          <div className="flex flex-wrap items-center gap-3">
+        <div ref={actionsRef} className="mt-7 w-full sm:mt-9 sm:w-auto">
+          <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
             <Link
               href="/loja"
-              className="inline-flex min-h-[52px] items-center justify-center rounded-full border border-white/50 px-7 font-bold text-white transition hover:border-luminous hover:text-luminous"
+              className="inline-flex min-h-[52px] w-full items-center justify-center rounded-full border border-white/60 bg-black/25 px-7 font-bold text-white backdrop-blur transition hover:border-luminous hover:text-luminous sm:w-auto sm:bg-transparent sm:backdrop-blur-0"
             >
               Ver acessórios
             </Link>
             <Link
               href="/assistencia"
-              className="btn btn-primary px-7"
+              className="btn btn-primary w-full px-7 sm:w-auto"
             >
               Assistência técnica
             </Link>
           </div>
-          <p className="mt-7 flex items-center gap-2 text-sm text-white/70">
+          <p className="mt-5 flex items-start gap-2 text-[13px] leading-snug text-white/75 sm:mt-7 sm:items-center sm:text-sm">
             <ShieldCheck className="h-5 w-5 shrink-0 text-luminous" aria-hidden />
             Loja de acessórios · sem vender celular · entrega no Rio
           </p>
@@ -315,7 +315,7 @@ export default function Hero({
 
       <div
         ref={scrollRef}
-        className="absolute bottom-7 left-1/2 z-20 flex -translate-x-1/2 flex-col items-center gap-1.5"
+        className="absolute bottom-5 left-1/2 z-20 flex -translate-x-1/2 flex-col items-center gap-1 sm:bottom-7 sm:gap-1.5"
         aria-hidden="true"
       >
         <span className="rounded-full border border-white/25 bg-black/35 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.28em] text-white/85 backdrop-blur">
