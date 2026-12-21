@@ -1,5 +1,7 @@
 import Link from "next/link";
 import {ArrowRight,BatteryCharging,Cable,Headphones,Layers,MapPin,RotateCcw,ShieldCheck,Smartphone,Truck,Wrench,Zap} from "lucide-react";
+import Hero from "@/components/Hero";
+import {disassemblyPhases} from "@/components/hero-phases";
 import HeroFrames from "@/components/hero-frames";
 import ForgeHardwareHero from "@/components/ui/forge-hardware-hero";
 import ProductCard from "@/components/product-card";
@@ -11,6 +13,7 @@ const services:[React.ElementType,string][]=[[Smartphone,"Tela e display"],[Batt
 export default function Home(){
  const featured=products.slice(0,4); const deals=products.filter(p=>p.oldPrice).slice(0,4);
  return <>
+ <Hero videoSrc="/videos/hero-exemplo.mp4" phases={disassemblyPhases} showHud={false}/>
  <ForgeHardwareHero/>
  <HeroFrames/>
  <section className="border-b border-surface bg-white"><div className="ds-container grid gap-6 py-8 sm:grid-cols-2 lg:grid-cols-4">

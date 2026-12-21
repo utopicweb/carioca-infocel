@@ -1,0 +1,282 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
+
+type NavLink = { label: string; href: string };
+
+/** Headline phase synced to the video timeline. `at` is a fraction of the
+ *  video duration (0–1); `spread` pushes the words apart like the phone
+ *  opening up (0 = assembled, 1 = fully exploded). */
+export type HeroPhase = { at: number; text: string; spread?: number };
+
+type HeroProps = {
+  videoSrc: string;
+  posterSrc?: string;
+  logoSrc?: string;
+  logoAlt?: string;
+  headline?: string;
+  subHeadline?: string;
+  navLinks?: NavLink[];
+  /** When provided, the headline changes with the video phases and the
+   *  words spread apart / come back together with the disassembly. */
+  phases?: HeroPhase[];
+  /** Internal logo/nav HUD. Hide when the page already has a global header. */
+  showHud?: boolean;
+};
+
+const defaultNavLinks: NavLink[] = [
+  { label: "Home", href: "/" },
+  { label: "Sobre", href: "/sobre" },
+  { label: "Projetos", href: "/loja" },
+  { label: "Contato", href: "/assistencia" },
+];
+
+export default function Hero({
+  videoSrc,
+  posterSrc,
+  logoSrc = "/images/logo-cariocas-infocel.png",
+  logoAlt = "Cariocas Infocel",
+  headline = "Tecnologia em movimento.",
+  subHeadline = "Acessórios e assistência técnica para o seu celular, sem complicação.",
+  navLinks = defaultNavLinks,
+  phases,
+  showHud = true,
+}: HeroProps) {
+  const sectionRef = useRef<HTMLElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const overlayRef = useRef<HTMLDivElement>(null);
+  const hudRef = useRef<HTMLDivElement>(null);
+  const headlineRef = useRef<HTMLHeadingElement>(null);
+  const subRef = useRef<HTMLParagraphElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const scrollLineRef = useRef<HTMLSpanElement>(null);
+  const enteredRef = useRef(false);
+  const [phaseIndex, setPhaseIndex] = useState(0);
+
+  const activeHeadline = phases ? phases[phaseIndex].text : headline;
+  const activeSpread = phases ? (phases[phaseIndex].spread ?? 0) : 0;
+
+  // Entrance timeline (runs once).
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      const words = headlineRef.current?.querySelectorAll<HTMLElement>(".hero-word");
+
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        gsap.set(
+          [overlayRef.current, hudRef.current, subRef.current, scrollRef.current],
+          { opacity: 1, y: 0 },
+        );
+        if (words) gsap.set(words, { clipPath: "inset(0% 0 0 0)" });
+        enteredRef.current = true;
+        return;
+      }
+
+      gsap.set(overlayRef.current, { opacity: 0 });
+      if (hudRef.current) gsap.set(hudRef.current, { opacity: 0, y: -30 });
+      if (words) gsap.set(words, { clipPath: "inset(100% 0 0 0)" });
+      gsap.set(subRef.current, { opacity: 0, y: 24 });
+      gsap.set(scrollRef.current, { opacity: 0 });
+
+      // 0.4s of silence before anything moves.
+      const tl = gsap.timeline({
+        delay: 0.4,
+        defaults: { ease: "power3.out" },
+        onComplete: () => {
+          enteredRef.current = true;
+        },
+      });
+
+      tl.to(overlayRef.current, { opacity: 1, duration: 0.8, ease: "power2.out" }, 0);
+      if (hudRef.current) tl.to(hudRef.current, { opacity: 1, y: 0, duration: 0.7 }, 0.3);
+      if (words) {
+        tl.to(words, { clipPath: "inset(0% 0 0 0)", duration: 0.9, stagger: 0.08 }, 0.55);
+      }
+      tl.to(subRef.current, { opacity: 1, y: 0, duration: 0.8 }, ">+0.2");
+      tl.to(scrollRef.current, { opacity: 1, duration: 0.6 }, ">-0.2");
+      tl.add(() => {
+        gsap.to(scrollLineRef.current, {
+          opacity: 0.4,
+          duration: 1,
+          ease: "sine.inOut",
+          repeat: -1,
+          yoyo: true,
+        });
+      });
+
+      gsap.to(scrollRef.current, {
+        opacity: 0,
+        ease: "none",
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top top",
+          end: "+=100",
+          scrub: 1,
+        },
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  // Watch the video clock and switch phases in sync with the disassembly.
+  useEffect(() => {
+    if (!phases || phases.length < 2) return;
+    let raf = 0;
+    const tick = () => {
+      const video = videoRef.current;
+      if (video && video.duration > 0) {
+        const progress = video.currentTime / video.duration;
+        let next = 0;
+        phases.forEach((phase, i) => {
+          if (progress >= phase.at) next = i;
+        });
+        setPhaseIndex((current) => (current === next ? current : next));
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [phases]);
+
+  // Animate each new phrase in, spreading the words like the phone opening.
+  useEffect(() => {
+    if (!phases || !enteredRef.current) return;
+    const words = headlineRef.current?.querySelectorAll<HTMLElement>(".hero-word");
+    if (!words || words.length === 0) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const center = (words.length - 1) / 2;
+    gsap.fromTo(
+      words,
+      { clipPath: "inset(100% 0 0 0)", y: 30, x: 0, opacity: 0 },
+      {
+        clipPath: "inset(0% 0 0 0)",
+        y: 0,
+        opacity: 1,
+        x: (i) => (i - center) * 14 * activeSpread,
+        duration: 0.85,
+        stagger: 0.07,
+        ease: "power3.out",
+        overwrite: "auto",
+      },
+    );
+    // Sub-headline only makes sense on the final, assembled phrase.
+    gsap.to(subRef.current, {
+      opacity: phaseIndex === phases.length - 1 ? 1 : 0.25,
+      duration: 0.6,
+      ease: "power2.out",
+      overwrite: "auto",
+    });
+  }, [phaseIndex, phases, activeSpread]);
+
+  const words = activeHeadline.split(" ");
+
+  return (
+    <section
+      id="hero"
+      ref={sectionRef}
+      className="relative h-[100svh] w-full overflow-hidden bg-[#030303] text-white"
+      aria-label="Hero"
+    >
+      <video
+        ref={videoRef}
+        className="absolute inset-0 h-full w-full object-cover"
+        src={videoSrc}
+        poster={posterSrc}
+        autoPlay
+        muted
+        loop
+        playsInline
+        aria-hidden="true"
+      />
+
+      <div
+        ref={overlayRef}
+        className="absolute inset-0 z-10"
+        style={{ backgroundColor: "rgba(0,0,0,0.55)" }}
+        aria-hidden="true"
+      />
+
+      {showHud && (
+      <div
+        ref={hudRef}
+        className="absolute inset-x-0 top-0 z-20 flex items-center justify-between px-6 py-6 sm:px-10"
+      >
+        <Link href="/" aria-label={logoAlt} className="flex items-center gap-3">
+          <Image
+            src={logoSrc}
+            alt={logoAlt}
+            width={44}
+            height={44}
+            className="h-11 w-11 rounded-full object-cover"
+            priority
+          />
+          <span className="font-display text-lg font-extrabold tracking-tight">
+            Cariocas<span className="text-luminous"> Infocel</span>
+          </span>
+        </Link>
+
+        <nav aria-label="Navegação da hero" className="hidden items-center gap-8 md:flex">
+          {navLinks.map((link) => (
+            <Link
+              key={link.label}
+              href={link.href}
+              className="text-sm font-semibold text-white/80 transition hover:text-white"
+            >
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+      </div>
+      )}
+
+      <div className="relative z-20 flex h-full flex-col items-center justify-center px-6 text-center">
+        <h1
+          ref={headlineRef}
+          className="max-w-5xl font-display font-extrabold leading-[1.02] tracking-tight"
+          style={{ fontSize: "clamp(2.8rem, 7vw, 5.5rem)", textWrap: "balance" }}
+          aria-live="polite"
+        >
+          {words.map((word, i) => (
+            <span
+              key={`${phaseIndex}-${word}-${i}`}
+              className="hero-word inline-block will-change-[clip-path,transform]"
+            >
+              {word}
+              {i < words.length - 1 ? "\u00A0" : ""}
+            </span>
+          ))}
+        </h1>
+
+        <p
+          ref={subRef}
+          className="mt-6 max-w-2xl leading-relaxed"
+          style={{
+            fontSize: "clamp(0.9rem, 2vw, 1.15rem)",
+            color: "rgba(255,255,255,0.55)",
+            textWrap: "balance",
+          }}
+        >
+          {subHeadline}
+        </p>
+      </div>
+
+      <div
+        ref={scrollRef}
+        className="absolute inset-x-0 bottom-8 z-20 flex flex-col items-center gap-3"
+        aria-hidden="true"
+      >
+        <span className="text-[11px] font-bold uppercase tracking-[0.35em] text-white/70">
+          scroll
+        </span>
+        <span ref={scrollLineRef} className="block h-12 w-px bg-white" />
+      </div>
+    </section>
+  );
+}
