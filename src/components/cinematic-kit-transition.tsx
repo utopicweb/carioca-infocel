@@ -84,17 +84,24 @@ export default function CinematicKitTransition() {
           <p className="ckt-eyebrow text-[11px] font-bold uppercase tracking-[0.35em] text-[#398BFF] sm:text-xs">
             Acessórios · Assistência · Entrega no Rio
           </p>
-          <h2 className="mt-5 font-display font-extrabold leading-[0.95] tracking-tight" style={{ fontSize: "clamp(3.2rem, 11vw, 9rem)" }}>
-            <span className="block overflow-hidden pb-1">
-              <span className="ckt-line-inner block">Monte</span>
-            </span>
+          <div
+            className="ckt-rule mx-auto mt-7 h-px w-[min(56rem,86vw)] origin-center bg-gradient-to-r from-transparent via-white/30 to-transparent"
+            aria-hidden
+          />
+          <h2
+            className="mt-6 whitespace-nowrap font-display font-extrabold leading-none tracking-tight"
+            style={{ fontSize: "clamp(2.4rem, 8.5vw, 7.5rem)" }}
+          >
             <span className="block overflow-hidden pb-2">
               <span className="ckt-line-inner block">
-                seu <span className="text-[#398BFF]">kit</span>
+                Monte seu <span className="text-[#398BFF]">kit</span>
               </span>
             </span>
           </h2>
-          <div className="ckt-rule mx-auto mt-6 h-[3px] w-40 origin-center rounded-full bg-[#1769FF]" aria-hidden />
+          <div
+            className="ckt-rule mx-auto mt-4 h-px w-[min(56rem,86vw)] origin-center bg-gradient-to-r from-transparent via-white/30 to-transparent"
+            aria-hidden
+          />
           <p className="ckt-sub mx-auto mt-6 max-w-md text-base text-white/70 sm:text-lg">
             Escolha os acessórios do seu aparelho e monte do seu jeito.
           </p>

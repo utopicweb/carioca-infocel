@@ -26,6 +26,8 @@ const assets = [
   "../public/images/produtos/suporte-mesa-articulado.webp",
   "../public/images/banners/banner-monte-seu-kit.webp",
   "../public/images/banners/banner-assistencia-tecnica.webp",
+  "../public/images/banners/banner-combo-protecao.webp",
+  "../public/images/banners/banner-kit-energia-audio.webp",
   "../src/app/icon.png",
   "../src/app/apple-icon.png",
   "../src/app/favicon.ico",

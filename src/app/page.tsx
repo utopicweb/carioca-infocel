@@ -1,5 +1,5 @@
 import Link from "next/link";
-import {ArrowRight,BatteryCharging,Cable,Headphones,Layers,MapPin,ShieldCheck,Smartphone,Wrench,Zap} from "lucide-react";
+import {ArrowRight,BatteryCharging,Cable,Car,Headphones,Layers,MapPin,ShieldCheck,Smartphone,Wrench,Zap} from "lucide-react";
 import Hero from "@/components/Hero";
 import {disassemblyPhases} from "@/components/hero-phases";
 import ForgeHardwareHero from "@/components/ui/forge-hardware-hero";
@@ -9,10 +9,11 @@ import ScrollCamera from "@/components/ScrollCamera";
 import ProductCard from "@/components/product-card";
 import Newsletter from "@/components/newsletter";
 import {products} from "@/data/products";
-const cats:[string,React.ElementType,string][]=[["Capas",ShieldCheck,"Proteção com estilo"],["Películas",Layers,"Tela protegida"],["Energia",Zap,"Carga rápida"],["Áudio",Headphones,"Som para todo dia"],["Cabos e adaptadores",Cable,"Conexão sem falha"],["Suportes",Smartphone,"Ângulo perfeito"]];
+const cats:[string,React.ElementType][]=[["Capas",Smartphone],["Películas",Layers],["Energia",Zap],["Áudio",Headphones],["Cabos e adaptadores",Cable],["Suportes",Car]];
+const featuredSlugs=["capa-magsafe-transparente","capa-couro-premium","pelicula-vidro-3d","carregador-turbo-25w"];
 const services:[React.ElementType,string][]=[[Smartphone,"Tela e display"],[BatteryCharging,"Bateria e carga"],[Zap,"Diagnóstico elétrico"],[ShieldCheck,"Proteção pós-reparo"]];
 export default function Home(){
- const featured=products.slice(0,4); const deals=products.filter(p=>p.oldPrice).slice(0,4);
+ const featured=featuredSlugs.map(slug=>products.find(p=>p.slug===slug)).filter(Boolean) as typeof products;
  return <>
  {/* Hero -> transição cinematográfica "Monte seu kit" -> kit 100vh grafite
      -> marquee azul/branca -> Nossos serviços. */}
@@ -24,24 +25,27 @@ export default function Home(){
  <MarqueeBand/>
  <ScrollCamera title="Nossos serviços." card1Src="/images/servicos/acessorios.webp" card1Alt="Acessórios para celular" card1Label="Acessórios" card2Src="/images/servicos/assistencia.webp" card2Alt="Assistência técnica para celular" card2Label="Assistência" card3Src="/images/servicos/troca-tela.webp" card3Alt="Troca de tela de celular" card3Label="Troca de tela"/>
  <section id="vitrine" className="scroll-mt-28 bg-white"><div className="ds-container py-16 sm:py-20">
-  <div className="flex flex-wrap items-end justify-between gap-4"><div><h2 className="section-title">Acessórios em destaque</h2><p className="mt-2 text-muted">Os queridinhos para proteger, carregar e ouvir. Preços demonstrativos.</p></div><Link href="/loja" className="btn btn-tertiary">Ver todos <ArrowRight className="h-4 w-4"/></Link></div>
-  <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">{featured.map(p=><ProductCard key={p.slug} product={p}/>)}</div>
- </div></section>
- <section className="bg-white pb-16 sm:pb-20"><div className="ds-container">
-  <Link href="/loja" className="group block overflow-hidden rounded-special bg-[#141414]" aria-label="Monte seu kit — ver acessórios na loja">
-   {/* eslint-disable-next-line @next/next/no-img-element */}
-   <img src="/images/banners/banner-monte-seu-kit.webp" alt="Monte seu kit — acessórios e assistência técnica Cariocas Infocel" className="w-full transition duration-700 group-hover:scale-[1.015]"/>
-  </Link>
+  <div className="flex flex-wrap items-end justify-between gap-4"><div><h2 className="section-title">Acessórios em destaque</h2><p className="mt-2 text-muted">Os mais procurados para proteger, carregar e conectar.</p></div><Link href="/loja" className="inline-flex items-center gap-1.5 font-bold text-brand hover:underline">Ver todos <ArrowRight className="h-4 w-4"/></Link></div>
+  <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">{featured.map(p=><ProductCard key={p.slug} product={p}/>)}</div>
  </div></section>
  <section id="categorias" className="scroll-mt-28 bg-surface"><div className="ds-container py-16 sm:py-20">
-  <div className="flex flex-wrap items-end justify-between gap-4"><div><h2 className="section-title">Compre por categoria</h2><p className="mt-2 text-muted">Só acessórios e serviços. Não vendemos celulares.</p></div><Link href="/loja" className="btn btn-tertiary">Loja completa <ArrowRight className="h-4 w-4"/></Link></div>
-  <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-   {cats.map(([name,Icon,desc])=><Link key={name} href={`/loja?cat=${encodeURIComponent(name)}`} className="card group flex flex-col items-center px-4 py-8 text-center"><span className="grid h-16 w-16 place-items-center rounded-full bg-surface text-brand transition group-hover:bg-brand group-hover:text-white"><Icon className="h-8 w-8" strokeWidth={1.5}/></span><strong className="mt-4 font-display text-textdark">{name}</strong><small className="mt-1 text-muted">{desc}</small></Link>)}
+  <div className="flex flex-wrap items-end justify-between gap-4"><h2 className="section-title">Compre por categoria</h2><Link href="/loja" className="inline-flex items-center gap-1.5 font-bold text-brand hover:underline">Loja completa <ArrowRight className="h-4 w-4"/></Link></div>
+  <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+   {cats.map(([name,Icon])=><Link key={name} href={`/loja?cat=${encodeURIComponent(name)}`} className="group flex items-center gap-4 rounded-2xl border border-black/5 bg-white px-6 py-5 shadow-[0_1px_2px_rgb(23_26_32/.05)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgb(23_26_32/.10)]"><Icon className="h-6 w-6 shrink-0 text-brand" strokeWidth={1.7} aria-hidden/><strong className="font-display text-[15px] font-bold text-textdark">{name}</strong></Link>)}
   </div>
  </div></section>
  <section id="ofertas" className="scroll-mt-28 bg-white"><div className="ds-container py-16 sm:py-20">
-  <div className="flex flex-wrap items-end justify-between gap-4"><div><h2 className="section-title">Ofertas demonstrativas</h2><p className="mt-2 text-muted">Preços de vitrine do protótipo, sujeitos à confirmação oficial.</p></div><Link href="/loja" className="btn btn-tertiary">Ver todas <ArrowRight className="h-4 w-4"/></Link></div>
-  <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">{deals.map(p=><ProductCard key={p.slug} product={p}/>)}</div>
+  <h2 className="section-title">Ofertas em destaque</h2>
+  <div className="mt-8 grid gap-6 lg:grid-cols-2">
+   <Link href="/loja?cat=Capas" className="group block overflow-hidden rounded-[20px] bg-[#141414]" aria-label="Combo Proteção capa e película — ver oferta">
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    <img src="/images/banners/banner-combo-protecao.webp" alt="Combo Proteção: Capa + Película 3D, ganhe 15% de desconto no kit completo" className="aspect-[16/7] w-full object-cover transition duration-700 group-hover:scale-[1.02]"/>
+   </Link>
+   <Link href="/loja?cat=Energia" className="group block overflow-hidden rounded-[20px] bg-brand" aria-label="Kit Energia e Áudio — ver ofertas">
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    <img src="/images/banners/banner-kit-energia-audio.webp" alt="Kit Energia e Áudio: carregador turbo e fone Bluetooth com preço especial" className="aspect-[16/7] w-full object-cover transition duration-700 group-hover:scale-[1.02]"/>
+   </Link>
+  </div>
  </div></section>
  <section className="bg-white pb-16 sm:pb-20"><div className="ds-container">
   <Link href="/assistencia" className="group block overflow-hidden rounded-special bg-[#141414]" aria-label="Assistência técnica — solicitar orçamento">
