@@ -64,3 +64,9 @@ button,input,select,textarea{font:inherit}
 .whatsapp-float{animation:whatsapp-in .7s cubic-bezier(.22,1,.36,1) .8s both}
 @media(prefers-reduced-motion:reduce){.whatsapp-float{animation:none}}
 
+
+/* Faixa marquee infinita abaixo do monte seu kit */
+@keyframes marquee-scroll{to{transform:translateX(-50%)}}
+.marquee-track{animation:marquee-scroll 45s linear infinite;will-change:transform}
+.marquee-band:hover .marquee-track{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.marquee-track{animation:none}}

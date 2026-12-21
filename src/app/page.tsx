@@ -3,6 +3,7 @@ import {ArrowRight,BatteryCharging,Cable,Headphones,Layers,MapPin,ShieldCheck,Sm
 import Hero from "@/components/Hero";
 import {disassemblyPhases} from "@/components/hero-phases";
 import ForgeHardwareHero from "@/components/ui/forge-hardware-hero";
+import MarqueeBand from "@/components/marquee-band";
 import ScrollCamera from "@/components/ScrollCamera";
 import ProductCard from "@/components/product-card";
 import Newsletter from "@/components/newsletter";
@@ -17,6 +18,7 @@ export default function Home(){
  <Hero videoSrc="/videos/hero-exemplo.mp4" phases={disassemblyPhases} showHud={false}/>
  <ForgeHardwareHero/>
  </div>
+ <MarqueeBand/>
  <ScrollCamera title="Nossos serviços." card1Src="/images/servicos/acessorios.webp" card1Alt="Acessórios para celular" card1Label="Acessórios" card2Src="/images/servicos/assistencia.webp" card2Alt="Assistência técnica para celular" card2Label="Assistência" card3Src="/images/servicos/troca-tela.webp" card3Alt="Troca de tela de celular" card3Label="Troca de tela"/>
  <section id="vitrine" className="scroll-mt-28 bg-white"><div className="ds-container py-16 sm:py-20">
   <div className="flex flex-wrap items-end justify-between gap-4"><div><h2 className="section-title">Acessórios em destaque</h2><p className="mt-2 text-muted">Os queridinhos para proteger, carregar e ouvir. Preços demonstrativos.</p></div><Link href="/loja" className="btn btn-tertiary">Ver todos <ArrowRight className="h-4 w-4"/></Link></div>
