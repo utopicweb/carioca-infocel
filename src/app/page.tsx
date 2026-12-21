@@ -37,13 +37,27 @@ export default function Home(){
  <section id="ofertas" className="scroll-mt-28 bg-white"><div className="ds-container py-16 sm:py-20">
   <h2 className="section-title">Ofertas em destaque</h2>
   <div className="mt-8 grid gap-6 lg:grid-cols-2">
-   <Link href="/loja?cat=Capas" className="group block overflow-hidden rounded-[20px] bg-[#141414]" aria-label="Combo Proteção capa e película — ver oferta">
+   <Link href="/loja?cat=Capas" className="group relative block overflow-hidden rounded-[20px] bg-[#141414] text-white" aria-label="Combo Proteção capa e película — ver oferta">
     {/* eslint-disable-next-line @next/next/no-img-element */}
-    <img src="/images/banners/banner-combo-protecao.webp" alt="Combo Proteção: Capa + Película 3D, ganhe 15% de desconto no kit completo" className="aspect-[16/7] w-full object-cover transition duration-700 group-hover:scale-[1.02]"/>
+    <img src="/images/banners/banner-combo-protecao.webp" alt="" className="aspect-[16/7] w-full object-cover transition duration-700 group-hover:scale-[1.02]"/>
+    <span aria-hidden className="absolute inset-0 bg-gradient-to-r from-black/55 via-black/20 to-transparent"/>
+    <span className="absolute inset-0 flex max-w-[62%] flex-col items-start justify-center p-6 sm:p-10">
+     <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-white/60">Proteção completa</span>
+     <span className="mt-3 font-display text-[1.7rem] font-extrabold leading-[1.02] tracking-tight sm:text-4xl lg:text-[2.75rem]">Combo<br/>Proteção</span>
+     <span className="mt-3 text-sm leading-relaxed text-white/75 sm:text-base">Capa + película 3D.<br/>15% off no kit completo.</span>
+     <span className="mt-5 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-[#141414] transition group-hover:gap-3">Garantir oferta <ArrowRight className="h-4 w-4"/></span>
+    </span>
    </Link>
-   <Link href="/loja?cat=Energia" className="group block overflow-hidden rounded-[20px] bg-brand" aria-label="Kit Energia e Áudio — ver ofertas">
+   <Link href="/loja?cat=Energia" className="group relative block overflow-hidden rounded-[20px] bg-brand text-white" aria-label="Kit Energia e Áudio — ver ofertas">
     {/* eslint-disable-next-line @next/next/no-img-element */}
-    <img src="/images/banners/banner-kit-energia-audio.webp" alt="Kit Energia e Áudio: carregador turbo e fone Bluetooth com preço especial" className="aspect-[16/7] w-full object-cover transition duration-700 group-hover:scale-[1.02]"/>
+    <img src="/images/banners/banner-kit-energia-audio.webp" alt="" className="aspect-[16/7] w-full object-cover transition duration-700 group-hover:scale-[1.02]"/>
+    <span aria-hidden className="absolute inset-0 bg-gradient-to-r from-[#0a2a7a]/45 via-transparent to-transparent"/>
+    <span className="absolute inset-0 flex max-w-[62%] flex-col items-start justify-center p-6 sm:p-10">
+     <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-white/65">Energia &amp; áudio</span>
+     <span className="mt-3 font-display text-[1.7rem] font-extrabold leading-[1.02] tracking-tight sm:text-4xl lg:text-[2.75rem]">Kit Energia<br/>&amp; Áudio</span>
+     <span className="mt-3 text-sm leading-relaxed text-white/80 sm:text-base">Carregador turbo +<br/>fone Bluetooth.</span>
+     <span className="mt-5 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-[#0a2a7a] transition group-hover:gap-3">Ver ofertas <ArrowRight className="h-4 w-4"/></span>
+    </span>
    </Link>
   </div>
  </div></section>
