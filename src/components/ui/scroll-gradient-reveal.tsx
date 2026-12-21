@@ -3,24 +3,28 @@
 import { useEffect, useRef } from "react";
 
 /**
- * Transição hero -> monte seu kit, refeita do zero.
+ * Transição hero -> monte seu kit, no efeito descrito por Erick:
+ * ao deslizar, começa com um detalhe azul e depois caminha pro preto.
  *
- * Nada de seção sticky de tela cheia: é uma faixa curta em fluxo normal,
- * rente ao fim da hero. Ao rolar, uma onda azul sobe só na parte inferior
- * da faixa (nunca vira tela de cor chapada) e desemboca na mesma
- * superfície azul-escura que a seção do kit herda — sem bloco preto
- * próprio, sem emenda atrás do título e sem vazio.
+ * Faixa em fluxo normal, rente ao fim da hero (nada vaza para dentro
+ * dela: a colina começa escondida abaixo da faixa). Ao rolar, primeiro
+ * aparece só a borda azul da colina — crista luminosa #398BFF com halo,
+ * como um brilho/faixa azul subindo — e logo abaixo dela o interior
+ * preto caminha e toma a faixa, desembocando no monte seu kit sobre o
+ * preto. Não é tela azul chapada: azul é só o detalhe da borda, o
+ * corpo é preto desde o início. A faixa é curta: com pouca rolagem a
+ * colina assenta e o título do kit aparece, sem emenda.
  */
 export default function ScrollGradientReveal() {
   const sectionRef = useRef<HTMLElement>(null);
-  const waveRef = useRef<SVGSVGElement>(null);
-  const waveBackRef = useRef<SVGSVGElement>(null);
+  const hillRef = useRef<SVGSVGElement>(null);
+  const hillBackRef = useRef<SVGSVGElement>(null);
 
   useEffect(() => {
     const section = sectionRef.current;
-    const wave = waveRef.current;
-    const waveBack = waveBackRef.current;
-    if (!section || !wave || !waveBack) return;
+    const hill = hillRef.current;
+    const hillBack = hillBackRef.current;
+    if (!section || !hill || !hillBack) return;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let raf = 0;
@@ -29,16 +33,18 @@ export default function ScrollGradientReveal() {
       raf = 0;
       const rect = section.getBoundingClientRect();
       const vh = window.innerHeight || 1;
-      // Progresso curto: começa quando a faixa encosta na base da tela
-      // (rente à hero que está saindo) e completa com ~45% de tela rolada.
-      const raw = reduced ? 1 : (vh - rect.top) / (vh * 0.45);
+      // Progresso bem curto: começa quando a faixa encosta na base da
+      // tela e completa com ~30% de tela rolada, sem deslizar muito
+      // no preto até o título e a foto do kit aparecerem.
+      const raw = reduced ? 1 : (vh - rect.top) / (vh * 0.3);
       const p = Math.min(1, Math.max(0, raw));
       const eased = 1 - Math.pow(1 - p, 3);
-      // A onda sobe de 72% (quase escondida) até 12% da altura da faixa:
-      // sempre uma onda na parte inferior, nunca cobre a tela.
-      const y = 72 - eased * 60;
-      wave.style.transform = `translateY(${y}%)`;
-      waveBack.style.transform = `translateY(${y + 10}%)`;
+      // A colina sobe de 84% (crista escondida abaixo da faixa, hero
+      // limpa) até 4% (crista perto do topo da faixa, base fundindo
+      // na superfície do kit). Altura e brilho bem perceptíveis.
+      const y = 84 - eased * 80;
+      hill.style.transform = `translateY(${y}%)`;
+      hillBack.style.transform = `translateY(${y + 9}%)`;
     };
 
     const onScroll = () => {
@@ -59,49 +65,68 @@ export default function ScrollGradientReveal() {
     <section
       ref={sectionRef}
       aria-hidden="true"
-      className="relative h-[24svh] min-h-[170px] overflow-hidden"
+      className="relative h-[20svh] min-h-[160px] overflow-hidden"
     >
-      {/* Onda de trás, mais clara e deslocada */}
+      {/* Detalhe azul de trás: halo largo e suave atrás da crista */}
       <svg
-        ref={waveBackRef}
+        ref={hillBackRef}
         className="absolute inset-x-0 bottom-0 h-full w-full will-change-transform"
-        viewBox="0 0 1440 320"
+        viewBox="0 0 1440 520"
         preserveAspectRatio="none"
-        style={{ transform: "translateY(82%)" }}
+        style={{ transform: "translateY(93%)" }}
       >
         <path
-          d="M0,150 C240,70 480,210 720,140 C960,70 1200,200 1440,120 L1440,320 L0,320 Z"
+          d="M0,520 L0,430 C300,420 430,190 720,175 C1010,190 1140,420 1440,430 L1440,520 Z"
           fill="#398BFF"
-          opacity="0.28"
+          opacity="0.22"
         />
       </svg>
-      {/* Onda principal: crista luminosa, corpo azul, base fundindo na
-          mesma superfície da seção seguinte */}
+      {/* Colina principal: detalhe azul só na borda (crista + halo),
+          interior preto caminhando logo abaixo até o kit */}
       <svg
-        ref={waveRef}
+        ref={hillRef}
         className="absolute inset-x-0 bottom-0 h-full w-full will-change-transform"
-        viewBox="0 0 1440 320"
+        viewBox="0 0 1440 520"
         preserveAspectRatio="none"
-        style={{ transform: "translateY(72%)" }}
+        style={{
+          transform: "translateY(84%)",
+          filter: "drop-shadow(0 -18px 42px rgba(57,139,255,0.45))",
+        }}
       >
         <defs>
-          <linearGradient id="kit-wave" x1="0" y1="0" x2="0" y2="1">
+          <linearGradient id="kit-hill" x1="0" y1="0" x2="0" y2="1">
+            {/* Detalhe azul só na borda da crista... */}
             <stop offset="0%" stopColor="#398BFF" />
-            <stop offset="38%" stopColor="#1769FF" />
-            <stop offset="78%" stopColor="#0A2456" />
-            <stop offset="100%" stopColor="#0B1B3A" />
+            <stop offset="7%" stopColor="#1769FF" />
+            {/* ...e logo abaixo já caminha pro preto, que toma o resto */}
+            <stop offset="20%" stopColor="#07142E" />
+            <stop offset="38%" stopColor="#030303" />
+            <stop offset="100%" stopColor="#030303" />
           </linearGradient>
+          <filter id="kit-hill-glow" x="-20%" y="-60%" width="140%" height="220%">
+            <feGaussianBlur stdDeviation="14" />
+          </filter>
         </defs>
         <path
-          d="M0,170 C260,90 500,230 740,160 C980,90 1210,215 1440,140 L1440,320 L0,320 Z"
-          fill="url(#kit-wave)"
+          d="M0,520 L0,400 C340,395 470,105 720,88 C970,105 1100,395 1440,400 L1440,520 Z"
+          fill="url(#kit-hill)"
         />
+        {/* Halo da crista */}
         <path
-          d="M0,170 C260,90 500,230 740,160 C980,90 1210,215 1440,140"
+          d="M0,400 C340,395 470,105 720,88 C970,105 1100,395 1440,400"
           fill="none"
-          stroke="#7DB8FF"
-          strokeWidth="3"
-          opacity="0.8"
+          stroke="#398BFF"
+          strokeWidth="26"
+          opacity="0.55"
+          filter="url(#kit-hill-glow)"
+        />
+        {/* Linha da crista */}
+        <path
+          d="M0,400 C340,395 470,105 720,88 C970,105 1100,395 1440,400"
+          fill="none"
+          stroke="#9CC9FF"
+          strokeWidth="4"
+          opacity="0.95"
         />
       </svg>
     </section>

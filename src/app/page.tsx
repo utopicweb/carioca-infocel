@@ -13,9 +13,9 @@ const services:[React.ElementType,string][]=[[Smartphone,"Tela e display"],[Batt
 export default function Home(){
  const featured=products.slice(0,4); const deals=products.filter(p=>p.oldPrice).slice(0,4);
  return <>
- {/* Superfície única azul-escura: hero -> onda -> monte seu kit.
-     O kit não tem fundo preto próprio; herda esta superfície, sem emenda. */}
- <div style={{background:"linear-gradient(180deg,#030303 0,#030303 100svh,#07142E 112svh,#0B1B3A 124svh,#0B1B3A 100%)"}}>
+ {/* Superfície única: hero -> detalhe azul -> preto do monte seu kit.
+     O kit herda o preto desta superfície, sem emenda atrás do título. */}
+ <div style={{background:"linear-gradient(180deg,#030303 0,#030303 100%)"}}>
  <Hero videoSrc="/videos/hero-exemplo.mp4" phases={disassemblyPhases} showHud={false}/>
  <ScrollGradientReveal/>
  <ForgeHardwareHero/>
