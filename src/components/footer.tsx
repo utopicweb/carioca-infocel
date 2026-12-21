@@ -1,7 +1,19 @@
-
 import Link from "next/link";
-export default function Footer(){return <footer className="bg-ink text-muted"><div className="mx-auto grid ds-container gap-10 px-4 py-14 sm:px-6 md:grid-cols-4 lg:px-8">
-<div className="md:col-span-2"><p className="font-display text-2xl font-extrabold text-white">CARIOCAS <span className="text-luminous">INFOCEL</span></p><p className="mt-4 max-w-md leading-relaxed">Acessórios para celulares e assistência técnica. Protótipo demonstrativo: informações comerciais oficiais ainda serão confirmadas.</p></div>
-<div><h3 className="font-bold text-white">Navegação</h3><ul className="mt-4 space-y-3"><li><Link href="/loja">Loja de acessórios</Link></li><li><Link href="/assistencia">Assistência técnica</Link></li><li><Link href="/lojas">Nossas lojas</Link></li><li><Link href="/sobre">Sobre nós</Link></li></ul></div>
-<div><h3 className="font-bold text-white">Importante</h3><p className="mt-4 leading-relaxed">Não vendemos celulares neste protótipo. Checkout apenas demonstrativo, sem cobrança ou envio de pedido real.</p></div>
-</div><div className="border-t border-white/10 py-5 text-center text-sm">Cariocas Infocel · experiência demonstrativa</div></footer>}
+import {categories} from "@/data/products";
+export default function Footer(){return <footer className="border-t border-surface bg-white text-muted">
+ <div className="ds-container grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-5">
+  <div className="lg:col-span-2">
+   <p className="flex items-center gap-3"><span className="grid h-10 w-10 place-items-center rounded-full bg-brand font-display font-extrabold text-white">CI</span><span className="leading-none"><strong className="block font-display tracking-tight text-textdark">CARIOCAS</strong><small className="tracking-widest text-brand">INFOCEL</small></span></p>
+   <p className="mt-4 max-w-sm leading-relaxed">Acessórios para celulares e assistência técnica. Tecnologia em movimento, com experiência demonstrativa.</p>
+   <p className="mt-4 text-sm">Não vendemos celulares. Checkout fictício, sem cobrança ou pedido real.</p>
+  </div>
+  <nav aria-label="Navegação do rodapé"><h3 className="font-display font-bold text-textdark">Navegação</h3>
+   <ul className="mt-4 space-y-3"><li><Link className="hover:text-brand" href="/loja">Loja de acessórios</Link></li><li><Link className="hover:text-brand" href="/assistencia">Assistência técnica</Link></li><li><Link className="hover:text-brand" href="/lojas">Nossas lojas</Link></li><li><Link className="hover:text-brand" href="/sobre">Sobre nós</Link></li></ul></nav>
+  <nav aria-label="Categorias do rodapé"><h3 className="font-display font-bold text-textdark">Categorias</h3>
+   <ul className="mt-4 space-y-3">{categories.map(c=><li key={c}><Link className="hover:text-brand" href={`/loja?cat=${encodeURIComponent(c)}`}>{c}</Link></li>)}</ul></nav>
+  <div><h3 className="font-display font-bold text-textdark">Atendimento</h3>
+   <p className="mt-4 leading-relaxed">Unidades, endereços, telefones e horários oficiais serão publicados após confirmação da empresa.</p>
+   <Link href="/assistencia" className="btn btn-primary mt-5 !min-h-11 text-sm">Solicitar orçamento</Link></div>
+ </div>
+ <div className="border-t border-surface py-5 text-center text-sm">Cariocas Infocel · protótipo demonstrativo · produtos e preços fictícios</div>
+</footer>}

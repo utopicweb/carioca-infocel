@@ -20,3 +20,6 @@ Site premium preto feito em 2 dias, aprovado por Erick: hero inteira abaixo do m
 - **Vitrine:** grade de cards escuros, foto limpa, nome, preço, botão.
 - **Conversão:** WhatsApp sempre a um clique, sem formulário longo.
 - **Acabamento:** degradê sutil da cor de destaque, hover discreto, sem azul chapado de IA, sem cara de template genérico.
+
+## 4. Referência e-commerce tech (20/12/2026)
+Erick mandou referência visual de loja tech (hero azul escuro com celular grande, barra de benefícios, grade de produtos brancos com botão azul, banner de oferta, categorias, deals, newsletter, footer em colunas; mobile produto/carrinho/checkout) e pediu recriar o site nesse padrão com a nossa paleta. Aplicado como **layout/composição**, sem copiar marca, textos, preços ou produtos da referência e sem vender celular: catálogo só de acessórios + assistência, hero portal/acessórios/desmontagem mantida, paleta do Design System (#1769FF/#398BFF/#101114/#252932/branco/#F4F6F8), botões pill estilo Apple/tech.
