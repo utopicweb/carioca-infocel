@@ -9,15 +9,13 @@
  * contra banding e fallback em gradiente CSS sem WebGL.
  *
  * Adaptação Cariocas Infocel:
- * - beforeColor transparente: a colina sobe por cima do fim da hero,
- *   rente a ela, sem faixa vazia e sem azul vazando com a hero parada
- *   (a colina nasce abaixo da dobra).
- * - gradient = detalhe azul da marca; afterColor = #141414, a cor da
- *   seção monte seu kit — é a seção que determina a cor da animação,
- *   então a colina desemboca rente nela, sem emenda.
- * - scrollLength curto (o original forçava mínimo de 1.5 telas; aqui o
- *   mínimo foi ajustado) para não deslizar muito até a seção aparecer.
- * - Textos before/after vazios: o título é da seção e não some.
+ * - Fica ABAIXO da seção monte seu kit, como faixa em fluxo normal:
+ *   beforeColor = #141414, o grafite do kit (topo da faixa rente a ele,
+ *   sem emenda); gradient = detalhe azul da marca na crista;
+ *   afterColor = branco, a cor da seção clara seguinte — a cor da seção
+ *   de destino tem prioridade, então a colina desemboca nela sem emenda.
+ * - Animação curta/rápida: completa com pouca rolagem, sem deslizar muito.
+ * - Textos before/after vazios: nenhum título some na transição.
  */
 
 import { useEffect, useRef } from "react";
@@ -119,7 +117,7 @@ export default function ScrollGradientReveal({
   softness = 0.16,
   grain = 0.035,
   smoothness = 0.16,
-  label = "Transição para a seção monte seu kit",
+  label = "Transição gradiente",
   className = "",
 }: ScrollGradientRevealProps) {
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -133,9 +131,15 @@ export default function ScrollGradientReveal({
     if (!wrap || !canvas) return;
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      wrap.style.height = "100svh";
+      // Sem movimento: faixa curta com o gradiente parado grafite -> azul -> branco.
+      wrap.style.height = "24svh";
       canvas.style.display = "none";
-      if (fallback) fallback.style.display = "none";
+      if (fallback) {
+        fallback.style.display = "block";
+        fallback.style.height = "100%";
+        fallback.style.transform = "none";
+        fallback.style.background = `linear-gradient(180deg, ${beforeColor} 0%, ${gradient[1] ?? gradient[0]} 45%, ${afterColor} 100%)`;
+      }
       return;
     }
 
@@ -224,13 +228,12 @@ export default function ScrollGradientReveal({
 
     const measure = () => {
       const vh = window.innerHeight || 1;
-      // A travessia dura um pouco mais que a faixa: a crista ainda está
-      // saindo pelo topo quando a seção seguinte já entra por baixo,
-      // sem momento de grafite vazio entre a animação e o kit.
-      const travel = Math.max(1, (scrollLength + 0.12) * vh);
-      // A faixa sobrepõe a hero (margin-top -100svh): progresso é a
-      // rolagem desde o topo dividida pela travessia curta.
-      target = Math.min(1, Math.max(0, window.scrollY / travel));
+      // Faixa em fluxo abaixo do kit: começa quando o topo dela entra na
+      // tela e completa rápido, com pouca rolagem, antes de sair de vista.
+      const top = wrap.getBoundingClientRect().top;
+      const start = vh * 0.98;
+      const end = vh * (0.55 - scrollLength);
+      target = Math.min(1, Math.max(0, (start - top) / Math.max(1, start - end)));
     };
 
     const draw = (now: number) => {
@@ -284,10 +287,10 @@ export default function ScrollGradientReveal({
       ref={wrapRef}
       role="img"
       aria-label={label}
-      className={`pointer-events-none relative z-30 -mt-[100svh] motion-reduce:-mt-[100svh] motion-reduce:h-[100svh] ${className}`}
-      style={{ height: `calc(100svh + ${scrollLength * 100}svh)` }}
+      className={`pointer-events-none relative overflow-hidden ${className}`}
+      style={{ height: `calc(18svh + ${scrollLength * 100}svh)`, background: beforeColor }}
     >
-      <div className="sticky top-0 h-[100svh] overflow-hidden">
+      <div className="absolute inset-0 overflow-hidden">
         <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
         <div
           ref={fallbackRef}

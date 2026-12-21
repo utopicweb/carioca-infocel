@@ -14,14 +14,15 @@ const services:[React.ElementType,string][]=[[Smartphone,"Tela e display"],[Batt
 export default function Home(){
  const featured=products.slice(0,4); const deals=products.filter(p=>p.oldPrice).slice(0,4);
  return <>
- {/* Hero -> transição gradiente curta -> monte seu kit. A seção do kit
-     determina a cor da animação: interior da colina é o grafite dela
-     (#141414), detalhe azul só na crista, desembocando rente sem emenda. */}
+ {/* Hero direto no monte seu kit (preto grafite #141414), sem animação
+     entre os dois. A animação fica ABAIXO do kit: colina com detalhe azul
+     na crista caminhando do grafite do kit pro branco da seção clara
+     seguinte, desembocando sem emenda antes da marquee e dos serviços. */}
  <div style={{background:"#030303"}}>
  <Hero videoSrc="/videos/hero-exemplo.mp4" phases={disassemblyPhases} showHud={false}/>
- <ScrollGradientReveal beforeColor="transparent" gradient={["#398BFF","#1769FF","#0A2456"]} afterColor="#141414" scrollLength={0.12} waveHeight={0.14} softness={0.13} grain={0}/>
  <ForgeHardwareHero/>
  </div>
+ <ScrollGradientReveal beforeColor="#141414" gradient={["#398BFF","#1769FF","#0A2456"]} afterColor="#FFFFFF" scrollLength={0.12} waveHeight={0.14} softness={0.13} grain={0} label="Transição do monte seu kit para Nossos serviços"/>
  <MarqueeBand/>
  <ScrollCamera title="Nossos serviços." card1Src="/images/servicos/acessorios.webp" card1Alt="Acessórios para celular" card1Label="Acessórios" card2Src="/images/servicos/assistencia.webp" card2Alt="Assistência técnica para celular" card2Label="Assistência" card3Src="/images/servicos/troca-tela.webp" card3Alt="Troca de tela de celular" card3Label="Troca de tela"/>
  <section id="vitrine" className="scroll-mt-28 bg-white"><div className="ds-container py-16 sm:py-20">
