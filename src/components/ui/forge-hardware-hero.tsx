@@ -215,7 +215,7 @@ export default function ForgeHardwareHero() {
       aria-label="Monte seu kit de acessórios Cariocas Infocel"
       // Grafite uniforme #141414, mesma cor da faixa "Monte seu kit" acima,
       // sem brilho ambiente e sem emenda entre faixa e seção.
-      className="relative scroll-mt-28 overflow-hidden bg-[#141414] text-white lg:flex lg:h-[100svh] lg:max-h-[100svh] lg:items-center"
+      className="relative scroll-mt-28 overflow-hidden bg-[#141414] text-white lg:flex lg:h-[73svh] lg:max-h-[73svh] lg:items-center"
     >
       <AnimatePresence>
         {splash && (
@@ -254,10 +254,10 @@ export default function ForgeHardwareHero() {
         initial={false}
         animate={reduce || entered ? { opacity: 1, y: 0 } : { opacity: 0, y: 36 }}
         transition={{ duration: reduce ? 0 : 0.9, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-10 mx-auto grid w-[92%] max-w-[1320px] items-center gap-12 pb-16 pt-12 sm:pt-14 lg:grid-cols-[minmax(320px,0.82fr)_1.18fr] lg:gap-12 lg:py-8 xl:gap-14"
+        className="relative z-10 mx-auto grid w-[92%] max-w-[1320px] items-center gap-12 pb-16 pt-12 sm:pt-14 lg:grid-cols-[minmax(320px,0.82fr)_1.18fr] lg:gap-12 lg:py-4 xl:gap-14"
       >
         {/* Coluna esquerda: copy no padrão original do Forge, em escala elegante */}
-        <div className="relative max-w-[520px]">
+        <div className="relative max-w-[520px] lg:-top-6">
           <motion.p
             initial={false}
             animate={reduce || entered ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
@@ -268,7 +268,7 @@ export default function ForgeHardwareHero() {
             Acessórios pra valer
           </motion.p>
 
-          <h2 className="mt-6 font-display text-[clamp(2.5rem,3.8vw,4rem)] lg:mt-5 font-extrabold leading-[1.02] tracking-tight">
+          <h2 className="mt-6 font-display text-[clamp(2.5rem,3.5vw,3.75rem)] lg:mt-4 font-extrabold leading-[1.02] tracking-tight">
             <span className="sr-only">{title.join(" ")}</span>
             {title.map((line, i) => (
               <span key={i} aria-hidden className="block overflow-hidden pb-[0.08em] -mb-[0.08em]">
@@ -295,7 +295,7 @@ export default function ForgeHardwareHero() {
               animate={reduce || entered ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
               exit={reduce ? undefined : { opacity: 0, y: -10 }}
               transition={{ delay: 0.55, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-7 max-w-[27rem] text-base leading-relaxed text-white sm:text-[17px] lg:mt-5"
+              className="mt-7 max-w-[27rem] text-base leading-relaxed text-white sm:text-[17px] lg:mt-4"
             >
               {sub}
             </motion.p>
@@ -305,7 +305,7 @@ export default function ForgeHardwareHero() {
             initial={false}
             animate={reduce || entered ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
             transition={{ delay: 0.68, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-9 flex flex-wrap items-center gap-3 lg:mt-7"
+            className="mt-9 flex flex-wrap items-center gap-3 lg:mt-5"
           >
             <Link
               href="/loja"
@@ -326,7 +326,7 @@ export default function ForgeHardwareHero() {
             initial={false}
             animate={reduce || entered ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
             transition={{ delay: 0.8, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-9 flex flex-wrap gap-x-6 gap-y-2.5 text-sm font-semibold text-white lg:mt-7"
+            className="mt-9 flex flex-wrap gap-x-6 gap-y-2.5 text-sm font-semibold text-white lg:mt-5"
           >
             <li className="inline-flex items-center gap-2">
               <BadgeCheck className="h-4.5 w-4.5 text-brand" aria-hidden /> Só acessórios, sem vender celular

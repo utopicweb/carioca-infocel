@@ -7,9 +7,13 @@
  */
 export default function CinematicKitTransition() {
   return (
-    <section aria-label="Monte seu kit" className="bg-[#141414] text-white">
+    <section
+      aria-label="Monte seu kit"
+      // Faixa (27svh) + seção do kit (73svh) = 100vh numa tela no desktop.
+      className="bg-[#141414] text-white lg:flex lg:h-[27svh] lg:flex-col"
+    >
       <div className="h-[2px] w-full bg-white/20" aria-hidden />
-      <div className="flex items-center justify-center px-4 py-16 sm:py-20 lg:py-24">
+      <div className="flex items-center justify-center px-4 py-16 sm:py-20 lg:flex-1 lg:py-0">
         <h2
           className="whitespace-nowrap text-center font-display font-bold leading-none tracking-tight text-white"
           style={{ fontSize: "clamp(2.5rem, 5vw, 4.5rem)" }}

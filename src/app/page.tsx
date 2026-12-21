@@ -47,12 +47,6 @@ export default function Home(){
    </Link>
   </div>
  </div></section>
- <section className="bg-white pb-16 sm:pb-20"><div className="ds-container">
-  <Link href="/assistencia" className="group block overflow-hidden rounded-special bg-[#141414]" aria-label="Assistência técnica — solicitar orçamento">
-   {/* eslint-disable-next-line @next/next/no-img-element */}
-   <img src="/images/banners/banner-assistencia-tecnica.webp" alt="Assistência técnica — troca de tela e reparo Cariocas Infocel" className="w-full transition duration-700 group-hover:scale-[1.015]"/>
-  </Link>
- </div></section>
  <section className="bg-ink text-white"><div className="ds-container grid gap-12 py-16 sm:py-20 lg:grid-cols-2">
   <div><p className="ds-eyebrow ds-eyebrow-light">Assistência técnica</p><h2 className="mt-3 font-display text-4xl font-extrabold leading-tight sm:text-5xl">Seu aparelho parou?<br/>A gente ajuda a voltar.</h2><p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">Escolha uma unidade demonstrativa, conte o problema e leve o aparelho presencialmente para avaliação. Sem agendamento complexo.</p><Link href="/assistencia" className="btn btn-primary mt-8"><Wrench className="h-5 w-5"/>Solicitar orçamento</Link></div>
   <div className="grid gap-4 sm:grid-cols-2">{services.map(([Icon,label])=><div key={label} className="rounded-card border border-white/10 bg-white/5 p-6"><Icon className="h-8 w-8 text-luminous"/><h3 className="mt-10 font-display font-bold">{label}</h3><p className="mt-2 text-sm text-muted">Serviço demonstrativo, sujeito à avaliação presencial.</p></div>)}</div>
