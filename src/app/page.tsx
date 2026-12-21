@@ -1,6 +1,6 @@
 import Link from "next/link";
 import {ArrowRight,BatteryCharging,Cable,Headphones,Layers,MapPin,RotateCcw,ShieldCheck,Smartphone,Truck,Wrench,Zap} from "lucide-react";
-import Hero3D from "@/components/hero-3d";
+import HeroFrames from "@/components/hero-frames";
 import ProductCard from "@/components/product-card";
 import Newsletter from "@/components/newsletter";
 import {products} from "@/data/products";
@@ -10,7 +10,7 @@ const services:[React.ElementType,string][]=[[Smartphone,"Tela e display"],[Batt
 export default function Home(){
  const featured=products.slice(0,4); const deals=products.filter(p=>p.oldPrice).slice(0,4);
  return <>
- <Hero3D/>
+ <HeroFrames/>
  <section className="border-b border-surface bg-white"><div className="ds-container grid gap-6 py-8 sm:grid-cols-2 lg:grid-cols-4">
   {benefits.map(([Icon,t,d])=><div key={t} className="flex items-start gap-4"><span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-surface text-brand"><Icon className="h-6 w-6"/></span><span><strong className="block font-display text-textdark">{t}</strong><small className="text-muted">{d}</small></span></div>)}
  </div></section>
