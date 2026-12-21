@@ -7,6 +7,9 @@ import { dirname } from "node:path";
 const assets = [
   "../public/images/logo-cariocas-infocel.png",
   "../public/videos/hero-exemplo.mp4",
+  "../public/images/servicos/acessorios.webp",
+  "../public/images/servicos/assistencia.webp",
+  "../public/images/servicos/troca-tela.webp",
 ];
 
 for (const rel of assets) {

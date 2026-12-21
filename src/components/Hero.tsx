@@ -313,7 +313,7 @@ export default function Hero({
 
       <div
         ref={scrollRef}
-        className="absolute bottom-8 right-6 z-20 flex flex-col items-center gap-3 sm:right-10"
+        className="absolute bottom-32 right-6 sm:bottom-40 z-20 flex flex-col items-center gap-3 sm:right-10"
         aria-hidden="true"
       >
         <span className="text-[11px] font-bold uppercase tracking-[0.35em] text-white/70">

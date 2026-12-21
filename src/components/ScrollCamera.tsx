@@ -15,6 +15,9 @@ type ScrollCameraProps = {
   card1Alt?: string;
   card2Alt?: string;
   card3Alt?: string;
+  card1Label?: string;
+  card2Label?: string;
+  card3Label?: string;
 };
 
 export default function ScrollCamera({
@@ -25,6 +28,9 @@ export default function ScrollCamera({
   card1Alt = "",
   card2Alt = "",
   card3Alt = "",
+  card1Label,
+  card2Label,
+  card3Label,
 }: ScrollCameraProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const stickyRef = useRef<HTMLDivElement>(null);
@@ -81,9 +87,9 @@ export default function ScrollCamera({
   }, []);
 
   const cards = [
-    { ref: card1Ref, src: card1Src, alt: card1Alt },
-    { ref: card2Ref, src: card2Src, alt: card2Alt },
-    { ref: card3Ref, src: card3Src, alt: card3Alt },
+    { ref: card1Ref, src: card1Src, alt: card1Alt, label: card1Label },
+    { ref: card2Ref, src: card2Src, alt: card2Alt, label: card2Label },
+    { ref: card3Ref, src: card3Src, alt: card3Alt, label: card3Label },
   ];
 
   return (
@@ -115,6 +121,11 @@ export default function ScrollCamera({
                 sizes="(max-width: 768px) 33vw, 360px"
                 className="object-cover"
               />
+              {card.label && (
+                <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/35 to-transparent px-4 pb-4 pt-14 text-left font-display text-base font-extrabold text-white sm:px-6 sm:pb-6 sm:text-2xl">
+                  {card.label}
+                </span>
+              )}
             </div>
           ))}
         </div>
