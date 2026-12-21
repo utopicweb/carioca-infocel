@@ -1,7 +1,8 @@
 import { Sparkle } from "lucide-react";
 
 /**
- * Faixa marquee infinita azul/branca, logo abaixo da seção monte seu kit.
+ * Faixa marquee infinita azul/branca, logo abaixo da seção monte seu kit
+ * e acima da animação de transição branca.
  * Loop suave via CSS (translateX -50% sobre duas cópias idênticas),
  * pausa no hover e fica parada em prefers-reduced-motion.
  */

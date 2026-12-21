@@ -9,8 +9,8 @@
  * contra banding e fallback em gradiente CSS sem WebGL.
  *
  * Adaptação Cariocas Infocel:
- * - Fica ABAIXO da seção monte seu kit, como faixa em fluxo normal:
- *   beforeColor = #141414, o grafite do kit (topo da faixa rente a ele,
+ * - Fica ABAIXO do marquee, como faixa em fluxo normal:
+ *   beforeColor = #1769FF, o azul do marquee (topo da faixa rente a ele,
  *   sem emenda); gradient = detalhe azul da marca na crista;
  *   afterColor = branco, a cor da seção clara seguinte — a cor da seção
  *   de destino tem prioridade, então a colina desemboca nela sem emenda.
@@ -75,8 +75,10 @@ void main() {
   float edge = mix(-0.22, 1.08, p) + dome;
   float d = uv.y - edge; // > 0 acima da crista, < 0 dentro da colina
 
-  // Cobertura borrada da borda gradiente
-  float cover = smoothstep(uSoft, -uSoft * 0.45, d);
+  // Cobertura borrada da borda gradiente (smoothstep invertido na mão:
+  // edge0 > edge1 é comportamento indefinido em GLSL e vazava a cor
+  // "antes" numa faixa no fim da animação)
+  float cover = 1.0 - smoothstep(-uSoft * 0.45, uSoft, d);
 
   // Gradiente da borda: interior afterColor, azul escuro, azul da marca
   // e detalhe luminoso bem na crista, onde a cobertura ainda é alta.
@@ -228,7 +230,7 @@ export default function ScrollGradientReveal({
 
     const measure = () => {
       const vh = window.innerHeight || 1;
-      // Faixa em fluxo abaixo do kit: começa quando o topo dela entra na
+      // Faixa em fluxo abaixo do marquee: começa quando o topo dela entra na
       // tela e completa rápido, com pouca rolagem, antes de sair de vista.
       const top = wrap.getBoundingClientRect().top;
       const start = vh * 0.98;
@@ -239,6 +241,10 @@ export default function ScrollGradientReveal({
     const draw = (now: number) => {
       if (gl && program) {
         resize();
+        // Viewport sempre: se a altura da faixa mudar (svh) depois do
+        // último resize, um viewport defasado deixava uma faixa sem
+        // pintar no fim da animação.
+        gl.viewport(0, 0, canvas.width, canvas.height);
         gl.uniform2f(uniforms.uRes, canvas.width, canvas.height);
         gl.uniform1f(uniforms.uProgress, current);
         gl.uniform1f(uniforms.uTime, now / 1000);
@@ -288,7 +294,7 @@ export default function ScrollGradientReveal({
       role="img"
       aria-label={label}
       className={`pointer-events-none relative overflow-hidden ${className}`}
-      style={{ height: `calc(18svh + ${scrollLength * 100}svh)`, background: beforeColor }}
+      style={{ height: `calc(18svh + ${scrollLength * 100}svh)`, background: afterColor }}
     >
       <div className="absolute inset-0 overflow-hidden">
         <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
@@ -298,7 +304,7 @@ export default function ScrollGradientReveal({
           className="absolute inset-x-0 top-0 h-[140%]"
           style={{
             transform: "translateY(102%)",
-            background: `linear-gradient(180deg, transparent 0%, ${gradient[0]} 14%, ${gradient[1] ?? gradient[0]} 30%, ${gradient[2] ?? gradient[1] ?? gradient[0]} 52%, ${afterColor} 72%, ${afterColor} 100%)`,
+            background: `linear-gradient(180deg, ${beforeColor} 0%, ${gradient[0]} 14%, ${gradient[1] ?? gradient[0]} 30%, ${gradient[2] ?? gradient[1] ?? gradient[0]} 52%, ${afterColor} 72%, ${afterColor} 100%)`,
           }}
         />
       </div>
