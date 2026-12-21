@@ -241,7 +241,7 @@ export default function ForgeHardwareHero() {
                 priority
                 className="h-36 w-36 rounded-full object-cover ring-2 ring-luminous/60 sm:h-44 sm:w-44"
               />
-              <span className="text-xs font-extrabold uppercase tracking-[0.3em] text-luminous">
+              <span className="text-xs font-extrabold uppercase tracking-[0.3em] text-white">
                 Acessórios · Assistência técnica
               </span>
             </motion.span>
@@ -252,7 +252,7 @@ export default function ForgeHardwareHero() {
       <div className="relative z-10 mx-auto grid w-[92%] max-w-[1440px] items-center gap-12 pb-16 pt-14 sm:pt-16 lg:grid-cols-[minmax(340px,5fr)_7fr] lg:gap-14 lg:pb-20 xl:gap-20">
         {/* Coluna esquerda: copy no padrão original do Forge */}
         <div className="relative max-w-[600px]">
-          <p className="flex items-center gap-3 text-[11.5px] font-extrabold uppercase tracking-[0.22em] text-white/55">
+          <p className="flex items-center gap-3 text-[11.5px] font-extrabold uppercase tracking-[0.22em] text-white">
             <span aria-hidden className="h-px w-7 bg-brand" />
             Acessórios pra valer
           </p>
@@ -268,7 +268,7 @@ export default function ForgeHardwareHero() {
                     animate={{ y: "0%" }}
                     exit={reduce ? undefined : { y: "-108%" }}
                     transition={{ delay: i * 0.09, duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                    className={`block ${i === title.length - 1 ? "text-brand" : "text-white"}`}
+                    className={`block text-white`}
                   >
                     {line}
                   </motion.span>
@@ -284,7 +284,7 @@ export default function ForgeHardwareHero() {
               animate={{ opacity: 1, y: 0 }}
               exit={reduce ? undefined : { opacity: 0, y: -10 }}
               transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-7 max-w-[30rem] text-base leading-relaxed text-white/65 sm:text-[17px]"
+              className="mt-7 max-w-[30rem] text-base leading-relaxed text-white sm:text-[17px]"
             >
               {sub}
             </motion.p>
@@ -306,7 +306,7 @@ export default function ForgeHardwareHero() {
             </Link>
           </div>
 
-          <ul className="mt-9 flex flex-wrap gap-x-6 gap-y-2.5 text-sm font-semibold text-white/70">
+          <ul className="mt-9 flex flex-wrap gap-x-6 gap-y-2.5 text-sm font-semibold text-white">
             <li className="inline-flex items-center gap-2">
               <BadgeCheck className="h-4.5 w-4.5 text-brand" aria-hidden /> Só acessórios, sem vender celular
             </li>
@@ -322,14 +322,14 @@ export default function ForgeHardwareHero() {
         {/* Coluna direita: picker + quadro + dock */}
         <div className="min-w-0">
           <div className="mb-3 flex flex-col gap-2.5">
-            <p className="text-[10.5px] font-extrabold uppercase tracking-[0.2em] text-white/50">
+            <p className="text-[10.5px] font-extrabold uppercase tracking-[0.2em] text-white">
               O que você está montando?
             </p>
             <div
               role="radiogroup"
               aria-label="Escolha um kit"
               onMouseLeave={() => setPreviewId(null)}
-              className="flex gap-1 overflow-x-auto rounded-[14px] border border-white/10 bg-[#1D1C1B] p-1 [scrollbar-width:none]"
+              className="flex flex-wrap gap-1 rounded-[14px] border border-white/10 bg-[#1D1C1B] p-1"
             >
               {kits.map((k) => {
                 const active = kitId === k.id;
@@ -343,8 +343,9 @@ export default function ForgeHardwareHero() {
                     aria-checked={active}
                     onClick={() => pickKit(k)}
                     onMouseEnter={() => setPreviewId(active ? null : k.id)}
-                    className={`relative flex h-11 flex-1 shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-[10px] px-3.5 text-[13px] font-semibold transition-colors duration-300 ${
-                      active ? "text-white" : "text-white/70 hover:text-white"
+                    style={{ fontSize: 12 }}
+                    className={`relative flex h-11 min-w-0 flex-1 basis-[calc(50%-2px)] cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-[10px] px-1.5 text-[12px] font-semibold transition-colors duration-300 sm:basis-[calc(33.333%-4px)] xl:basis-[calc(20%-4px)] xl:gap-1 xl:px-1 xl:text-[11px] ${
+                      active ? "text-white" : "text-white hover:text-white"
                     }`}
                   >
                     {active && (
@@ -354,7 +355,7 @@ export default function ForgeHardwareHero() {
                         className="absolute inset-0 rounded-[10px] bg-brand"
                       />
                     )}
-                    <Icon className="relative h-4 w-4" strokeWidth={1.9} aria-hidden />
+                    <Icon className="relative h-3.5 w-3.5 shrink-0 xl:h-3 xl:w-3" strokeWidth={1.9} aria-hidden />
                     <span className="relative">{k.name}</span>
                     {usesFocused && (
                       <span
@@ -370,12 +371,12 @@ export default function ForgeHardwareHero() {
 
           {/* Quadro flat lay com régua, como o board original */}
           <div className="relative rounded-[22px] border border-white/10 bg-[#1D1C1B] p-2 pl-7 pt-7 shadow-[0_35px_90px_rgb(0_0_0/.55)] sm:p-2.5 sm:pl-8 sm:pt-8">
-            <div aria-hidden className="absolute left-8 right-2.5 top-2 flex justify-between text-[9px] font-bold text-white/35 sm:left-[42px]">
+            <div aria-hidden className="absolute left-8 right-2.5 top-2 flex justify-between text-[9px] font-bold text-white sm:left-[42px]">
               {Array.from({ length: 11 }, (_, i) => (
                 <span key={i}>{i}</span>
               ))}
             </div>
-            <div aria-hidden className="absolute bottom-2.5 left-2.5 top-8 flex w-4 flex-col justify-between text-[9px] font-bold text-white/35 sm:top-[42px]">
+            <div aria-hidden className="absolute bottom-2.5 left-2.5 top-8 flex w-4 flex-col justify-between text-[9px] font-bold text-white sm:top-[42px]">
               {Array.from({ length: 10 }, (_, i) => (
                 <span key={i}>{i}</span>
               ))}
@@ -505,7 +506,7 @@ export default function ForgeHardwareHero() {
                             )}
                           </span>
                           <span className="text-[12.5px] font-bold text-white">{item.label}</span>
-                          <span className="text-[10px] font-extrabold uppercase tracking-[0.12em] text-white/55">
+                          <span className="text-[10px] font-extrabold uppercase tracking-[0.12em] text-white">
                             {selected.includes(item.slug) ? "No kit" : item.category} · {money(priceOf(item.slug))}
                           </span>
                         </motion.span>
@@ -515,11 +516,11 @@ export default function ForgeHardwareHero() {
                 );
               })}
 
-              <span className="pointer-events-none absolute bottom-3 left-3 z-[60] hidden items-center gap-2 rounded-full bg-black/50 px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.14em] text-white/80 backdrop-blur sm:inline-flex">
+              <span className="pointer-events-none absolute bottom-3 left-3 z-[60] hidden items-center gap-2 rounded-full bg-black/50 px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.14em] text-white backdrop-blur sm:inline-flex">
                 Toque num acessório para adicionar ou remover
               </span>
               {preview && (
-                <span className="pointer-events-none absolute right-3 top-3 z-[60] rounded-full bg-white px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.14em] text-ink">
+                <span className="pointer-events-none absolute right-3 top-3 z-[60] rounded-full bg-brand px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.14em] text-white">
                   Prévia · {preview.name} · {preview.slugs.length} itens
                 </span>
               )}
@@ -529,7 +530,7 @@ export default function ForgeHardwareHero() {
           {/* Dock do kit, embaixo do quadro como o original */}
           <div className="mt-4 flex flex-col gap-4 rounded-[20px] border border-white/10 bg-[#1D1C1B] p-3 sm:flex-row sm:items-center sm:gap-5 sm:pl-5">
             <div className="min-w-0 shrink-0" aria-live="polite">
-              <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-luminous">Seu kit</p>
+              <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-white">Seu kit</p>
               <p className="mt-1 flex items-center text-[15px] font-bold text-white">
                 <span className="relative inline-flex h-[1.25em] overflow-hidden tabular-nums">
                   <AnimatePresence mode="popLayout" initial={false}>
@@ -546,11 +547,11 @@ export default function ForgeHardwareHero() {
                   </AnimatePresence>
                 </span>
                 &nbsp;{selected.length === 1 ? "item" : "itens"}&nbsp;·&nbsp;
-                <span className="truncate font-normal text-white/55">
+                <span className="truncate font-normal text-white">
                   {kit ? (customised ? "Personalizado" : kit.name) : selected.length ? "Personalizado" : "Nenhum kit escolhido"}
                 </span>
               </p>
-              <p className="mt-0.5 text-sm font-bold text-white/85">
+              <p className="mt-0.5 text-sm font-bold text-white">
                 {selected.length ? `${money(total)} demonstrativo` : "Toque nos itens do quadro"}
               </p>
             </div>
@@ -576,7 +577,7 @@ export default function ForgeHardwareHero() {
                         onClick={() => toggleItem(slug)}
                         aria-label={`Tirar ${item.label} do kit`}
                         title={item.label}
-                        className="group relative grid h-9 w-9 cursor-pointer place-items-center rounded-[10px] bg-white/[0.06] text-white/85 transition-colors hover:bg-white/[0.12]"
+                        className="group relative grid h-9 w-9 cursor-pointer place-items-center rounded-[10px] bg-white/[0.06] text-white transition-colors hover:bg-white/[0.12]"
                       >
                         <Icon className="h-5 w-5" aria-hidden />
                         <span className="absolute -right-1 -top-1 grid h-4 w-4 scale-0 place-items-center rounded-full bg-white text-ink transition-transform duration-200 group-hover:scale-100 group-focus-visible:scale-100">
@@ -588,7 +589,7 @@ export default function ForgeHardwareHero() {
                 })}
               </AnimatePresence>
               {selected.length === 0 && (
-                <li className="text-[13px] text-white/55">Toque nos acessórios do quadro pra montar o kit.</li>
+                <li className="text-[13px] text-white">Toque nos acessórios do quadro pra montar o kit.</li>
               )}
             </ul>
 
@@ -598,7 +599,7 @@ export default function ForgeHardwareHero() {
                   type="button"
                   onClick={() => pickKit(kit)}
                   aria-label={`Voltar ao kit ${kit.name}`}
-                  className="grid h-11 w-11 cursor-pointer place-items-center rounded-xl text-white/60 transition-colors hover:text-white"
+                  className="grid h-11 w-11 cursor-pointer place-items-center rounded-xl text-white transition-colors hover:text-white"
                 >
                   <RotateCcw className="h-4 w-4" aria-hidden />
                 </button>
