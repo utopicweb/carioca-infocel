@@ -18,6 +18,7 @@ import {
   Headphones,
   Layers,
   MonitorSmartphone,
+  PackageCheck,
   Plug,
   ShieldCheck,
   ShoppingCart,
@@ -31,16 +32,16 @@ import { useCart } from "@/components/cart-context";
 const LOGO = "/images/logo-cariocas-infocel.png";
 const SPLASH_KEY = "cariocas-splash-visto";
 
-type BoardItem = { slug: string; label: string; icon: LucideIcon };
+type BoardItem = { slug: string; label: string; icon: LucideIcon; spot: [number, number, number, number] };
 const board: BoardItem[] = [
-  { slug: "capa-magsafe-transparente", label: "Capa magnética", icon: ShieldCheck },
-  { slug: "pelicula-vidro-3d", label: "Película de vidro", icon: Layers },
-  { slug: "carregador-turbo-25w", label: "Carregador turbo", icon: Zap },
-  { slug: "power-bank-10000", label: "Power bank", icon: BatteryCharging },
-  { slug: "fone-bluetooth-pro", label: "Fone Bluetooth", icon: Headphones },
-  { slug: "cabo-trancado-usbc", label: "Cabo USB-C", icon: Cable },
-  { slug: "adaptador-usbc-p2", label: "Adaptador P2", icon: Plug },
-  { slug: "suporte-mesa-articulado", label: "Suporte de mesa", icon: MonitorSmartphone },
+  { slug: "capa-magsafe-transparente", label: "Capa magnética", icon: ShieldCheck, spot: [13, 11, 15, 48] },
+  { slug: "pelicula-vidro-3d", label: "Película de vidro", icon: Layers, spot: [32, 9, 16, 47] },
+  { slug: "carregador-turbo-25w", label: "Carregador turbo", icon: Zap, spot: [55, 16, 10, 27] },
+  { slug: "power-bank-10000", label: "Power bank", icon: BatteryCharging, spot: [52, 57, 25, 29] },
+  { slug: "fone-bluetooth-pro", label: "Fone Bluetooth", icon: Headphones, spot: [13, 67, 14, 24] },
+  { slug: "cabo-trancado-usbc", label: "Cabo USB-C", icon: Cable, spot: [67, 13, 22, 34] },
+  { slug: "adaptador-usbc-p2", label: "Adaptador P2", icon: Plug, spot: [79, 56, 11, 19] },
+  { slug: "suporte-mesa-articulado", label: "Suporte de mesa", icon: MonitorSmartphone, spot: [32, 60, 16, 34] },
 ];
 
 type Kit = { id: string; name: string; headline: string; sub: string; slugs: string[] };
@@ -90,6 +91,7 @@ export default function ForgeHardwareHero() {
   const [kitId, setKitId] = useState(kits[0].id);
   const [selected, setSelected] = useState<string[]>(kits[0].slugs);
   const [added, setAdded] = useState(false);
+  const [focused, setFocused] = useState<string | null>(null);
   const [splash, setSplash] = useState(false);
   const splashTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -188,6 +190,14 @@ export default function ForgeHardwareHero() {
         )}
       </AnimatePresence>
 
+
+      <div className="pointer-events-none absolute right-10 top-24 z-20 hidden lg:block" aria-hidden="true">
+        <div className="floaty glass-widget flex items-center gap-3 rounded-2xl px-4 py-3">
+          <span className="grid h-10 w-10 place-items-center rounded-full bg-brand/80 text-white"><PackageCheck className="h-5 w-5" /></span>
+          <span className="text-sm font-bold leading-tight">Kit completo<span className="block text-xs font-semibold text-white/65">Monte do seu jeito</span></span>
+        </div>
+      </div>
+
       <div className="ds-container relative z-10 pb-16 pt-32 sm:pt-36 lg:pb-20">
         <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_1fr]">
           <div>
@@ -245,54 +255,71 @@ export default function ForgeHardwareHero() {
             </p>
           </div>
 
-          {/* board / bancada de acessórios */}
+          {/* board / bancada de acessórios em foto flat lay */}
           <div>
             <div
-              className="relative rounded-special border border-white/10 bg-graphite/60 p-4 shadow-[0_24px_70px_rgb(0_0_0/.45)] backdrop-blur sm:p-5"
+              className="relative overflow-hidden rounded-special border border-white/10 shadow-[0_24px_70px_rgb(0_0_0/.45)]"
               role="group"
               aria-label="Acessórios do kit: toque para incluir ou tirar do kit"
             >
-              <div
-                className="pointer-events-none absolute inset-x-8 top-0 h-24 rounded-full opacity-60 blur-2xl"
-                style={{ background: "radial-gradient(closest-side, rgb(57 139 255 / .5), transparent)" }}
-                aria-hidden
-              />
-              <div className="relative grid grid-cols-4 gap-3 sm:gap-4">
+              <div className="relative aspect-[2288/1088] w-full">
+                <Image
+                  src="/images/kit-board.webp"
+                  alt="Bancada escura vista de cima com capa, película, carregador, cabo, fone, suporte, power bank e adaptador"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 640px"
+                  className="object-cover"
+                />
+                <div
+                  className={`pointer-events-none absolute inset-0 z-[5] bg-black transition-opacity duration-300 ${focused ? "opacity-55" : "opacity-0"}`}
+                  aria-hidden
+                />
+                <span className="pointer-events-none absolute left-3 top-3 z-10 rounded-full border border-white/20 bg-black/55 px-3 py-1.5 text-[11px] font-bold text-white/90 backdrop-blur sm:text-xs">
+                  Toque num acessório para adicionar ou remover
+                </span>
                 {board.map((item) => {
                   const on = selected.includes(item.slug);
-                  const Icon = item.icon;
+                  const isFocused = focused === item.slug;
+                  const [left, top, width, height] = item.spot;
                   return (
                     <motion.button
                       key={item.slug}
                       type="button"
-                      onClick={() => toggleItem(item.slug)}
+                      onClick={() => { toggleItem(item.slug); setFocused(item.slug); }}
+                      onMouseEnter={() => setFocused(item.slug)}
+                      onMouseLeave={() => setFocused(null)}
+                      onFocus={() => setFocused(item.slug)}
+                      onBlur={() => setFocused(null)}
                       aria-pressed={on}
                       aria-label={`${item.label}, ${money(priceOf(item.slug))} demonstrativo${on ? ", no kit" : ", fora do kit"}`}
-                      animate={
-                        reduce
-                          ? { opacity: on ? 1 : 0.45 }
-                          : { y: on ? -10 : 0, scale: on ? 1.05 : 0.96, opacity: on ? 1 : 0.42 }
-                      }
+                      title={`${item.label} · ${money(priceOf(item.slug))}`}
+                      animate={reduce ? { opacity: 1 } : { scale: isFocused ? 1.06 : on ? 1.02 : 1 }}
                       transition={{ type: "spring", stiffness: 260, damping: 20 }}
-                      className={`relative flex flex-col items-center gap-2 rounded-card border px-2 py-4 text-center transition-colors ${
-                        on
-                          ? "border-luminous/70 bg-brand/20 shadow-[0_14px_36px_rgb(23_105_255/.35)]"
-                          : "border-white/10 bg-white/5 hover:border-white/30"
+                      className={`absolute rounded-2xl border-2 transition-all duration-300 ${
+                        isFocused
+                          ? "z-20 border-luminous bg-brand/10 shadow-[0_0_0_2px_rgb(57_139_255/.8),0_0_45px_rgb(23_105_255/.65)] brightness-125"
+                          : on
+                            ? "z-10 border-luminous bg-brand/15 shadow-[0_0_0_1px_rgb(57_139_255/.6),0_14px_36px_rgb(23_105_255/.35)]"
+                            : "border-transparent bg-black/35 hover:border-white/40"
                       }`}
+                      style={{ left: `${left}%`, top: `${top}%`, width: `${width}%`, height: `${height}%` }}
                     >
                       {on && (
-                        <span className="absolute right-1.5 top-1.5 grid h-5 w-5 place-items-center rounded-full bg-brand text-white">
-                          <Check className="h-3.5 w-3.5" />
+                        <span className="absolute -right-2 -top-2 grid h-6 w-6 place-items-center rounded-full bg-brand text-white shadow">
+                          <Check className="h-4 w-4" />
                         </span>
                       )}
-                      <Icon className={`h-8 w-8 sm:h-10 sm:w-10 ${on ? "text-luminous" : "text-white/70"}`} strokeWidth={1.5} />
-                      <span className="text-[11px] font-bold leading-tight text-white/90 sm:text-xs">{item.label}</span>
-                      <span className="text-[11px] font-semibold text-white/55">{money(priceOf(item.slug))}</span>
+                      <span
+                        className={`pointer-events-none absolute -bottom-2 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full bg-brand px-3 py-1 text-[11px] font-extrabold text-white shadow-lg transition-all duration-300 sm:text-xs ${
+                          isFocused ? "translate-y-0 opacity-100" : "translate-y-1 opacity-0"
+                        }`}
+                      >
+                        {item.label} · {money(priceOf(item.slug))}
+                      </span>
                     </motion.button>
                   );
                 })}
               </div>
-              <div className="relative mt-4 h-2 rounded-full bg-gradient-to-r from-transparent via-luminous/50 to-transparent" aria-hidden />
             </div>
 
             {/* dock do kit */}

@@ -10,6 +10,7 @@ const assets = [
   "../public/images/servicos/acessorios.webp",
   "../public/images/servicos/assistencia.webp",
   "../public/images/servicos/troca-tela.webp",
+  "../public/images/kit-board.webp",
 ];
 
 for (const rel of assets) {
