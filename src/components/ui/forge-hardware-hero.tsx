@@ -183,7 +183,7 @@ export default function ForgeHardwareHero() {
 
 
 
-      <div className="relative z-10 mx-auto w-[92%] max-w-[1280px] pb-16 pt-2 sm:pt-4 lg:pb-20">
+      <div className="relative z-10 mx-auto w-[92%] max-w-[1280px] pb-16 pt-14 sm:pt-16 lg:pb-20">
           {/* Título permanente: surge junto com pílulas e foto sobre o preto */}
           <h2 className="mb-4 text-center font-display text-[clamp(2.4rem,7vw,5.5rem)] font-extrabold leading-[1.02] tracking-tight text-white">
             Monte seu kit

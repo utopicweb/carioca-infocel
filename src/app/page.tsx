@@ -4,7 +4,6 @@ import Hero from "@/components/Hero";
 import {disassemblyPhases} from "@/components/hero-phases";
 import ForgeHardwareHero from "@/components/ui/forge-hardware-hero";
 import ScrollCamera from "@/components/ScrollCamera";
-import ScrollGradientReveal from "@/components/ui/scroll-gradient-reveal";
 import ProductCard from "@/components/product-card";
 import Newsletter from "@/components/newsletter";
 import {products} from "@/data/products";
@@ -13,11 +12,9 @@ const services:[React.ElementType,string][]=[[Smartphone,"Tela e display"],[Batt
 export default function Home(){
  const featured=products.slice(0,4); const deals=products.filter(p=>p.oldPrice).slice(0,4);
  return <>
- {/* Superfície única: hero -> detalhe azul -> preto do monte seu kit.
-     O kit herda o preto desta superfície, sem emenda atrás do título. */}
+ {/* Hero direto no monte seu kit, mesma superfície escura, sem transição. */}
  <div style={{background:"linear-gradient(180deg,#030303 0,#030303 100%)"}}>
  <Hero videoSrc="/videos/hero-exemplo.mp4" phases={disassemblyPhases} showHud={false}/>
- <ScrollGradientReveal/>
  <ForgeHardwareHero/>
  </div>
  <ScrollCamera title="Nossos serviços." card1Src="/images/servicos/acessorios.webp" card1Alt="Acessórios para celular" card1Label="Acessórios" card2Src="/images/servicos/assistencia.webp" card2Alt="Assistência técnica para celular" card2Label="Assistência" card3Src="/images/servicos/troca-tela.webp" card3Alt="Troca de tela de celular" card3Label="Troca de tela"/>
