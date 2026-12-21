@@ -29,6 +29,7 @@ const assets = [
   "../public/images/banners/banner-combo-protecao.webp",
   "../public/images/banners/banner-kit-energia-audio.webp",
   "../public/images/banners/banner-campanha-oferta.webp",
+  "../public/images/banners/banner-ofertas-imperdiveis.webp",
   "../src/app/icon.png",
   "../src/app/apple-icon.png",
   "../src/app/favicon.ico",

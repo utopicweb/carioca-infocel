@@ -1,5 +1,5 @@
 import Link from "next/link";
-import {ArrowRight,BadgeCheck,Cable,Gem,Headphones,Layers,MonitorSmartphone,Percent,Plug,ShieldCheck,Smartphone,Wrench,Zap} from "lucide-react";
+import {ArrowRight,Cable,Headphones,Layers,MonitorSmartphone,Plug,Smartphone,Wrench} from "lucide-react";
 import Hero from "@/components/Hero";
 import {disassemblyPhases} from "@/components/hero-phases";
 import ForgeHardwareHero from "@/components/ui/forge-hardware-hero";
@@ -9,12 +9,6 @@ import ScrollCamera from "@/components/ScrollCamera";
 import ProductCard from "@/components/product-card";
 import {products} from "@/data/products";
 
-const benefits:[string,React.ElementType][]=[
- ["Qualidade garantida",ShieldCheck],
- ["Atendimento especializado",Zap],
- ["Compra segura",BadgeCheck],
- ["As melhores marcas",Gem],
-];
 const featuredSlugs=["capa-magsafe-transparente","pelicula-vidro-3d","carregador-turbo-25w","fone-bluetooth-pro"];
 export default function Home(){
  const featured=featuredSlugs.map(slug=>products.find(p=>p.slug===slug)).filter(Boolean) as typeof products;
@@ -59,24 +53,19 @@ export default function Home(){
    </div>
   </div>
  </section>
- {/* Benefícios + Ofertas imperdíveis (referência), fundo escuro igual ao footer */}
+ {/* Ofertas imperdíveis (referência), fundo escuro igual ao footer */}
  <section className="bg-[#070B14] pb-16 pt-12 text-white sm:pb-20"><div className="ds-container">
-  <div className="grid grid-cols-2 gap-y-8 lg:grid-cols-4">
-   {benefits.map(([label,Icon])=><div key={label} className="flex flex-col items-center gap-2.5 px-4 text-center lg:[&:not(:last-child)]:border-r lg:border-white/10">
-    <Icon className="h-7 w-7 text-luminous" strokeWidth={1.7} aria-hidden/>
-    <span className="max-w-[10rem] text-sm font-semibold leading-snug text-white/85">{label}</span>
-   </div>)}
-  </div>
-  <div className="relative mt-12 overflow-hidden rounded-[20px] bg-gradient-to-r from-brand to-[#0a2a7a] px-8 py-10 sm:px-12">
-   <div className="flex flex-wrap items-center gap-6 sm:gap-10">
-    <span className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full border-2 border-dashed border-white/50"><Percent className="h-9 w-9" aria-hidden/></span>
-    <div className="min-w-[220px] flex-1">
-     <h2 className="font-display text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">Ofertas imperdíveis</h2>
-     <p className="mt-2 max-w-md text-white/80">Aproveite os melhores preços em acessórios e assistência técnica.</p>
-    </div>
-    <Link href="/loja" className="inline-flex items-center gap-2 rounded-full border border-white/70 px-6 py-3 font-bold transition hover:bg-white hover:text-[#0a2a7a]">Ver ofertas <ArrowRight className="h-4 w-4"/></Link>
-   </div>
-  </div>
+  <Link href="/loja" className="group relative block overflow-hidden rounded-[20px] bg-ink text-white" aria-label="Ofertas imperdíveis — ver ofertas">
+   {/* eslint-disable-next-line @next/next/no-img-element */}
+   <img src="/images/banners/banner-ofertas-imperdiveis.webp" alt="" className="aspect-[16/7] w-full object-cover object-[72%_center] transition duration-700 group-hover:scale-[1.02] sm:aspect-[16/5]"/>
+   <span aria-hidden className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/45 to-transparent"/>
+   <span className="absolute inset-0 flex max-w-[68%] flex-col items-start justify-center p-6 sm:p-10 lg:p-12">
+    <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-white/60">Ofertas</span>
+    <span className="mt-3 font-display text-3xl font-extrabold leading-[1.02] tracking-tight sm:text-5xl">Ofertas<br/>imperdíveis</span>
+    <span className="mt-3 hidden text-sm leading-relaxed text-white/75 sm:block sm:text-base">Aproveite os melhores preços em acessórios<br/>e assistência técnica.</span>
+    <span className="mt-5 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-[#141414] transition group-hover:gap-3">Ver ofertas <ArrowRight className="h-4 w-4"/></span>
+   </span>
+  </Link>
  </div></section>
  </>;
 }
