@@ -2,7 +2,6 @@ import Link from "next/link";
 import {ArrowRight,BatteryCharging,Cable,Headphones,Layers,MapPin,RotateCcw,ShieldCheck,Smartphone,Truck,Wrench,Zap} from "lucide-react";
 import Hero from "@/components/Hero";
 import {disassemblyPhases} from "@/components/hero-phases";
-import HeroFrames from "@/components/hero-frames";
 import ForgeHardwareHero from "@/components/ui/forge-hardware-hero";
 import ProductCard from "@/components/product-card";
 import Newsletter from "@/components/newsletter";
@@ -15,7 +14,6 @@ export default function Home(){
  return <>
  <Hero videoSrc="/videos/hero-exemplo.mp4" phases={disassemblyPhases} showHud={false}/>
  <ForgeHardwareHero/>
- <HeroFrames/>
  <section className="border-b border-surface bg-white"><div className="ds-container grid gap-6 py-8 sm:grid-cols-2 lg:grid-cols-4">
   {benefits.map(([Icon,t,d])=><div key={t} className="flex items-start gap-4"><span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-surface text-brand"><Icon className="h-6 w-6"/></span><span><strong className="block font-display text-textdark">{t}</strong><small className="text-muted">{d}</small></span></div>)}
  </div></section>
