@@ -183,10 +183,15 @@ export default function ForgeHardwareHero() {
 
 
 
-      <div className="relative z-10 mx-auto w-[94%] max-w-[1600px] pb-20 pt-8 sm:pt-10 lg:pb-24">
+      <div className="relative z-10 mx-auto w-[92%] max-w-[1280px] pb-16 pt-10 sm:pt-12 lg:pb-20">
+          {/* Título permanente da seção: não some com a transição */}
+          <h2 className="mb-8 text-center font-display text-[clamp(2.4rem,7vw,5.5rem)] font-extrabold leading-[1.02] tracking-tight text-white">
+            Monte seu kit
+            <span className="block text-[#A9D2FF]">do seu jeito</span>
+          </h2>
           {/* board / bancada de acessórios em foto flat lay */}
           <div>
-            <div aria-live="polite" className="mb-5 flex flex-wrap items-end justify-between gap-3">
+            <div aria-live="polite" className="mb-4 flex flex-wrap items-end justify-between gap-3">
               <AnimatePresence mode="wait" initial={false}>
                 <motion.p key={kit.id} initial={reduce ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={reduce ? undefined : { opacity: 0, y: -8 }} transition={{ duration: 0.3 }} className="max-w-2xl text-base leading-relaxed text-white/70 sm:text-lg">
                   <strong className="font-display text-white">{kit.headline}</strong>{" "}{kit.sub}

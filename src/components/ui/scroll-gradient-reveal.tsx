@@ -68,6 +68,7 @@ uniform float u_wave;
 uniform float u_softness;
 uniform float u_grain;
 uniform float u_overlay;
+uniform float u_bg_alpha;
 
 float hash(vec2 p) {
   return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
@@ -83,7 +84,9 @@ void main() {
   float hill = u_wave * center + ripple;
 
   // Fronteira sobe de baixo para cima conforme o progresso.
-  float boundary = mix(-0.05, 1.2, u_progress) + hill;
+  // Nasce abaixo da tela (mesmo com a crista no centro), para nenhum
+  // azul vazar enquanto o progresso está em 0.
+  float boundary = mix(-0.5, 1.2, u_progress) + hill;
   float soft = max(u_softness, 0.001);
   float mask = 1.0 - smoothstep(boundary - soft, boundary + soft, uv.y);
 
@@ -105,7 +108,9 @@ void main() {
   float g = (hash(uv * u_resolution + fract(u_time) * 100.0) - 0.5) * u_grain;
   color += g * mask;
 
-  float alpha = mix(1.0, mask, u_overlay);
+  // Sobre a seção anterior, só a colina é opaca; o fundo escuro só
+  // entra quando a hero já saiu da tela (u_bg_alpha = 1).
+  float alpha = mix(1.0, max(mask, u_bg_alpha), u_overlay);
   gl_FragColor = vec4(color, alpha);
 }
 `;
@@ -201,6 +206,7 @@ export default function ScrollGradientReveal({
       softness: u("u_softness"),
       grain: u("u_grain"),
       overlay: u("u_overlay"),
+      bgAlpha: u("u_bg_alpha"),
     };
     gl.uniform3fv(loc.before, hexToRgb(beforeColor));
     gl.uniform3fv(loc.after, hexToRgb(afterColor));
@@ -211,6 +217,7 @@ export default function ScrollGradientReveal({
     gl.uniform1f(loc.softness, softness);
     gl.uniform1f(loc.grain, grain);
     gl.uniform1f(loc.overlay, overlayPrevious ? 1 : 0);
+    gl.uniform1f(loc.bgAlpha, overlayPrevious ? 0 : 1);
 
     let raf = 0;
     let visible = true;
@@ -229,20 +236,35 @@ export default function ScrollGradientReveal({
 
     const computeProgress = () => {
       const rect = section.getBoundingClientRect();
-      const total = section.offsetHeight - window.innerHeight;
-      const raw = total > 0 ? Math.max(0, -rect.top / total) : 0;
-      const p = Math.min(1, raw);
-      if (Math.abs(raw - progressRef.current) > 0.0005) {
-        progressRef.current = raw;
-        setProgress(raw);
+      const vh = canvas.clientHeight || window.innerHeight;
+      let p: number;
+      let bgAlpha = 1;
+      if (overlayPrevious) {
+        // A seção sobrepõe a hero: a primeira tela de rolagem é só a
+        // hero saindo, com a transição invisível (progresso 0, sem
+        // azul). A colina só sobe depois que a hero saiu por completo.
+        const scrolled = -rect.top;
+        p = Math.min(
+          1,
+          Math.max(0, (scrolled - vh) / Math.max(scrollLength * vh, 1)),
+        );
+        bgAlpha = scrolled >= vh ? 1 : 0;
+      } else {
+        const total = section.offsetHeight - vh;
+        p = total > 0 ? Math.min(1, Math.max(0, -rect.top / total)) : 0;
       }
-      return p;
+      if (Math.abs(p - progressRef.current) > 0.0005) {
+        progressRef.current = p;
+        setProgress(p);
+      }
+      return { p, bgAlpha };
     };
 
     const draw = () => {
       resize();
-      const p = computeProgress();
+      const { p, bgAlpha } = computeProgress();
       gl.uniform1f(loc.progress, p);
+      gl.uniform1f(loc.bgAlpha, bgAlpha);
       gl.uniform1f(loc.time, (performance.now() - start) / 1000);
       gl.uniform2f(loc.resolution, canvas.width, canvas.height);
       gl.clearColor(0, 0, 0, 0);
@@ -278,6 +300,7 @@ export default function ScrollGradientReveal({
     softness,
     grain,
     overlayPrevious,
+    scrollLength,
   ]);
 
   // Fallback sem WebGL: mesmo progresso via scroll, gradiente em CSS.
@@ -290,9 +313,17 @@ export default function ScrollGradientReveal({
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
         const rect = section.getBoundingClientRect();
-        const total = section.offsetHeight - window.innerHeight;
-        const p =
-          total > 0 ? Math.min(1, Math.max(0, -rect.top / total)) : 0;
+        const vh = window.innerHeight;
+        // Mesmo mapeamento do WebGL: com overlay, a colina só anda
+        // depois que a hero saiu da tela.
+        const p = overlayPrevious
+          ? Math.min(
+              1,
+              Math.max(0, (-rect.top - vh) / Math.max(scrollLength * vh, 1)),
+            )
+          : section.offsetHeight - vh > 0
+            ? Math.min(1, Math.max(0, -rect.top / (section.offsetHeight - vh)))
+            : 0;
         progressRef.current = p;
         setProgress(p);
       });
@@ -303,12 +334,12 @@ export default function ScrollGradientReveal({
       window.removeEventListener("scroll", onScroll);
       cancelAnimationFrame(raf);
     };
-  }, [reduced, webglOk]);
+  }, [reduced, webglOk, overlayPrevious, scrollLength]);
 
   const beforeOpacity = Math.min(1, Math.max(0, (0.3 - progress) / 0.16));
   const afterOpacity = Math.min(
     Math.min(1, Math.max(0, (progress - 0.35) / 0.25)),
-    Math.min(1, Math.max(0, (1.25 - progress) / 0.25)),
+    Math.min(1, Math.max(0, (1.02 - progress) / 0.17)),
   );
 
   const textBlock = (
@@ -342,12 +373,12 @@ export default function ScrollGradientReveal({
     return (
       <section
         aria-label="Monte seu kit do seu jeito"
-        className={`relative flex min-h-[70svh] items-center justify-center overflow-hidden ${className}`}
+        className={`relative flex ${afterLines[0] || afterLines[1] ? "min-h-[70svh]" : "min-h-[24svh]"} items-center justify-center overflow-hidden ${className}`}
         style={{
           background: `linear-gradient(180deg, ${gradientColors[1]} 0%, ${gradientColors[2]} 45%, ${afterColor} 100%)`,
         }}
       >
-        {textBlock(afterLines, 1, false, gradientColors[0])}
+        {(afterLines[0] || afterLines[1]) && textBlock(afterLines, 1, false, gradientColors[0])}
       </section>
     );
   }
@@ -357,7 +388,11 @@ export default function ScrollGradientReveal({
       ref={sectionRef}
       aria-label="Transição para monte seu kit"
       className={`relative ${overlayPrevious ? "gradient-overlay" : ""} ${className}`}
-      style={{ height: `calc(100svh + ${scrollLength * 100}svh)` }}
+      style={{
+        // Com overlay: 100svh sobre a hero + 100svh da hero saindo
+        // (transição invisível) + a subida da colina.
+        height: `calc(${overlayPrevious ? 200 : 100}svh + ${scrollLength * 100}svh)`,
+      }}
     >
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         {webglOk ? (
@@ -372,7 +407,9 @@ export default function ScrollGradientReveal({
             aria-hidden="true"
             className="absolute inset-0"
             style={{
-              background: `linear-gradient(180deg, ${overlayPrevious ? "transparent" : beforeColor} 0%, ${overlayPrevious ? "transparent" : beforeColor} ${(1 - progress) * 100}%, ${gradientColors[0]} ${Math.min(100, (1 - progress) * 100 + 12)}%, ${gradientColors[1]} ${Math.min(100, (1 - progress) * 100 + 45)}%, ${afterColor} 100%)`,
+              backgroundColor:
+                overlayPrevious && progress <= 0 ? "transparent" : beforeColor,
+              backgroundImage: `linear-gradient(180deg, transparent 0%, transparent ${(1 - progress) * 100}%, ${gradientColors[0]} ${Math.min(100, (1 - progress) * 100 + 12)}%, ${gradientColors[1]} ${Math.min(100, (1 - progress) * 100 + 45)}%, ${afterColor} 100%)`,
             }}
           />
         )}

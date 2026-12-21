@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import gsap from "gsap";
-import { ShieldCheck, Sparkles } from "lucide-react";
+import { ChevronDown, ShieldCheck, Sparkles } from "lucide-react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -315,13 +315,15 @@ export default function Hero({
 
       <div
         ref={scrollRef}
-        className="absolute bottom-8 right-6 z-20 flex flex-col items-center gap-3 sm:right-10"
+        className="absolute bottom-7 left-1/2 z-20 flex -translate-x-1/2 flex-col items-center gap-1.5"
         aria-hidden="true"
       >
-        <span className="text-[11px] font-bold uppercase tracking-[0.35em] text-white/70">
-          scroll
+        <span className="rounded-full border border-white/25 bg-black/35 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.28em] text-white/85 backdrop-blur">
+          Role para baixo
         </span>
-        <span ref={scrollLineRef} className="block h-12 w-px bg-white" />
+        <span ref={scrollLineRef} className="motion-safe:animate-bounce">
+          <ChevronDown className="h-6 w-6 text-white" strokeWidth={2.4} />
+        </span>
       </div>
     </section>
   );
