@@ -2,7 +2,7 @@
 
 /**
  * Monte seu kit restaurado no padrão original do Forge:
- * splash com a logo, título grande à esquerda, picker de kits acima do
+ * splash com a logo, título elegante à esquerda, picker de kits acima do
  * quadro, foto flat lay à direita com itens que levantam enquanto o resto
  * escurece, hover com rótulo e dock embaixo do quadro.
  * Adaptado à Cariocas Infocel: azul da marca, textos em português,
@@ -11,7 +11,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
 import {
   ArrowRight,
   BadgeCheck,
@@ -131,6 +131,8 @@ export default function ForgeHardwareHero() {
   const [added, setAdded] = useState(false);
   const [splash, setSplash] = useState(false);
   const splashTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const entered = useInView(sectionRef, { once: true, amount: 0.22 });
   const boardRef = useRef<HTMLDivElement>(null);
   const lampFrame = useRef(0);
   const lamp = useRef({ x: 22, y: 12 });
@@ -208,12 +210,24 @@ export default function ForgeHardwareHero() {
 
   return (
     <section
+      ref={sectionRef}
       id="monte-seu-kit"
       aria-label="Monte seu kit de acessórios Cariocas Infocel"
-      // Fundo grafite uniforme #141414, sem brilho azul: é a cor da seção
-      // que manda, e a transição termina exatamente neste tom, sem emenda.
+      // Base grafite #141414 nas bordas para junções rentes; a luz azul
+      // ambiente vive só no miolo da seção, sem virar faixa de transição.
       className="relative scroll-mt-28 overflow-hidden bg-[#141414] text-white"
     >
+      <motion.div
+        aria-hidden
+        initial={false}
+        animate={{ opacity: reduce || entered ? 1 : 0 }}
+        transition={{ duration: reduce ? 0 : 1.4, ease: [0.22, 1, 0.36, 1] }}
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(720px 420px at 78% 18%, rgb(23 105 255 / .20), transparent 68%), radial-gradient(560px 380px at 8% 82%, rgb(57 139 255 / .12), transparent 70%), linear-gradient(to bottom, #141414 0%, transparent 18%, transparent 82%, #141414 100%)",
+        }}
+      />
       <AnimatePresence>
         {splash && (
           <motion.button
@@ -247,15 +261,20 @@ export default function ForgeHardwareHero() {
         )}
       </AnimatePresence>
 
-      <div className="relative z-10 mx-auto grid w-[92%] max-w-[1440px] items-center gap-12 pb-16 pt-6 sm:pt-8 lg:grid-cols-[minmax(340px,5fr)_7fr] lg:gap-14 lg:pb-20 xl:gap-20">
-        {/* Coluna esquerda: copy no padrão original do Forge */}
-        <div className="relative max-w-[600px]">
-          <p className="flex items-center gap-3 text-[11.5px] font-extrabold uppercase tracking-[0.22em] text-white">
+      <div className="relative z-10 mx-auto grid w-[92%] max-w-[1320px] items-center gap-12 pb-16 pt-12 sm:pt-14 lg:grid-cols-[minmax(320px,0.82fr)_1.18fr] lg:gap-14 lg:pb-20 xl:gap-16">
+        {/* Coluna esquerda: copy no padrão original do Forge, em escala elegante */}
+        <div className="relative max-w-[520px]">
+          <motion.p
+            initial={false}
+            animate={reduce || entered ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
+            transition={{ duration: reduce ? 0 : 0.6, ease: [0.22, 1, 0.36, 1] }}
+            className="flex items-center gap-3 text-[11.5px] font-extrabold uppercase tracking-[0.22em] text-white"
+          >
             <span aria-hidden className="h-px w-7 bg-brand" />
             Acessórios pra valer
-          </p>
+          </motion.p>
 
-          <h2 className="mt-6 font-display text-[clamp(2.9rem,5.6vw,5.4rem)] font-extrabold leading-[0.98] tracking-tight">
+          <h2 className="mt-6 font-display text-[clamp(2.65rem,4.2vw,4.35rem)] font-extrabold leading-[1.02] tracking-tight">
             <span className="sr-only">{title.join(" ")}</span>
             {title.map((line, i) => (
               <span key={i} aria-hidden className="block overflow-hidden pb-[0.08em] -mb-[0.08em]">
@@ -263,9 +282,9 @@ export default function ForgeHardwareHero() {
                   <motion.span
                     key={`${kit?.id ?? "neutro"}-${line}`}
                     initial={reduce ? false : { y: "108%" }}
-                    animate={{ y: "0%" }}
+                    animate={{ y: reduce || entered ? "0%" : "108%" }}
                     exit={reduce ? undefined : { y: "-108%" }}
-                    transition={{ delay: i * 0.09, duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                    transition={{ delay: 0.12 + i * 0.12, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
                     className={`block text-white`}
                   >
                     {line}
@@ -279,16 +298,21 @@ export default function ForgeHardwareHero() {
             <motion.p
               key={kit?.id ?? "neutro"}
               initial={reduce ? false : { opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
+              animate={reduce || entered ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
               exit={reduce ? undefined : { opacity: 0, y: -10 }}
-              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-7 max-w-[30rem] text-base leading-relaxed text-white sm:text-[17px]"
+              transition={{ delay: 0.55, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-7 max-w-[27rem] text-base leading-relaxed text-white sm:text-[17px]"
             >
               {sub}
             </motion.p>
           </AnimatePresence>
 
-          <div className="mt-9 flex flex-wrap items-center gap-3">
+          <motion.div
+            initial={false}
+            animate={reduce || entered ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
+            transition={{ delay: 0.68, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-9 flex flex-wrap items-center gap-3"
+          >
             <Link
               href="/loja"
               className="group inline-flex h-[52px] items-center gap-2.5 rounded-2xl bg-brand px-6 text-[15px] font-bold text-white shadow-[0_14px_34px_-12px_rgb(23_105_255/.8)] transition hover:-translate-y-0.5 hover:bg-luminous"
@@ -302,9 +326,14 @@ export default function ForgeHardwareHero() {
             >
               Assistência técnica
             </Link>
-          </div>
+          </motion.div>
 
-          <ul className="mt-9 flex flex-wrap gap-x-6 gap-y-2.5 text-sm font-semibold text-white">
+          <motion.ul
+            initial={false}
+            animate={reduce || entered ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
+            transition={{ delay: 0.8, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-9 flex flex-wrap gap-x-6 gap-y-2.5 text-sm font-semibold text-white"
+          >
             <li className="inline-flex items-center gap-2">
               <BadgeCheck className="h-4.5 w-4.5 text-brand" aria-hidden /> Só acessórios, sem vender celular
             </li>
@@ -314,12 +343,17 @@ export default function ForgeHardwareHero() {
             <li className="inline-flex items-center gap-2">
               <Wrench className="h-4.5 w-4.5 text-brand" aria-hidden /> Assistência presencial
             </li>
-          </ul>
+          </motion.ul>
         </div>
 
         {/* Coluna direita: picker + quadro + dock */}
         <div className="min-w-0">
-          <div className="mb-3 flex flex-col gap-2.5">
+          <motion.div
+            initial={false}
+            animate={reduce || entered ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
+            transition={{ delay: 0.35, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            className="mb-3 flex flex-col gap-2.5"
+          >
             <p className="text-[10.5px] font-extrabold uppercase tracking-[0.2em] text-white">
               O que você está montando?
             </p>
@@ -342,7 +376,7 @@ export default function ForgeHardwareHero() {
                     onClick={() => pickKit(k)}
                     onMouseEnter={() => setPreviewId(active ? null : k.id)}
                     style={{ fontSize: 12 }}
-                    className={`relative flex h-11 min-w-0 flex-1 basis-[calc(50%-2px)] cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-[10px] px-1.5 text-[12px] font-semibold transition-colors duration-300 sm:basis-[calc(33.333%-4px)] xl:basis-[calc(20%-4px)] xl:gap-1 xl:px-1 xl:text-[11px] ${
+                    className={`relative flex h-11 min-w-0 flex-1 basis-[calc(50%-2px)] cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-[10px] px-1.5 text-[12px] font-semibold transition-colors duration-300 sm:basis-[calc(33.333%-4px)] xl:basis-[calc(20%-4px)] xl:gap-1.5 xl:px-1 xl:text-[11.5px] ${
                       active ? "text-white" : "text-white hover:text-white"
                     }`}
                   >
@@ -365,10 +399,20 @@ export default function ForgeHardwareHero() {
                 );
               })}
             </div>
-          </div>
+          </motion.div>
 
-          {/* Quadro flat lay com régua, como o board original */}
-          <div className="relative rounded-[22px] border border-white/10 bg-[#1D1C1B] p-2 pl-7 pt-7 shadow-[0_35px_90px_rgb(0_0_0/.55)] sm:p-2.5 sm:pl-8 sm:pt-8">
+          {/* Quadro flat lay com régua, como o board original: surge
+              desfocado e entra em foco quando a seção aparece na tela. */}
+          <motion.div
+            initial={false}
+            animate={
+              reduce || entered
+                ? { opacity: 1, scale: 1, filter: "blur(0px)" }
+                : { opacity: 0.01, scale: 1.06, filter: "blur(14px)" }
+            }
+            transition={{ delay: 0.2, duration: reduce ? 0 : 1.4, ease: [0.22, 1, 0.36, 1] }}
+            className="relative rounded-[22px] border border-white/10 bg-[#1D1C1B] p-2 pl-7 pt-7 shadow-[0_35px_90px_rgb(0_0_0/.55)] sm:p-2.5 sm:pl-8 sm:pt-8"
+          >
             <div aria-hidden className="absolute left-8 right-2.5 top-2 flex justify-between text-[9px] font-bold text-white sm:left-[42px]">
               {Array.from({ length: 11 }, (_, i) => (
                 <span key={i}>{i}</span>
@@ -410,7 +454,7 @@ export default function ForgeHardwareHero() {
                 className="pointer-events-none absolute inset-0 z-[6]"
                 style={{
                   background:
-                    "radial-gradient(circle at calc(var(--lx) * 1%) calc(var(--ly) * 1%), rgb(57 139 255 / .28), rgb(23 105 255 / .10) 26%, transparent 55%)",
+                    "radial-gradient(circle at calc(var(--lx) * 1%) calc(var(--ly) * 1%), rgb(57 139 255 / .34), rgb(23 105 255 / .12) 28%, transparent 58%)",
                 }}
               />
               <AnimatePresence initial={false}>
@@ -460,13 +504,13 @@ export default function ForgeHardwareHero() {
                           ? { opacity: inKit || active ? 1 : 0 }
                           : {
                               opacity: inKit || active ? 1 : 0,
-                              y: inKit ? -6 : 0,
-                              scale: inKit ? 1.018 : 1,
+                              y: active ? -9 : inKit ? -6 : 0,
+                              scale: active ? 1.035 : inKit ? 1.018 : 1,
                             }
                       }
                       transition={{
-                        opacity: { duration: 0.35, delay: inKit && !reduce ? Math.max(order, 0) * 0.06 : 0 },
-                        default: { type: "spring", stiffness: 260, damping: 24, mass: 0.7, delay: inKit && !reduce ? Math.max(order, 0) * 0.06 : 0 },
+                        opacity: { duration: 0.35, delay: inKit && !reduce ? Math.max(order, 0) * 0.09 : 0 },
+                        default: { type: "spring", stiffness: 260, damping: 24, mass: 0.7, delay: inKit && !reduce ? Math.max(order, 0) * 0.09 : 0 },
                       }}
                       className="absolute inset-0 rounded-[10px] bg-cover bg-no-repeat"
                       style={{
@@ -523,10 +567,15 @@ export default function ForgeHardwareHero() {
                 </span>
               )}
             </div>
-          </div>
+          </motion.div>
 
           {/* Dock do kit, embaixo do quadro como o original */}
-          <div className="mt-4 flex flex-col gap-4 rounded-[20px] border border-white/10 bg-[#1D1C1B] p-3 sm:flex-row sm:items-center sm:gap-5 sm:pl-5">
+          <motion.div
+            initial={false}
+            animate={reduce || entered ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
+            transition={{ delay: 0.85, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-4 flex flex-col gap-4 rounded-[20px] border border-white/10 bg-[#1D1C1B] p-3 sm:flex-row sm:items-center sm:gap-5 sm:pl-5"
+          >
             <div className="min-w-0 shrink-0" aria-live="polite">
               <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-white">Seu kit</p>
               <p className="mt-1 flex items-center text-[15px] font-bold text-white">
@@ -622,7 +671,7 @@ export default function ForgeHardwareHero() {
                 </button>
               )}
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>
