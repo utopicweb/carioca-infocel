@@ -146,8 +146,7 @@ export default function ForgeHardwareHero() {
     <section
       id="hero-forge"
       aria-label="Monte seu kit de acessórios Cariocas Infocel"
-      className="relative overflow-hidden text-white"
-      style={{ background: "linear-gradient(180deg, transparent 0px, #101114 340px)" }}
+      className="relative overflow-hidden bg-transparent text-white"
     >
       <AnimatePresence>
         {splash && (
@@ -184,7 +183,7 @@ export default function ForgeHardwareHero() {
 
 
 
-      <div className="relative z-10 mx-auto w-[92%] max-w-[1280px] pb-16 pt-10 sm:pt-12 lg:pb-20">
+      <div className="relative z-10 mx-auto w-[92%] max-w-[1280px] pb-16 pt-24 sm:pt-28 lg:pb-20">
           {/* Título permanente da seção: não some com a transição */}
           <h2 className="mb-8 text-center font-display text-[clamp(2.4rem,7vw,5.5rem)] font-extrabold leading-[1.02] tracking-tight text-white">
             Monte seu kit

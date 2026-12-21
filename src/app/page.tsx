@@ -13,12 +13,12 @@ const services:[React.ElementType,string][]=[[Smartphone,"Tela e display"],[Batt
 export default function Home(){
  const featured=products.slice(0,4); const deals=products.filter(p=>p.oldPrice).slice(0,4);
  return <>
- {/* Fundo escuro contínuo: hero -> transição -> monte seu kit, sem faixa clara nem vazio entre eles */}
- <div className="bg-[#030303]">
+ {/* Superfície única azul-escura: hero -> onda -> monte seu kit.
+     O kit não tem fundo preto próprio; herda esta superfície, sem emenda. */}
+ <div style={{background:"linear-gradient(180deg,#030303 0,#030303 100svh,#07142E 112svh,#0B1B3A 124svh,#0B1B3A 100%)"}}>
  <Hero videoSrc="/videos/hero-exemplo.mp4" phases={disassemblyPhases} showHud={false}/>
- <ScrollGradientReveal beforeLines={["",""]} afterLines={["",""]} beforeColor="#030303" afterColor="#101114" gradientColors={["#398BFF","#1769FF","#0A2456"]} scrollLength={0.4} waveHeight={0.3} softness={0.09} grain={0.035} beforeTextOnDark overlayPrevious/>
- {/* Kit sobe sobre o fim da transição: o título emerge enquanto a colina assenta, sem tela preta vazia */}
- <div className="relative z-30 -mt-[22svh] overflow-hidden"><ForgeHardwareHero/></div>
+ <ScrollGradientReveal/>
+ <ForgeHardwareHero/>
  </div>
  <ScrollCamera title="Nossos serviços." card1Src="/images/servicos/acessorios.webp" card1Alt="Acessórios para celular" card1Label="Acessórios" card2Src="/images/servicos/assistencia.webp" card2Alt="Assistência técnica para celular" card2Label="Assistência" card3Src="/images/servicos/troca-tela.webp" card3Alt="Troca de tela de celular" card3Label="Troca de tela"/>
  <section id="vitrine" className="scroll-mt-28 bg-white"><div className="ds-container py-16 sm:py-20">
