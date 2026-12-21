@@ -84,7 +84,7 @@ export default function HeroFrames() {
 
   const assist = phase >= 3;
   return (
-    <section ref={sectionRef} className="relative bg-black text-white" style={{ height: reduced ? "100svh" : "420vh" }} aria-label="Campanha Cariocas Infocel controlada pela rolagem">
+    <section id="hero" ref={sectionRef} className="relative bg-black text-white" style={{ height: reduced ? "100svh" : "420vh" }} aria-label="Campanha Cariocas Infocel controlada pela rolagem">
       <div className="sticky top-0 h-svh overflow-hidden">
         <div className="hero-glow absolute inset-0" aria-hidden />
         <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" role="img"

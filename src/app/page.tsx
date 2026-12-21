@@ -29,13 +29,13 @@ export default function Home(){
    </div>
   </div>
  </div></section>
- <section className="bg-surface"><div className="ds-container py-16 sm:py-20">
+ <section id="categorias" className="scroll-mt-28 bg-surface"><div className="ds-container py-16 sm:py-20">
   <div className="flex flex-wrap items-end justify-between gap-4"><div><h2 className="section-title">Compre por categoria</h2><p className="mt-2 text-muted">Só acessórios e serviços. Não vendemos celulares.</p></div><Link href="/loja" className="btn btn-tertiary">Loja completa <ArrowRight className="h-4 w-4"/></Link></div>
   <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
    {cats.map(([name,Icon,desc])=><Link key={name} href={`/loja?cat=${encodeURIComponent(name)}`} className="card group flex flex-col items-center px-4 py-8 text-center"><span className="grid h-16 w-16 place-items-center rounded-full bg-surface text-brand transition group-hover:bg-brand group-hover:text-white"><Icon className="h-8 w-8" strokeWidth={1.5}/></span><strong className="mt-4 font-display text-textdark">{name}</strong><small className="mt-1 text-muted">{desc}</small></Link>)}
   </div>
  </div></section>
- <section className="bg-white"><div className="ds-container py-16 sm:py-20">
+ <section id="ofertas" className="scroll-mt-28 bg-white"><div className="ds-container py-16 sm:py-20">
   <div className="flex flex-wrap items-end justify-between gap-4"><div><h2 className="section-title">Ofertas demonstrativas</h2><p className="mt-2 text-muted">Preços de vitrine do protótipo, sujeitos à confirmação oficial.</p></div><Link href="/loja" className="btn btn-tertiary">Ver todas <ArrowRight className="h-4 w-4"/></Link></div>
   <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">{deals.map(p=><ProductCard key={p.slug} product={p}/>)}</div>
  </div></section>
