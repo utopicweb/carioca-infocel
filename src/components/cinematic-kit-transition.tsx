@@ -8,7 +8,7 @@
 export default function CinematicKitTransition() {
   return (
     <section aria-label="Monte seu kit" className="bg-[#141414] text-white">
-      <div className="h-px w-full bg-white/15" aria-hidden />
+      <div className="h-[2px] w-full bg-white/20" aria-hidden />
       <div className="flex items-center justify-center px-4 py-16 sm:py-20 lg:py-24">
         <h2
           className="whitespace-nowrap text-center font-display font-bold leading-none tracking-tight text-white"
@@ -17,7 +17,7 @@ export default function CinematicKitTransition() {
           Monte seu kit
         </h2>
       </div>
-      <div className="h-px w-full bg-white/15" aria-hidden />
+      <div className="h-[2px] w-full bg-white/20" aria-hidden />
     </section>
   );
 }
