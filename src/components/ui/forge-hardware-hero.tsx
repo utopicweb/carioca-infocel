@@ -18,7 +18,6 @@ import {
   Headphones,
   Layers,
   MonitorSmartphone,
-  PackageCheck,
   Plug,
   ShieldCheck,
   ShoppingCart,
@@ -191,12 +190,6 @@ export default function ForgeHardwareHero() {
       </AnimatePresence>
 
 
-      <div className="pointer-events-none absolute right-10 top-24 z-20 hidden lg:block" aria-hidden="true">
-        <div className="floaty glass-widget flex items-center gap-3 rounded-2xl px-4 py-3">
-          <span className="grid h-10 w-10 place-items-center rounded-full bg-brand/80 text-white"><PackageCheck className="h-5 w-5" /></span>
-          <span className="text-sm font-bold leading-tight">Kit completo<span className="block text-xs font-semibold text-white/65">Monte do seu jeito</span></span>
-        </div>
-      </div>
 
       <div className="ds-container relative z-10 pb-16 pt-32 sm:pt-36 lg:pb-20">
         <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_1fr]">

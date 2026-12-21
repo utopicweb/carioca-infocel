@@ -59,13 +59,7 @@ button,input,select,textarea{font:inherit}
 .section-title{font-family:var(--font-sora),sans-serif;font-size:clamp(28px,3.4vw,40px);line-height:1.08;font-weight:800;letter-spacing:-.02em;color:var(--color-text)}
 .offer-banner{background:radial-gradient(circle at 85% 20%,rgb(57 139 255/.55),transparent 38%),linear-gradient(115deg,var(--color-ink) 0%,color-mix(in srgb,var(--color-brand) 45%,var(--color-ink)) 55%,var(--color-brand) 130%)}
 
-/* Widgets flutuantes de vidro + botão de WhatsApp */
-@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-.floaty{animation:floaty 6s ease-in-out infinite}
-.floaty-slow{animation:floaty 8s ease-in-out infinite;animation-delay:1.2s}
-.glass-widget{border:1px solid rgb(255 255 255/.22);background:rgb(255 255 255/.10);backdrop-filter:blur(14px);box-shadow:0 18px 45px rgb(0 0 0/.30)}
+/* Botão flutuante de WhatsApp */
 @keyframes whatsapp-in{from{opacity:0;transform:translateY(24px) scale(.9)}to{opacity:1;transform:translateY(0) scale(1)}}
 .whatsapp-float{animation:whatsapp-in .7s cubic-bezier(.22,1,.36,1) .8s both}
-@keyframes balloon-in{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:translateX(0)}}
-.whatsapp-balloon{animation:balloon-in .5s cubic-bezier(.22,1,.36,1) both}
-@media(prefers-reduced-motion:reduce){.floaty,.floaty-slow,.whatsapp-float,.whatsapp-balloon{animation:none}}
+@media(prefers-reduced-motion:reduce){.whatsapp-float{animation:none}}

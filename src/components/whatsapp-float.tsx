@@ -1,8 +1,4 @@
-"use client";
-
-import { useEffect, useState } from "react";
 import Link from "next/link";
-import { X } from "lucide-react";
 
 // Trocar aqui quando houver número real da loja:
 // ex.: "https://wa.me/5521XXXXXXXXX?text=..."
@@ -17,29 +13,8 @@ function WhatsAppIcon({ className }: { className?: string }) {
 }
 
 export default function WhatsAppFloat() {
-  const [balloon, setBalloon] = useState(false);
-  const [dismissed, setDismissed] = useState(false);
-
-  useEffect(() => {
-    const t = setTimeout(() => setBalloon(true), 1600);
-    return () => clearTimeout(t);
-  }, []);
-
   return (
-    <div className="whatsapp-float fixed bottom-5 right-5 z-[60] flex items-end gap-3 sm:bottom-7 sm:right-7">
-      {balloon && !dismissed && (
-        <div className="whatsapp-balloon relative mb-1 hidden max-w-[220px] rounded-2xl rounded-br-md bg-white px-4 py-3 text-sm font-semibold leading-snug text-textdark shadow-[0_18px_45px_rgba(16,17,20,0.25)] sm:block">
-          Precisa de ajuda? Chama no WhatsApp
-          <button
-            type="button"
-            onClick={() => setDismissed(true)}
-            aria-label="Fechar aviso do WhatsApp"
-            className="absolute -right-2 -top-2 grid h-6 w-6 place-items-center rounded-full bg-textdark text-white shadow"
-          >
-            <X className="h-3.5 w-3.5" aria-hidden />
-          </button>
-        </div>
-      )}
+    <div className="whatsapp-float fixed bottom-5 right-5 z-[60] sm:bottom-7 sm:right-7">
       <Link
         href={WHATSAPP_HREF}
         aria-label="Falar com a Cariocas Infocel no WhatsApp"

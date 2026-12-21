@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import gsap from "gsap";
-import { ShieldCheck, Smartphone, Sparkles, Wrench } from "lucide-react";
+import { ShieldCheck, Sparkles } from "lucide-react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -249,18 +249,6 @@ export default function Hero({
       )}
 
 
-      <div className="pointer-events-none absolute right-10 top-32 z-20 hidden lg:block" aria-hidden="true">
-        <div className="floaty glass-widget flex items-center gap-3 rounded-2xl px-4 py-3">
-          <span className="grid h-10 w-10 place-items-center rounded-full bg-brand/80 text-white"><Smartphone className="h-5 w-5" /></span>
-          <span className="text-sm font-bold leading-tight">Troca de tela<span className="block text-xs font-semibold text-white/65">Assistência técnica</span></span>
-        </div>
-      </div>
-      <div className="pointer-events-none absolute bottom-40 right-24 z-20 hidden lg:block" aria-hidden="true">
-        <div className="floaty-slow glass-widget flex items-center gap-3 rounded-2xl px-4 py-3">
-          <span className="grid h-10 w-10 place-items-center rounded-full bg-brand/80 text-white"><Wrench className="h-5 w-5" /></span>
-          <span className="text-sm font-bold leading-tight">Assistência presencial<span className="block text-xs font-semibold text-white/65">Avaliação na unidade</span></span>
-        </div>
-      </div>
 
       <div className="relative z-20 flex h-full flex-col items-start justify-center px-6 pb-24 pt-28 text-left sm:px-10 lg:px-16">
         {activeEyebrow && (
