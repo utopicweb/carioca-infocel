@@ -247,7 +247,7 @@ export default function ForgeHardwareHero() {
         )}
       </AnimatePresence>
 
-      <div className="relative z-10 mx-auto grid w-[92%] max-w-[1440px] items-center gap-12 pb-16 pt-14 sm:pt-16 lg:grid-cols-[minmax(340px,5fr)_7fr] lg:gap-14 lg:pb-20 xl:gap-20">
+      <div className="relative z-10 mx-auto grid w-[92%] max-w-[1440px] items-center gap-12 pb-16 pt-6 sm:pt-8 lg:grid-cols-[minmax(340px,5fr)_7fr] lg:gap-14 lg:pb-20 xl:gap-20">
         {/* Coluna esquerda: copy no padrão original do Forge */}
         <div className="relative max-w-[600px]">
           <p className="flex items-center gap-3 text-[11.5px] font-extrabold uppercase tracking-[0.22em] text-white">
