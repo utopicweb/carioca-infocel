@@ -112,14 +112,20 @@ const kits: Kit[] = [
   },
 ];
 
+/** Estado inicial: nenhum kit selecionado, o cliente escolhe. */
+const NEUTRAL = {
+  title: ["Monte seu kit", "do seu jeito:", "escolha um."] as [string, string, string],
+  sub: "Veja os kits acima do quadro ou toque direto nos acessórios que você quer. Quem escolhe é você.",
+};
+
 const priceOf = (slug: string) => products.find((p) => p.slug === slug)?.price ?? 0;
 const itemOf = (slug: string) => board.find((b) => b.slug === slug);
 
 export default function ForgeHardwareHero() {
   const reduce = useReducedMotion();
   const { add, count } = useCart();
-  const [kitId, setKitId] = useState(kits[0].id);
-  const [selected, setSelected] = useState<string[]>(kits[0].slugs);
+  const [kitId, setKitId] = useState<string | null>(null);
+  const [selected, setSelected] = useState<string[]>([]);
   const [previewId, setPreviewId] = useState<string | null>(null);
   const [focused, setFocused] = useState<string | null>(null);
   const [added, setAdded] = useState(false);
@@ -129,11 +135,13 @@ export default function ForgeHardwareHero() {
   const lampFrame = useRef(0);
   const lamp = useRef({ x: 22, y: 12 });
 
-  const kit = kits.find((k) => k.id === kitId) ?? kits[0];
+  const kit = kitId ? kits.find((k) => k.id === kitId) ?? null : null;
   const preview = previewId ? kits.find((k) => k.id === previewId) : null;
   const shown = preview ? preview.slugs : selected;
   const total = useMemo(() => selected.reduce((a, s) => a + priceOf(s), 0), [selected]);
-  const customised = selected.length !== kit.slugs.length || selected.some((s) => !kit.slugs.includes(s));
+  const customised = kit ? selected.length !== kit.slugs.length || selected.some((s) => !kit.slugs.includes(s)) : selected.length > 0;
+  const title = kit ? kit.title : NEUTRAL.title;
+  const sub = kit ? kit.sub : NEUTRAL.sub;
 
   const closeSplash = useCallback(() => {
     setSplash(false);
@@ -250,17 +258,17 @@ export default function ForgeHardwareHero() {
           </p>
 
           <h2 className="mt-6 font-display text-[clamp(2.9rem,5.6vw,5.4rem)] font-extrabold leading-[0.98] tracking-tight">
-            <span className="sr-only">{kit.title.join(" ")}</span>
-            {kit.title.map((line, i) => (
+            <span className="sr-only">{title.join(" ")}</span>
+            {title.map((line, i) => (
               <span key={i} aria-hidden className="block overflow-hidden pb-[0.08em] -mb-[0.08em]">
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.span
-                    key={`${kit.id}-${line}`}
+                    key={`${kit?.id ?? "neutro"}-${line}`}
                     initial={reduce ? false : { y: "108%" }}
                     animate={{ y: "0%" }}
                     exit={reduce ? undefined : { y: "-108%" }}
                     transition={{ delay: i * 0.09, duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                    className={`block ${i === kit.title.length - 1 ? "text-brand" : "text-white"}`}
+                    className={`block ${i === title.length - 1 ? "text-brand" : "text-white"}`}
                   >
                     {line}
                   </motion.span>
@@ -271,14 +279,14 @@ export default function ForgeHardwareHero() {
 
           <AnimatePresence mode="wait" initial={false}>
             <motion.p
-              key={kit.id}
+              key={kit?.id ?? "neutro"}
               initial={reduce ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               exit={reduce ? undefined : { opacity: 0, y: -10 }}
               transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
               className="mt-7 max-w-[30rem] text-base leading-relaxed text-white/65 sm:text-[17px]"
             >
-              {kit.sub}
+              {sub}
             </motion.p>
           </AnimatePresence>
 
@@ -389,11 +397,11 @@ export default function ForgeHardwareHero() {
                 sizes="(max-width: 1024px) 100vw, 58vw"
                 className="object-cover"
               />
-              {/* O que não é do kit cai na sombra; o kit é redesenhado por cima em luz cheia */}
+              {/* Antes de clicar num kit, tudo aparece em luz cheia; só depois do clique o resto cai na sombra */}
               <motion.div
                 aria-hidden
                 initial={false}
-                animate={{ opacity: shown.length ? 0.72 : 0.12 }}
+                animate={{ opacity: kitId && shown.length ? 0.72 : 0 }}
                 transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                 className="absolute inset-0 bg-[#05070C]"
               />
@@ -409,7 +417,7 @@ export default function ForgeHardwareHero() {
               <AnimatePresence initial={false}>
                 {!reduce && (
                   <motion.div
-                    key={previewId ?? kitId}
+                    key={previewId ?? kitId ?? "nenhum"}
                     aria-hidden
                     initial={{ x: "-60%", opacity: 0.9 }}
                     animate={{ x: "170%", opacity: 0 }}
@@ -539,7 +547,7 @@ export default function ForgeHardwareHero() {
                 </span>
                 &nbsp;{selected.length === 1 ? "item" : "itens"}&nbsp;·&nbsp;
                 <span className="truncate font-normal text-white/55">
-                  {customised ? "Personalizado" : kit.name}
+                  {kit ? (customised ? "Personalizado" : kit.name) : selected.length ? "Personalizado" : "Nenhum kit escolhido"}
                 </span>
               </p>
               <p className="mt-0.5 text-sm font-bold text-white/85">
@@ -585,7 +593,7 @@ export default function ForgeHardwareHero() {
             </ul>
 
             <div className="flex shrink-0 items-center gap-2">
-              {customised && (
+              {kit && customised && (
                 <button
                   type="button"
                   onClick={() => pickKit(kit)}
