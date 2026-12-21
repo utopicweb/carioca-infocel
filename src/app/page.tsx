@@ -29,7 +29,7 @@ export default function Home(){
   {/* Banner Proteção completa (referência) */}
   <Link href="/loja" id="ofertas" className="group relative mt-10 block scroll-mt-28 overflow-hidden rounded-[20px] bg-ink text-white" aria-label="Proteção completa para o seu celular — ver kits">
    {/* eslint-disable-next-line @next/next/no-img-element */}
-   <img src="/images/banners/banner-campanha-oferta.webp" alt="" className="aspect-[16/7] w-full object-cover object-[72%_center] transition duration-700 group-hover:scale-[1.02] sm:aspect-[16/5]"/>
+   <img src="/images/banners/banner-campanha-oferta.webp" alt="" className="aspect-[16/7] min-h-[300px] w-full object-cover object-[72%_center] transition duration-700 group-hover:scale-[1.02] sm:aspect-[16/5] sm:min-h-[340px]"/>
    <span aria-hidden className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/45 to-transparent"/>
    <span className="absolute inset-0 flex max-w-[68%] flex-col items-start justify-center p-6 sm:p-10 lg:p-12">
     <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-white/60">Monte seu kit</span>
@@ -57,7 +57,7 @@ export default function Home(){
  <section className="bg-[#070B14] pb-16 pt-12 text-white sm:pb-20"><div className="ds-container">
   <Link href="/loja" className="group relative block overflow-hidden rounded-[20px] bg-ink text-white" aria-label="Ofertas imperdíveis — ver ofertas">
    {/* eslint-disable-next-line @next/next/no-img-element */}
-   <img src="/images/banners/banner-ofertas-imperdiveis.webp" alt="" className="aspect-[16/7] w-full object-cover object-[72%_center] transition duration-700 group-hover:scale-[1.02] sm:aspect-[16/5]"/>
+   <img src="/images/banners/banner-ofertas-imperdiveis.webp" alt="" className="aspect-[16/7] min-h-[300px] w-full object-cover object-[72%_center] transition duration-700 group-hover:scale-[1.02] sm:aspect-[16/5] sm:min-h-[340px]"/>
    <span aria-hidden className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/45 to-transparent"/>
    <span className="absolute inset-0 flex max-w-[68%] flex-col items-start justify-center p-6 sm:p-10 lg:p-12">
     <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-white/60">Ofertas</span>
