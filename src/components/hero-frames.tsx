@@ -96,7 +96,7 @@ export default function HeroFrames() {
             <p className="mb-5 inline-flex items-center gap-2 rounded-button border border-luminous/40 bg-black/50 px-4 py-2 text-xs font-extrabold uppercase text-luminous backdrop-blur">
               <Sparkles className="h-4 w-4" /> {phases[reduced ? 1 : phase][0]}
             </p>
-            <h1 className="ds-hero-h1 drop-shadow-lg">{phases[reduced ? 1 : phase][1]}</h1>
+            <h2 className="ds-hero-h1 drop-shadow-lg">{phases[reduced ? 1 : phase][1]}</h2>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/85">{phases[reduced ? 1 : phase][2]}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/loja" className={`btn ${assist ? "btn-secondary text-white" : "btn-primary"}`}>Ver acessórios <ChevronRight className="h-5 w-5" /></Link>

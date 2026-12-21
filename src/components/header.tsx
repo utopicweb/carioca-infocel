@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import Link from "next/link";
 import {usePathname} from "next/navigation";
 import {ChevronDown,Heart,Menu,Search,ShoppingCart,UserRound,X} from "lucide-react";
@@ -24,7 +25,7 @@ const mobileLinks:[string,string][]=[
 export default function Header(){
  const path=usePathname();const {count}=useCart();
  const [open,setOpen]=useState(false);const [pastHero,setPastHero]=useState(false);
- // Transparente durante toda a hero (scroll longo); barra branca só depois dela.
+ // Transparente sobre as duas heros (kit + frame a frame, id="hero"); barra branca só depois.
  useEffect(()=>{const on=()=>{const el=document.getElementById("hero");setPastHero(el?el.getBoundingClientRect().bottom<=96:window.scrollY>24)};on();addEventListener("scroll",on,{passive:true});addEventListener("resize",on);return()=>{removeEventListener("scroll",on);removeEventListener("resize",on)}},[path]);
  useEffect(()=>{setOpen(false)},[path]);
  const hero=path==="/"&&!pastHero&&!open;
@@ -32,7 +33,7 @@ export default function Header(){
  return <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
   <div className={`relative mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-3 rounded-2xl px-4 transition-all duration-300 sm:px-6 ${hero?"border border-transparent bg-transparent text-white shadow-none":"border border-surface bg-white/95 text-textdark shadow-[0_10px_35px_rgb(16_17_20/0.10)] backdrop-blur-xl"}`}>
    <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label="Cariocas Infocel - início">
-    <span className="grid h-9 w-9 place-items-center rounded-full bg-brand font-display text-sm font-extrabold text-white">CI</span>
+    <Image src="/images/logo-cariocas-infocel.png" alt="" width={150} height={150} className="h-10 w-10 shrink-0 rounded-full object-cover ring-1 ring-white/40"/>
     <span className={`font-display text-lg font-extrabold tracking-tight ${hero?"text-white":"text-textdark"}`}>Cariocas<span className="text-brand"> Infocel</span></span>
    </Link>
    <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-7 lg:flex xl:gap-9" aria-label="Navegação principal">
