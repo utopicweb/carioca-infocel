@@ -1,5 +1,5 @@
 import Link from "next/link";
-import {ArrowRight,BatteryCharging,Cable,Headphones,Layers,MapPin,RotateCcw,ShieldCheck,Smartphone,Truck,Wrench,Zap} from "lucide-react";
+import {ArrowRight,BatteryCharging,Cable,Headphones,Layers,MapPin,ShieldCheck,Smartphone,Wrench,Zap} from "lucide-react";
 import Hero from "@/components/Hero";
 import {disassemblyPhases} from "@/components/hero-phases";
 import ForgeHardwareHero from "@/components/ui/forge-hardware-hero";
@@ -8,20 +8,14 @@ import ScrollGradientReveal from "@/components/ui/scroll-gradient-reveal";
 import ProductCard from "@/components/product-card";
 import Newsletter from "@/components/newsletter";
 import {products} from "@/data/products";
-const benefits:[React.ElementType,string,string][]=[[Truck,"Entrega no Rio","Frete cobrado à parte, a confirmar"],[ShieldCheck,"Compra transparente","Protótipo sem cobrança real"],[Wrench,"Assistência presencial","Avaliação na unidade escolhida"],[RotateCcw,"Retirada na loja","Unidades e horários a confirmar"]];
 const cats:[string,React.ElementType,string][]=[["Capas",ShieldCheck,"Proteção com estilo"],["Películas",Layers,"Tela protegida"],["Energia",Zap,"Carga rápida"],["Áudio",Headphones,"Som para todo dia"],["Cabos e adaptadores",Cable,"Conexão sem falha"],["Suportes",Smartphone,"Ângulo perfeito"]];
 const services:[React.ElementType,string][]=[[Smartphone,"Tela e display"],[BatteryCharging,"Bateria e carga"],[Zap,"Diagnóstico elétrico"],[ShieldCheck,"Proteção pós-reparo"]];
 export default function Home(){
  const featured=products.slice(0,4); const deals=products.filter(p=>p.oldPrice).slice(0,4);
  return <>
  <Hero videoSrc="/videos/hero-exemplo.mp4" phases={disassemblyPhases} showHud={false}/>
- <section className="relative z-10 bg-[#F4F6F8] pb-0 pt-0" aria-label="Benefícios da Cariocas Infocel"><div className="ds-container">
-  <div className="relative grid grid-cols-2 overflow-hidden rounded-[32px] border border-[#DCE8FF] bg-white shadow-[0_35px_80px_rgba(16,17,20,0.28)] lg:grid-cols-4">
-   {benefits.map(([Icon,t,d],i)=>{const [first,...rest]=t.split(" ");return <div key={t} className={`flex flex-col gap-4 p-6 sm:flex-row sm:items-start sm:gap-5 sm:p-10 ${i%2===1?"border-l border-[#E6EEF9]":""} ${i>=2?"border-t border-[#E6EEF9] lg:border-t-0":""} ${i>0?"lg:border-l lg:border-[#E6EEF9]":""}`}><span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-[#EAF2FF] text-brand sm:h-[72px] sm:w-[72px]"><Icon className="h-7 w-7 sm:h-9 sm:w-9" strokeWidth={1.7}/></span><span><strong className="block font-display text-lg font-extrabold leading-tight text-textdark sm:text-[26px]">{first}<br/>{rest.join(" ")}</strong><small className="mt-2 block max-w-[22ch] text-sm leading-relaxed text-muted sm:text-base">{d}</small></span></div>})}
-  </div>
- </div></section>
- <ScrollGradientReveal beforeLines={["Seu celular merece","o kit certo"]} afterLines={["Monte seu kit","do seu jeito"]} beforeColor="#F4F6F8" afterColor="#101114" gradientColors={["#398BFF","#1769FF","#0A2456"]} scrollLength={1.9} waveHeight={0.22} softness={0.18} grain={0.035}/>
- <div className="relative z-40 overflow-hidden"><ForgeHardwareHero/></div>
+ <ScrollGradientReveal beforeLines={["",""]} afterLines={["Monte seu kit","do seu jeito"]} beforeColor="#030303" afterColor="#101114" gradientColors={["#398BFF","#1769FF","#0A2456"]} scrollLength={0.6} waveHeight={0.3} softness={0.09} grain={0.035} beforeTextOnDark overlayPrevious/>
+ <div className="relative z-10 overflow-hidden"><ForgeHardwareHero/></div>
  <ScrollCamera title="Nossos serviços." card1Src="/images/servicos/acessorios.webp" card1Alt="Acessórios para celular" card1Label="Acessórios" card2Src="/images/servicos/assistencia.webp" card2Alt="Assistência técnica para celular" card2Label="Assistência" card3Src="/images/servicos/troca-tela.webp" card3Alt="Troca de tela de celular" card3Label="Troca de tela"/>
  <section id="vitrine" className="scroll-mt-28 bg-white"><div className="ds-container py-16 sm:py-20">
   <div className="flex flex-wrap items-end justify-between gap-4"><div><h2 className="section-title">Acessórios em destaque</h2><p className="mt-2 text-muted">Os queridinhos para proteger, carregar e ouvir. Preços demonstrativos.</p></div><Link href="/loja" className="btn btn-tertiary">Ver todos <ArrowRight className="h-4 w-4"/></Link></div>

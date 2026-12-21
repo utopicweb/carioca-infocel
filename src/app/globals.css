@@ -63,3 +63,7 @@ button,input,select,textarea{font:inherit}
 @keyframes whatsapp-in{from{opacity:0;transform:translateY(24px) scale(.9)}to{opacity:1;transform:translateY(0) scale(1)}}
 .whatsapp-float{animation:whatsapp-in .7s cubic-bezier(.22,1,.36,1) .8s both}
 @media(prefers-reduced-motion:reduce){.whatsapp-float{animation:none}}
+
+/* Transição interligada hero -> monte seu kit */
+.gradient-overlay{pointer-events:none;z-index:20}
+@media(prefers-reduced-motion:no-preference){.gradient-overlay{margin-top:-100svh}}

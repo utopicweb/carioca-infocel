@@ -8,13 +8,13 @@ import { useEffect, useRef, useState } from "react";
  * Uma colina de gradiente sobe conforme a rolagem (seção sticky),
  * cobrindo a cor "antes" e desembocando na cor "depois", com troca
  * de texto no meio do caminho. Adaptado à identidade Cariocas Infocel:
- * claro do card de benefícios -> azul da marca -> escuro do monte seu kit.
+ * escuro da hero -> azul da marca -> escuro do monte seu kit.
  */
 
 type ScrollGradientRevealProps = {
   beforeLines?: [string, string];
   afterLines?: [string, string];
-  /** Cor de fundo inicial (claro do card). */
+  /** Cor de fundo inicial (escuro da hero). */
   beforeColor?: string;
   /** Cor final, igual ao fundo da seção seguinte. */
   afterColor?: string;
@@ -28,6 +28,10 @@ type ScrollGradientRevealProps = {
   softness?: number;
   /** Intensidade do grão (0–0.15). */
   grain?: number;
+  /** Texto inicial claro, para fundo inicial escuro. */
+  beforeTextOnDark?: boolean;
+  /** Sobe transparente sobre a seção anterior (hero), interligando as duas. */
+  overlayPrevious?: boolean;
   className?: string;
 };
 
@@ -63,6 +67,7 @@ uniform vec3 u_grad_bottom;
 uniform float u_wave;
 uniform float u_softness;
 uniform float u_grain;
+uniform float u_overlay;
 
 float hash(vec2 p) {
   return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
@@ -78,7 +83,7 @@ void main() {
   float hill = u_wave * center + ripple;
 
   // Fronteira sobe de baixo para cima conforme o progresso.
-  float boundary = mix(-0.25, 1.25, u_progress) + hill;
+  float boundary = mix(-0.05, 1.2, u_progress) + hill;
   float soft = max(u_softness, 0.001);
   float mask = 1.0 - smoothstep(boundary - soft, boundary + soft, uv.y);
 
@@ -88,7 +93,7 @@ void main() {
   grad = mix(grad, u_grad_top, smoothstep(0.6, 1.0, depth));
   // Brilho discreto bem na crista.
   float crest = smoothstep(0.16, 0.0, abs(uv.y - boundary)) * step(0.001, u_progress) * step(u_progress, 0.999);
-  grad += u_grad_top * crest * 0.35;
+  grad += u_grad_top * crest * 0.12;
 
   // No trecho final a colina assenta na cor da seção seguinte.
   float settle = smoothstep(0.78, 1.0, u_progress);
@@ -100,20 +105,23 @@ void main() {
   float g = (hash(uv * u_resolution + fract(u_time) * 100.0) - 0.5) * u_grain;
   color += g * mask;
 
-  gl_FragColor = vec4(color, 1.0);
+  float alpha = mix(1.0, mask, u_overlay);
+  gl_FragColor = vec4(color, alpha);
 }
 `;
 
 export default function ScrollGradientReveal({
   beforeLines = ["Seu celular merece", "o kit certo"],
   afterLines = ["Monte seu kit", "do seu jeito"],
-  beforeColor = "#F4F6F8",
+  beforeColor = "#030303",
   afterColor = "#101114",
   gradientColors = ["#398BFF", "#1769FF", "#0A2456"],
   scrollLength = 1.9,
   waveHeight = 0.16,
   softness = 0.32,
   grain = 0.035,
+  beforeTextOnDark = false,
+  overlayPrevious = false,
   className = "",
 }: ScrollGradientRevealProps) {
   const sectionRef = useRef<HTMLElement>(null);
@@ -143,7 +151,8 @@ export default function ScrollGradientReveal({
 
     const gl = canvas.getContext("webgl", {
       antialias: false,
-      alpha: false,
+      alpha: true,
+      premultipliedAlpha: false,
       powerPreference: "low-power",
     }) as WebGLRenderingContext | null;
     if (!gl) {
@@ -191,6 +200,7 @@ export default function ScrollGradientReveal({
       wave: u("u_wave"),
       softness: u("u_softness"),
       grain: u("u_grain"),
+      overlay: u("u_overlay"),
     };
     gl.uniform3fv(loc.before, hexToRgb(beforeColor));
     gl.uniform3fv(loc.after, hexToRgb(afterColor));
@@ -200,6 +210,7 @@ export default function ScrollGradientReveal({
     gl.uniform1f(loc.wave, waveHeight);
     gl.uniform1f(loc.softness, softness);
     gl.uniform1f(loc.grain, grain);
+    gl.uniform1f(loc.overlay, overlayPrevious ? 1 : 0);
 
     let raf = 0;
     let visible = true;
@@ -219,10 +230,11 @@ export default function ScrollGradientReveal({
     const computeProgress = () => {
       const rect = section.getBoundingClientRect();
       const total = section.offsetHeight - window.innerHeight;
-      const p = total > 0 ? Math.min(1, Math.max(0, -rect.top / total)) : 0;
-      if (Math.abs(p - progressRef.current) > 0.0005) {
-        progressRef.current = p;
-        setProgress(p);
+      const raw = total > 0 ? Math.max(0, -rect.top / total) : 0;
+      const p = Math.min(1, raw);
+      if (Math.abs(raw - progressRef.current) > 0.0005) {
+        progressRef.current = raw;
+        setProgress(raw);
       }
       return p;
     };
@@ -233,6 +245,8 @@ export default function ScrollGradientReveal({
       gl.uniform1f(loc.progress, p);
       gl.uniform1f(loc.time, (performance.now() - start) / 1000);
       gl.uniform2f(loc.resolution, canvas.width, canvas.height);
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       if (visible) raf = requestAnimationFrame(draw);
     };
@@ -263,6 +277,7 @@ export default function ScrollGradientReveal({
     waveHeight,
     softness,
     grain,
+    overlayPrevious,
   ]);
 
   // Fallback sem WebGL: mesmo progresso via scroll, gradiente em CSS.
@@ -290,8 +305,11 @@ export default function ScrollGradientReveal({
     };
   }, [reduced, webglOk]);
 
-  const beforeOpacity = Math.min(1, Math.max(0, (0.58 - progress) / 0.18));
-  const afterOpacity = Math.min(1, Math.max(0, (progress - 0.52) / 0.28));
+  const beforeOpacity = Math.min(1, Math.max(0, (0.3 - progress) / 0.16));
+  const afterOpacity = Math.min(
+    Math.min(1, Math.max(0, (progress - 0.35) / 0.25)),
+    Math.min(1, Math.max(0, (1.25 - progress) / 0.25)),
+  );
 
   const textBlock = (
     lines: [string, string],
@@ -338,7 +356,7 @@ export default function ScrollGradientReveal({
     <section
       ref={sectionRef}
       aria-label="Transição para monte seu kit"
-      className={`relative ${className}`}
+      className={`relative ${overlayPrevious ? "gradient-overlay" : ""} ${className}`}
       style={{ height: `calc(100svh + ${scrollLength * 100}svh)` }}
     >
       <div className="sticky top-0 h-[100svh] overflow-hidden">
@@ -347,19 +365,21 @@ export default function ScrollGradientReveal({
             ref={canvasRef}
             aria-hidden="true"
             className="absolute inset-0 h-full w-full"
-            style={{ background: beforeColor }}
+            style={{ background: overlayPrevious ? "transparent" : beforeColor }}
           />
         ) : (
           <div
             aria-hidden="true"
             className="absolute inset-0"
             style={{
-              background: `linear-gradient(180deg, ${beforeColor} 0%, ${beforeColor} ${(1 - progress) * 100}%, ${gradientColors[0]} ${Math.min(100, (1 - progress) * 100 + 12)}%, ${gradientColors[1]} ${Math.min(100, (1 - progress) * 100 + 45)}%, ${afterColor} 100%)`,
+              background: `linear-gradient(180deg, ${overlayPrevious ? "transparent" : beforeColor} 0%, ${overlayPrevious ? "transparent" : beforeColor} ${(1 - progress) * 100}%, ${gradientColors[0]} ${Math.min(100, (1 - progress) * 100 + 12)}%, ${gradientColors[1]} ${Math.min(100, (1 - progress) * 100 + 45)}%, ${afterColor} 100%)`,
             }}
           />
         )}
-        {textBlock(beforeLines, beforeOpacity, true, gradientColors[1])}
-        {textBlock(afterLines, afterOpacity, false, "#A9D2FF")}
+        {(beforeLines[0] || beforeLines[1]) &&
+          textBlock(beforeLines, beforeOpacity, !beforeTextOnDark, beforeTextOnDark ? "#A9D2FF" : gradientColors[1])}
+        {(afterLines[0] || afterLines[1]) &&
+          textBlock(afterLines, afterOpacity, false, "#A9D2FF")}
       </div>
     </section>
   );

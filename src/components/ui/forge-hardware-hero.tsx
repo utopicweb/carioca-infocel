@@ -19,6 +19,7 @@ import {
   Layers,
   MonitorSmartphone,
   Plug,
+  Plus,
   ShieldCheck,
   ShoppingCart,
   Wrench,
@@ -145,17 +146,8 @@ export default function ForgeHardwareHero() {
     <section
       id="hero-forge"
       aria-label="Monte seu kit de acessórios Cariocas Infocel"
-      className="relative overflow-hidden bg-ink text-white"
+      className="relative overflow-hidden bg-[#101114] text-white"
     >
-      {/* luz azul de fundo */}
-      <div className="hero-glow absolute inset-0" aria-hidden />
-      <div className="hero-grid absolute inset-0" aria-hidden />
-      <div
-        className="pointer-events-none absolute -top-40 left-1/2 h-[480px] w-[820px] -translate-x-1/2 rounded-full opacity-50 blur-3xl"
-        style={{ background: "radial-gradient(closest-side, rgb(23 105 255 / .55), transparent)" }}
-        aria-hidden
-      />
-
       <AnimatePresence>
         {splash && (
           <motion.button
@@ -191,43 +183,25 @@ export default function ForgeHardwareHero() {
 
 
 
-      <div className="ds-container relative z-10 pb-16 pt-32 sm:pt-36 lg:pb-20">
-        <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_1fr]">
+      <div className="ds-container relative z-10 pb-20 pt-8 sm:pt-10 lg:pb-24">
+          {/* board / bancada de acessórios em foto flat lay */}
           <div>
-            <p className="inline-flex items-center gap-3 rounded-full border border-luminous/40 bg-black/50 py-1.5 pl-1.5 pr-4 text-xs font-extrabold uppercase tracking-widest text-luminous backdrop-blur">
-              <Image
-                src={LOGO}
-                alt=""
-                width={150}
-                height={150}
-                className="h-7 w-7 rounded-full object-cover"
-              />
-              Cariocas Infocel · monte seu kit
-            </p>
-
-            <div aria-live="polite">
+            <div aria-live="polite" className="mb-5 flex flex-wrap items-end justify-between gap-3">
               <AnimatePresence mode="wait" initial={false}>
-                <motion.div
-                  key={kit.id}
-                  initial={reduce ? false : { opacity: 0, y: 18 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={reduce ? undefined : { opacity: 0, y: -12 }}
-                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                >
-                  <h1 className="ds-hero-h1 mt-6">{kit.headline}</h1>
-                  <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/85">{kit.sub}</p>
-                </motion.div>
+                <motion.p key={kit.id} initial={reduce ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={reduce ? undefined : { opacity: 0, y: -8 }} transition={{ duration: 0.3 }} className="max-w-2xl text-base leading-relaxed text-white/70 sm:text-lg">
+                  <strong className="font-display text-white">{kit.headline}</strong>{" "}{kit.sub}
+                </motion.p>
               </AnimatePresence>
+              <span className="text-xs font-extrabold uppercase tracking-[0.22em] text-luminous">Escolha um kit ou toque nos itens</span>
             </div>
-
-            <div className="mt-8 flex flex-wrap gap-2" role="group" aria-label="Escolha um kit">
+            <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label="Escolha um kit">
               {kits.map((k) => (
                 <button
                   key={k.id}
                   type="button"
                   onClick={() => pickKit(k)}
                   aria-pressed={kitId === k.id}
-                  className={`rounded-full border px-4 py-2.5 text-sm font-bold transition ${
+                  className={`rounded-full border px-4 py-2.5 text-sm sm:px-5 font-bold transition ${
                     kitId === k.id
                       ? "border-brand bg-brand text-white shadow-[0_8px_32px_rgb(23_105_255/.35)]"
                       : "border-white/25 bg-white/5 text-white/85 backdrop-blur hover:border-luminous hover:text-white"
@@ -238,29 +212,18 @@ export default function ForgeHardwareHero() {
               ))}
             </div>
 
-            <p className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-white/70">
-              <span className="inline-flex items-center gap-2">
-                <ShieldCheck className="h-5 w-5 text-luminous" /> Só acessórios, sem vender celular
-              </span>
-              <Link href="/assistencia" className="inline-flex items-center gap-2 font-bold text-luminous hover:text-white">
-                <Wrench className="h-5 w-5" /> Precisa de assistência técnica?
-              </Link>
-            </p>
-          </div>
 
-          {/* board / bancada de acessórios em foto flat lay */}
-          <div>
             <div
-              className="relative overflow-hidden rounded-special border border-white/10 shadow-[0_24px_70px_rgb(0_0_0/.45)]"
+              className="relative overflow-x-auto overflow-y-hidden rounded-[28px] border border-white/15 bg-black shadow-[0_35px_100px_rgb(0_0_0/.6)] ring-1 ring-luminous/20"
               role="group"
               aria-label="Acessórios do kit: toque para incluir ou tirar do kit"
             >
-              <div className="relative aspect-[2288/1088] w-full">
+              <div className="relative aspect-[2288/1088] w-full min-w-[620px] sm:min-w-0">
                 <Image
                   src="/images/kit-board.webp"
                   alt="Bancada escura vista de cima com capa, película, carregador, cabo, fone, suporte, power bank e adaptador"
                   fill
-                  sizes="(max-width: 1024px) 100vw, 640px"
+                  sizes="(max-width: 1024px) 100vw, 900px"
                   className="object-cover"
                 />
                 <div
@@ -297,11 +260,16 @@ export default function ForgeHardwareHero() {
                       }`}
                       style={{ left: `${left}%`, top: `${top}%`, width: `${width}%`, height: `${height}%` }}
                     >
-                      {on && (
-                        <span className="absolute -right-2 -top-2 grid h-6 w-6 place-items-center rounded-full bg-brand text-white shadow">
-                          <Check className="h-4 w-4" />
-                        </span>
-                      )}
+                      <span
+                        aria-hidden
+                        className={`absolute left-1/2 top-1/2 grid h-8 w-8 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border backdrop-blur transition-all duration-300 sm:h-9 sm:w-9 ${
+                          on
+                            ? "border-luminous bg-brand text-white shadow-[0_0_0_5px_rgb(57_139_255/.22),0_10px_28px_rgb(23_105_255/.55)]"
+                            : "border-white/70 bg-black/45 text-white shadow-[0_0_0_4px_rgb(255_255_255/.08)]"
+                        } ${isFocused ? "scale-110" : ""}`}
+                      >
+                        {on ? <Check className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
+                      </span>
                       <span
                         className={`pointer-events-none absolute -bottom-2 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full bg-brand px-3 py-1 text-[11px] font-extrabold text-white shadow-lg transition-all duration-300 sm:text-xs ${
                           isFocused ? "translate-y-0 opacity-100" : "translate-y-1 opacity-0"
@@ -316,13 +284,16 @@ export default function ForgeHardwareHero() {
             </div>
 
             {/* dock do kit */}
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-special border border-white/10 bg-black/60 px-5 py-4 backdrop-blur">
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-4 rounded-[24px] border border-white/12 bg-black/70 px-5 py-5 shadow-[0_24px_60px_rgb(0_0_0/.45)] backdrop-blur sm:px-6">
               <div aria-live="polite">
-                <strong className="font-display text-lg">
+                <span className="block text-xs font-extrabold uppercase tracking-[0.2em] text-luminous">
                   {selected.length} {selected.length === 1 ? "item" : "itens"} no kit
+                </span>
+                <strong className="mt-1 block font-display text-3xl font-extrabold leading-none sm:text-4xl">
+                  {selected.length ? money(total) : "Monte o seu"}
                 </strong>
-                <span className="block text-sm text-white/65">
-                  {selected.length ? `${money(total)} · valores demonstrativos` : "Escolha um kit ou toque nos acessórios"}
+                <span className="mt-1.5 block text-sm text-white/60">
+                  {selected.length ? "Valores demonstrativos" : "Escolha um kit ou toque nos acessórios"}
                 </span>
               </div>
               {added ? (
@@ -330,13 +301,16 @@ export default function ForgeHardwareHero() {
                   <Check className="h-5 w-5" /> No carrinho ({count}) · ver
                 </Link>
               ) : (
-                <button type="button" onClick={addKitToCart} disabled={!selected.length} className="btn btn-primary disabled:cursor-not-allowed disabled:opacity-40">
+                <button type="button" onClick={addKitToCart} disabled={!selected.length} className="btn btn-primary min-h-[58px] px-7 text-base shadow-[0_14px_40px_rgb(23_105_255/.45)] disabled:cursor-not-allowed disabled:opacity-40">
                   <ShoppingCart className="h-5 w-5" /> Adicionar kit ao carrinho
                 </button>
               )}
             </div>
+            <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-2 text-sm font-semibold text-white/65">
+              <span className="inline-flex items-center gap-2"><ShieldCheck className="h-5 w-5 text-luminous" /> Só acessórios, sem vender celular</span>
+              <Link href="/assistencia" className="inline-flex items-center gap-2 font-bold text-luminous transition hover:text-white"><Wrench className="h-5 w-5" /> Assistência técnica presencial</Link>
+            </div>
           </div>
-        </div>
       </div>
     </section>
   );
