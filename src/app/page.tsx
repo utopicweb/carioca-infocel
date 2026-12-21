@@ -3,6 +3,7 @@ import {ArrowRight,BatteryCharging,Cable,Headphones,Layers,MapPin,ShieldCheck,Sm
 import Hero from "@/components/Hero";
 import {disassemblyPhases} from "@/components/hero-phases";
 import ForgeHardwareHero from "@/components/ui/forge-hardware-hero";
+import ScrollGradientReveal from "@/components/ui/scroll-gradient-reveal";
 import MarqueeBand from "@/components/marquee-band";
 import ScrollCamera from "@/components/ScrollCamera";
 import ProductCard from "@/components/product-card";
@@ -13,9 +14,12 @@ const services:[React.ElementType,string][]=[[Smartphone,"Tela e display"],[Batt
 export default function Home(){
  const featured=products.slice(0,4); const deals=products.filter(p=>p.oldPrice).slice(0,4);
  return <>
- {/* Hero direto no monte seu kit, mesma superfície escura, sem transição. */}
- <div style={{background:"linear-gradient(180deg,#030303 0,#030303 100%)"}}>
+ {/* Hero -> transição gradiente curta -> monte seu kit. A seção do kit
+     determina a cor da animação: interior da colina é o grafite dela
+     (#141414), detalhe azul só na crista, desembocando rente sem emenda. */}
+ <div style={{background:"#030303"}}>
  <Hero videoSrc="/videos/hero-exemplo.mp4" phases={disassemblyPhases} showHud={false}/>
+ <ScrollGradientReveal beforeColor="transparent" gradient={["#398BFF","#1769FF","#0A2456"]} afterColor="#141414" scrollLength={0.3} waveHeight={0.14} softness={0.13} grain={0.035}/>
  <ForgeHardwareHero/>
  </div>
  <MarqueeBand/>
