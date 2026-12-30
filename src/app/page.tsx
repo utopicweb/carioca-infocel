@@ -20,8 +20,6 @@ export default function Home(){
  <CinematicKitTransition/>
  <ForgeHardwareHero/>
  </div>
- {/* Categorias logo abaixo do Monte seu kit, no padrão da referência Shop By Category. */}
- <CategoryShop/>
   <MarqueeBand/>
  <ScrollCamera title="Nossos serviços." card1Src="/images/servicos/acessorios.webp" card1Alt="Acessórios para celular" card1Label="Acessórios" card2Src="/images/servicos/assistencia.webp" card2Alt="Assistência técnica para celular" card2Label="Assistência" card3Src="/images/servicos/troca-tela.webp" card3Alt="Troca de tela de celular" card3Label="Troca de tela"/>
  {/* Acessórios em destaque (referência) */}
@@ -42,6 +40,8 @@ export default function Home(){
    </span>
   </Link>
  </div></section>
+ {/* Categorias logo abaixo de Nossos produtos / Acessórios em destaque, fundo branco. */}
+ <CategoryShop/>
  {/* Assistência (referência) */}
  <section className="relative overflow-hidden bg-ink text-white">
   {/* eslint-disable-next-line @next/next/no-img-element */}

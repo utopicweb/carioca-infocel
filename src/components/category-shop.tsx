@@ -47,26 +47,10 @@ export default function CategoryShop() {
     <section
       id="categorias"
       aria-labelledby="categorias-titulo"
-      // Fundo igual ao da seção "Monte seu kit" acima: grafite #141414.
-      // O degradê é só o detalhe da transição entre as duas seções.
-      className="relative scroll-mt-28 overflow-hidden bg-[#141414] text-white"
+      // Fundo branco, continuando a seção "Nossos produtos" acima.
+      className="relative scroll-mt-28 overflow-hidden bg-white text-[#141414]"
     >
-      {/* Detalhe de degradê na transição: um véu azul suave que nasce
-          na emenda e some pra dentro do grafite, com um fio de luz no
-          topo que acende no centro e apaga nas pontas. */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-44 bg-[linear-gradient(180deg,rgb(23_105_255/.07),transparent)]"
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-[radial-gradient(55%_100%_at_50%_0%,rgb(23_105_255/.10),transparent_75%)]"
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgb(23_105_255/.45)_50%,transparent)]"
-      />
-      <div className="ds-container relative py-14 sm:py-20">
+      <div className="ds-container relative pb-16 pt-2 sm:pb-24 sm:pt-4">
         <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
           <h2
             id="categorias-titulo"
@@ -76,7 +60,7 @@ export default function CategoryShop() {
           </h2>
           <Link
             href="/loja"
-            className="group inline-flex items-center gap-1.5 pb-1 text-sm font-semibold text-white/80 transition hover:text-white"
+            className="group inline-flex items-center gap-1.5 pb-1 text-sm font-semibold text-[#141414]/70 transition hover:text-brand"
           >
             Ver todas as categorias
             <ArrowRight
@@ -91,10 +75,10 @@ export default function CategoryShop() {
             <Link
               key={category.name}
               href={`/loja?cat=${encodeURIComponent(category.name)}`}
-              className="group overflow-hidden rounded-[18px] border border-white/10 bg-gradient-to-b from-[#1F1F1F] to-[#171717] shadow-[0_18px_45px_rgb(0_0_0/.35)] transition duration-300 hover:-translate-y-1 hover:border-luminous/60 hover:shadow-[0_22px_55px_rgb(23_105_255/.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-luminous focus-visible:ring-offset-2 focus-visible:ring-offset-[#141414]"
+              className="group overflow-hidden rounded-[18px] border border-black/[.07] bg-[#F7F8FA] text-[#141414] shadow-[0_10px_30px_rgb(16_17_20/.06)] transition duration-300 hover:-translate-y-1 hover:border-brand/50 hover:bg-white hover:shadow-[0_18px_42px_rgb(23_105_255/.16)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-white"
               aria-label={`Ver produtos da categoria ${category.name}`}
             >
-              <span className="block aspect-[4/3] overflow-hidden bg-[#1A1A1A]">
+              <span className="block aspect-[4/3] overflow-hidden bg-[#ECEEF2]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={category.image}
@@ -107,7 +91,7 @@ export default function CategoryShop() {
                 <span className="font-display text-[15px] font-bold leading-snug tracking-tight sm:text-base">
                   {category.name}
                 </span>
-                <span className="inline-flex items-center gap-1.5 text-[13px] font-medium text-white/65 transition group-hover:text-white">
+                <span className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#141414]/60 transition group-hover:text-brand">
                   Comprar agora
                   <ArrowRight
                     className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
