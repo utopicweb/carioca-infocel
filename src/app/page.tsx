@@ -54,19 +54,18 @@ export default function Home(){
   </div>
  </section>
  {/* Apresentação da empresa (padrão da seção Sobre da Way), fundo escuro igual ao footer */}
- <section id="sobre" className="scroll-mt-28 bg-[#070B14] py-14 text-white sm:py-24"><div className="ds-container grid items-stretch gap-10 lg:grid-cols-[1.08fr_.92fr] lg:gap-20">
+ <section id="sobre" className="flex min-h-[100svh] scroll-mt-28 items-center bg-[#070B14] py-16 text-white sm:py-20 lg:py-16"><div className="ds-container grid w-full items-stretch gap-12 lg:grid-cols-[1.08fr_.92fr] lg:gap-20">
   <div className="flex flex-col justify-center">
    <p className="ds-eyebrow ds-eyebrow-light">Sobre a Cariocas Infocel</p>
-   <h2 className="mt-3 max-w-[720px] font-display text-[2.4rem] font-extrabold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">Acessórios e assistência, perto de você.</h2>
-   <p className="mt-6 max-w-[660px] text-base leading-relaxed text-white/70 sm:text-lg">A Cariocas Infocel é uma loja de acessórios para celulares e assistência técnica no Rio de Janeiro. Nosso foco é um só: cuidar do seu aparelho, com capas, películas, energia, áudio e o conserto que ele precisa, com atendimento de verdade.</p>
-   <div className="mt-9 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
-    {([[ShieldCheck,"Proteção","CAPAS E PELÍCULAS"],[Wrench,"Assistência","TÉCNICA ESPECIALIZADA"],[MapPin,"RJ","RIO DE JANEIRO"],[AtSign,"@cariocasinfocel","SIGA A LOJA"]] as [React.ElementType,string,string][]).map(([Icon,big,small])=><div key={small} className="relative flex min-h-[156px] flex-col justify-end overflow-hidden rounded-[18px] border border-white/10 bg-white/[.03] p-5 text-left transition duration-300 hover:border-brand/70 hover:shadow-[0_0_32px_rgb(23_105_255/.28)]"><span aria-hidden className="absolute left-5 top-0 h-[3px] w-7 rounded-b bg-luminous"/><Icon className="mb-auto h-8 w-8 text-luminous"/><b className="mt-6 font-display text-[13px] font-extrabold leading-tight tracking-tight [overflow-wrap:anywhere] sm:text-[15px]">{big}</b><small className="mt-2 text-[11px] font-bold uppercase leading-relaxed tracking-[.12em] text-white/60">{small}</small></div>)}
+   <h2 className="mt-4 max-w-[720px] font-display text-[2.6rem] font-extrabold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">Acessórios e assistência, perto de você.</h2>
+   <p className="mt-7 max-w-[660px] text-base leading-relaxed text-white/70 sm:text-xl">A Cariocas Infocel é uma loja de acessórios para celulares e assistência técnica no Rio de Janeiro. Nosso foco é um só: cuidar do seu aparelho, com capas, películas, energia, áudio e o conserto que ele precisa, com atendimento de verdade.</p>
+   <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-5">
+    {([[ShieldCheck,"Proteção","CAPAS E PELÍCULAS"],[Wrench,"Assistência","TÉCNICA ESPECIALIZADA"],[MapPin,"RJ","RIO DE JANEIRO"],[AtSign,"@cariocasinfocel","SIGA A LOJA"]] as [React.ElementType,string,string][]).map(([Icon,big,small])=><div key={small} className="relative flex min-h-[200px] flex-col justify-end overflow-hidden rounded-[22px] border border-white/10 bg-white/[.03] p-6 text-left transition duration-300 hover:border-brand/70 hover:shadow-[0_0_36px_rgb(23_105_255/.3)] sm:min-h-[248px] sm:p-5"><span aria-hidden className="absolute left-6 top-0 h-[4px] w-9 rounded-b bg-luminous sm:left-5"/><Icon className="mb-auto h-11 w-11 text-luminous"/><b className="mt-8 font-display text-lg font-extrabold leading-[1.15] tracking-tight sm:text-[1.05rem]">{big==="@cariocasinfocel" ? <>@cariocas<wbr/>infocel</> : big}</b><small className="mt-2.5 text-xs font-bold uppercase leading-relaxed tracking-[.12em] text-white/60">{small}</small></div>)}
    </div>
   </div>
-  <div className="relative min-h-[340px] overflow-hidden rounded-[20px] lg:min-h-[560px]">
+  <div className="relative min-h-[470px] overflow-hidden rounded-[24px] border border-white/10 sm:min-h-[560px] lg:min-h-[680px]">
    {/* eslint-disable-next-line @next/next/no-img-element */}
-   <img src="/images/banners/banner-acessorios.webp" alt="Acessórios para celular da Cariocas Infocel: capa, película, carregador, cabo e fone" className="absolute inset-0 h-full w-full object-cover object-[72%_center]"/>
-   <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#070B14]/70 via-transparent to-transparent"/>
+   <img src="/images/brand/fachada-cariocas-infocel.webp" alt="Fachada real da loja Cariocas Infocel, com letreiro luminoso e prateleiras de acessórios" className="absolute inset-0 h-full w-full object-cover object-center"/>
   </div>
  </div></section>
  </>;
