@@ -1,5 +1,5 @@
 import Link from "next/link";
-import {ArrowRight,Cable,Headphones,Layers,MonitorSmartphone,Plug,Smartphone,Wrench} from "lucide-react";
+import {ArrowRight,Cable,Headphones,AtSign,Layers,MapPin,MonitorSmartphone,Plug,ShieldCheck,Smartphone,Wrench} from "lucide-react";
 import Hero from "@/components/Hero";
 import {disassemblyPhases} from "@/components/hero-phases";
 import ForgeHardwareHero from "@/components/ui/forge-hardware-hero";
@@ -53,21 +53,21 @@ export default function Home(){
    </div>
   </div>
  </section>
- {/* Ofertas imperdíveis (referência), fundo escuro igual ao footer */}
- <section className="bg-[#070B14] pb-14 pt-10 text-white sm:pb-20 sm:pt-12"><div className="ds-container">
-  <Link href="/loja" className="group relative block overflow-hidden rounded-[20px] bg-ink text-white" aria-label="Ofertas imperdíveis — ver ofertas">
+ {/* Apresentação da empresa (padrão da seção Sobre da Way), fundo escuro igual ao footer */}
+ <section id="sobre" className="scroll-mt-28 bg-[#070B14] py-14 text-white sm:py-24"><div className="ds-container grid items-stretch gap-10 lg:grid-cols-[1.08fr_.92fr] lg:gap-20">
+  <div className="flex flex-col justify-center">
+   <p className="ds-eyebrow ds-eyebrow-light">Sobre a Cariocas Infocel</p>
+   <h2 className="mt-3 max-w-[720px] font-display text-[2.4rem] font-extrabold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">Acessórios e assistência, perto de você.</h2>
+   <p className="mt-6 max-w-[660px] text-base leading-relaxed text-white/70 sm:text-lg">A Cariocas Infocel é uma loja de acessórios para celulares e assistência técnica no Rio de Janeiro. Nosso foco é um só: cuidar do seu aparelho, com capas, películas, energia, áudio e o conserto que ele precisa, com atendimento de verdade.</p>
+   <div className="mt-9 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+    {([[ShieldCheck,"Proteção","CAPAS E PELÍCULAS"],[Wrench,"Assistência","TÉCNICA ESPECIALIZADA"],[MapPin,"RJ","RIO DE JANEIRO"],[AtSign,"@cariocasinfocel","SIGA A LOJA"]] as [React.ElementType,string,string][]).map(([Icon,big,small])=><div key={small} className="relative flex min-h-[156px] flex-col justify-end overflow-hidden rounded-[18px] border border-white/10 bg-white/[.03] p-5 text-left transition duration-300 hover:border-brand/70 hover:shadow-[0_0_32px_rgb(23_105_255/.28)]"><span aria-hidden className="absolute left-5 top-0 h-[3px] w-7 rounded-b bg-luminous"/><Icon className="mb-auto h-8 w-8 text-luminous"/><b className="mt-6 font-display text-[13px] font-extrabold leading-tight tracking-tight [overflow-wrap:anywhere] sm:text-[15px]">{big}</b><small className="mt-2 text-[11px] font-bold uppercase leading-relaxed tracking-[.12em] text-white/60">{small}</small></div>)}
+   </div>
+  </div>
+  <div className="relative min-h-[340px] overflow-hidden rounded-[20px] lg:min-h-[560px]">
    {/* eslint-disable-next-line @next/next/no-img-element */}
-   <img src="/images/banners/banner-ofertas-imperdiveis.webp" alt="" className="aspect-[4/5] min-h-[360px] w-full object-cover object-left transition duration-700 group-hover:scale-[1.02] min-[430px]:aspect-[16/10] sm:aspect-[16/5] sm:min-h-[300px] sm:object-center"/>
-   <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#031B52]/85 via-[#031B52]/30 to-transparent sm:bg-none"/>
-   <span className="absolute inset-0 flex flex-col items-start justify-end p-6 pb-7 sm:flex-row sm:items-center sm:justify-between sm:gap-8 sm:p-10 lg:p-12">
-    <span className="flex flex-col items-start sm:pl-[31%] lg:pl-[29%]">
-     <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-white/70">Ofertas</span>
-     <span className="mt-2 font-display text-[1.9rem] font-extrabold leading-[1.05] tracking-tight drop-shadow-[0_2px_18px_rgba(0,20,80,0.45)] sm:text-4xl lg:text-5xl">Ofertas imperdíveis</span>
-     <span className="mt-2.5 max-w-[17rem] text-[13px] leading-relaxed text-white/90 sm:max-w-md sm:text-base">Aproveite os melhores preços em acessórios e assistência técnica.</span>
-    </span>
-    <span className="mt-5 inline-flex shrink-0 items-center gap-2 rounded-full border border-white/70 px-6 py-3 text-sm font-bold text-white transition group-hover:gap-3 group-hover:bg-white group-hover:text-[#0A3D91] sm:mt-0">Ver ofertas <ArrowRight className="h-4 w-4"/></span>
-   </span>
-  </Link>
+   <img src="/images/banners/banner-acessorios.webp" alt="Acessórios para celular da Cariocas Infocel: capa, película, carregador, cabo e fone" className="absolute inset-0 h-full w-full object-cover object-[72%_center]"/>
+   <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#070B14]/70 via-transparent to-transparent"/>
+  </div>
  </div></section>
  </>;
 }
