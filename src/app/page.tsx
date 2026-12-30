@@ -5,6 +5,7 @@ import {disassemblyPhases} from "@/components/hero-phases";
 import ForgeHardwareHero from "@/components/ui/forge-hardware-hero";
 import CinematicKitTransition from "@/components/cinematic-kit-transition";
 import MarqueeBand from "@/components/marquee-band";
+import CategoryShop from "@/components/category-shop";
 import ScrollCamera from "@/components/ScrollCamera";
 import ProductCard from "@/components/product-card";
 import {products} from "@/data/products";
@@ -19,6 +20,8 @@ export default function Home(){
  <CinematicKitTransition/>
  <ForgeHardwareHero/>
  </div>
+ {/* Categorias logo abaixo do Monte seu kit, no padrão da referência Shop By Category. */}
+ <CategoryShop/>
   <MarqueeBand/>
  <ScrollCamera title="Nossos serviços." card1Src="/images/servicos/acessorios.webp" card1Alt="Acessórios para celular" card1Label="Acessórios" card2Src="/images/servicos/assistencia.webp" card2Alt="Assistência técnica para celular" card2Label="Assistência" card3Src="/images/servicos/troca-tela.webp" card3Alt="Troca de tela de celular" card3Label="Troca de tela"/>
  {/* Acessórios em destaque (referência) */}
@@ -63,9 +66,21 @@ export default function Home(){
     {([[ShieldCheck,"Proteção","CAPAS E PELÍCULAS"],[Wrench,"Assistência","TÉCNICA ESPECIALIZADA"],[MapPin,"RJ","RIO DE JANEIRO"],[AtSign,"@cariocasinfocel","SIGA A LOJA"]] as [React.ElementType,string,string][]).map(([Icon,big,small])=><div key={small} className="relative flex min-h-[200px] flex-col justify-end overflow-hidden rounded-[22px] border border-white/10 bg-white/[.03] p-6 text-left transition duration-300 hover:border-brand/70 hover:shadow-[0_0_36px_rgb(23_105_255/.3)] sm:min-h-[248px] sm:p-5"><span aria-hidden className="absolute left-6 top-0 h-[4px] w-9 rounded-b bg-luminous sm:left-5"/><Icon className="mb-auto h-11 w-11 text-luminous"/><b className="mt-8 font-display text-lg font-extrabold leading-[1.15] tracking-tight sm:text-[1.05rem]">{big==="@cariocasinfocel" ? <>@cariocas<wbr/>infocel</> : big}</b><small className="mt-2.5 text-xs font-bold uppercase leading-relaxed tracking-[.12em] text-white/60">{small}</small></div>)}
    </div>
   </div>
-  <div className="relative min-h-[470px] overflow-hidden rounded-[24px] border border-white/10 sm:min-h-[560px] lg:min-h-[680px]">
-   {/* eslint-disable-next-line @next/next/no-img-element */}
-   <img src="/images/brand/fachada-cariocas-infocel.webp" alt="Fachada real da loja Cariocas Infocel, com letreiro luminoso e prateleiras de acessórios" className="absolute inset-0 h-full w-full object-cover object-center"/>
+  <div className="flex min-h-[560px] flex-col overflow-hidden rounded-[24px] border border-white/10 bg-[#050D1D] sm:min-h-[640px] lg:min-h-[680px]">
+   {/* Foto retrato inteira com object-contain: letreiro e pessoa sem corte;
+       o fundo desfocado é a mesma foto só pra preencher as laterais. */}
+   <div className="relative h-[460px] w-full shrink-0 overflow-hidden bg-black sm:h-[520px] lg:h-[500px]">
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    <img src="/images/brand/fachada-cariocas-infocel.webp" alt="" aria-hidden className="absolute inset-0 h-full w-full scale-110 object-cover opacity-45 blur-2xl"/>
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    <img src="/images/brand/fachada-cariocas-infocel.webp" alt="Fachada da Cariocas Infocel com homem de camiseta branca em frente à loja" className="relative h-full w-full object-contain"/>
+   </div>
+   <div className="flex flex-1 flex-col items-center justify-center bg-[radial-gradient(75%_100%_at_50%_0%,rgb(23_105_255/.22),transparent_70%)] px-6 py-7 text-center">
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    <img src="/images/logo-cariocas-infocel.png" alt="Logo Cariocas Infocel" className="h-24 w-24 rounded-full object-cover ring-2 ring-luminous/70 sm:h-28 sm:w-28"/>
+    <p className="mt-5 font-display text-xl font-extrabold tracking-tight sm:text-2xl">@cariocasinfocel</p>
+    <p className="mt-2 text-[11px] font-bold uppercase tracking-[.22em] text-white/65 sm:text-xs">Acessórios&nbsp;&nbsp;•&nbsp;&nbsp;Assistência técnica</p>
+   </div>
   </div>
  </div></section>
  </>;
