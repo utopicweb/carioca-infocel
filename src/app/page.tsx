@@ -1,5 +1,5 @@
 import Link from "next/link";
-import {ArrowRight,Cable,Headphones,AtSign,Layers,MapPin,MonitorSmartphone,Plug,ShieldCheck,Smartphone,Wrench} from "lucide-react";
+import {ArrowRight,Cable,Headphones,HeartHandshake,Layers,MonitorSmartphone,Plug,ShieldCheck,Smartphone,Wrench} from "lucide-react";
 import Hero from "@/components/Hero";
 import {disassemblyPhases} from "@/components/hero-phases";
 import ForgeHardwareHero from "@/components/ui/forge-hardware-hero";
@@ -57,13 +57,14 @@ export default function Home(){
   </div>
  </section>
  {/* Apresentação da empresa (padrão da seção Sobre da Way), fundo escuro igual ao footer */}
- <section id="sobre" className="flex min-h-[100svh] scroll-mt-28 items-center bg-[#070B14] py-16 text-white sm:py-20 lg:py-16"><div className="ds-container grid w-full items-stretch gap-12 lg:grid-cols-[1.08fr_.92fr] lg:gap-20">
+ <section id="sobre" className="flex min-h-[100svh] scroll-mt-28 items-center bg-[#070B14] py-16 text-white sm:py-20 lg:py-16"><div className="ds-container grid w-full items-stretch gap-12 lg:grid-cols-[1.2fr_.8fr] lg:gap-16">
   <div className="flex flex-col justify-center">
    <p className="ds-eyebrow ds-eyebrow-light">Sobre a Cariocas Infocel</p>
    <h2 className="mt-4 max-w-[720px] font-display text-[2.6rem] font-extrabold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">Acessórios e assistência, perto de você.</h2>
    <p className="mt-7 max-w-[660px] text-base leading-relaxed text-white/70 sm:text-xl">A Cariocas Infocel é uma loja de acessórios para celulares e assistência técnica no Rio de Janeiro. Nosso foco é um só: cuidar do seu aparelho, com capas, películas, energia, áudio e o conserto que ele precisa, com atendimento de verdade.</p>
-   <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-5">
-    {([[ShieldCheck,"Proteção","CAPAS E PELÍCULAS"],[Wrench,"Assistência","TÉCNICA ESPECIALIZADA"],[MapPin,"RJ","RIO DE JANEIRO"],[AtSign,"@cariocasinfocel","SIGA A LOJA"]] as [React.ElementType,string,string][]).map(([Icon,big,small])=><div key={small} className="relative flex min-h-[200px] flex-col justify-end overflow-hidden rounded-[22px] border border-white/10 bg-white/[.03] p-6 text-left transition duration-300 hover:border-brand/70 hover:shadow-[0_0_36px_rgb(23_105_255/.3)] sm:min-h-[248px] sm:p-5"><span aria-hidden className="absolute left-6 top-0 h-[4px] w-9 rounded-b bg-luminous sm:left-5"/><Icon className="mb-auto h-11 w-11 text-luminous"/><b className="mt-8 font-display text-lg font-extrabold leading-[1.15] tracking-tight sm:text-[1.05rem]">{big==="@cariocasinfocel" ? <>@cariocas<wbr/>infocel</> : big}</b><small className="mt-2.5 text-xs font-bold uppercase leading-relaxed tracking-[.12em] text-white/60">{small}</small></div>)}
+   {/* Três cards grossos, uma coisa só: a empresa. Sem local, sem Instagram. */}
+   <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-3">
+    {([[ShieldCheck,"Acessórios","CAPAS, PELÍCULAS E MAIS"],[Wrench,"Assistência","TÉCNICA ESPECIALIZADA"],[HeartHandshake,"Cuidado","COM O SEU APARELHO"]] as [React.ElementType,string,string][]).map(([Icon,big,small])=><div key={small} className="relative flex min-h-[220px] flex-col justify-end overflow-hidden rounded-[26px] border border-white/10 bg-white/[.04] p-8 text-left transition duration-300 hover:border-brand/70 hover:shadow-[0_0_40px_rgb(23_105_255/.3)] sm:min-h-[300px] sm:p-7"><span aria-hidden className="absolute left-8 top-0 h-[5px] w-12 rounded-b bg-luminous sm:left-7"/><Icon className="mb-auto h-14 w-14 text-luminous"/><b className="mt-10 font-display text-2xl font-extrabold leading-[1.1] tracking-tight">{big}</b><small className="mt-3 text-[13px] font-bold uppercase leading-relaxed tracking-[.12em] text-white/60">{small}</small></div>)}
    </div>
   </div>
   <div className="flex min-h-[560px] flex-col overflow-hidden rounded-[24px] border border-white/10 bg-[#050D1D] sm:min-h-[640px] lg:min-h-[680px]">
